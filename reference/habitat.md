@@ -55,7 +55,13 @@ add_habitat_hex_overlay(
 )
 
 # S3 method for class 'habitat_hex_overlay'
-autoplot(object, show_landmarks = TRUE, ...)
+autoplot(
+  object,
+  show_landmarks = TRUE,
+  show_habitat = TRUE,
+  show_weights = FALSE,
+  ...
+)
 ```
 
 ## Arguments
@@ -125,6 +131,14 @@ autoplot(object, show_landmarks = TRUE, ...)
 - show_landmarks:
 
   Logical; if TRUE, renders moose sighting landmarks on map.
+
+- show_habitat:
+
+  Logical; if TRUE, renders habitat polygon features on map.
+
+- show_weights:
+
+  Logical; if TRUE, colors hex grid by habitat suitability weight score.
 
 ## Value
 

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -75,14 +75,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e3adbaa939bcd423dddc8c8a834270b4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <meta name="shinylive:serviceworker_dir" content=".">
 <script src="site_libs/quarto-contrib/shinylive-0.10.12/shinylive/load-shinylive-sw.js" type="module"></script>
 <script src="site_libs/quarto-contrib/shinylive-0.10.12/shinylive/run-python-blocks.js" type="module"></script>
@@ -119,19 +120,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">ewing Demos</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -190,6 +190,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -199,7 +200,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -1188,19 +1189,152 @@ ewing_substrate &lt;- function( community,
 {
   x_var &lt;- match.arg(x_var)
   
-  if (inherits(community, "isle_royale_sim")) {
-    p_map &lt;- autoplot(community$habitat_overlay, show_landmarks = TRUE)
-    moose_sf &lt;- sf::st_as_sf(community$moose_pop, coords = c("lon", "lat"), crs = sf::st_crs(community$habitat_overlay$layer))
-    wolf_sf  &lt;- sf::st_as_sf(community$wolf_pop, coords = c("lon", "lat"), crs = sf::st_crs(community$habitat_overlay$layer))
+  if (inherits(community, "ecosystem_sim") || inherits(community, "isle_royale_sim")) {
+    if (missing(species) || is.null(species) || length(species) == 0) {
+      species &lt;- get.species(community)
+    }
+    if (is.null(species) || length(species) == 0) {
+      species &lt;- c("moose", "wolf")
+    }
     
-    hdr_str &lt;- if (x_var == "step") paste0("Step ", community$nstep) else paste0("Time Units ", community$nstep)
+    dots &lt;- list(...)
+    show_land &lt;- if ("show_landmarks" %in% names(dots)) dots$show_landmarks else TRUE
+    show_hab &lt;- if ("show_habitat" %in% names(dots)) dots$show_habitat else TRUE
+    sp_mode &lt;- if ("species_mode" %in% names(dots)) dots$species_mode else "overlay"
     
-    p_map &lt;- p_map +
-      ggplot2::geom_sf(data = moose_sf, color = "#27ae60", shape = 21, fill = NA, stroke = 1.0, size = 0.8, alpha = 0.85) +
-      ggplot2::geom_sf(data = wolf_sf, color = "#e74c3c", shape = 21, fill = NA, stroke = 1.4, size = 1.5, alpha = 0.95) +
-      ggplot2::ggtitle(paste0("Isle Royale Substrate Plot (", hdr_str, ")"))
+    eco_title &lt;- if (!is.null(community$ecosystem) &amp;&amp; community$ecosystem != "") {
+      if (community$ecosystem == "isle_royale") "Isle Royale" else paste0(toupper(substr(community$ecosystem, 1, 1)), substring(community$ecosystem, 2))
+    } else {
+      "Isle Royale"
+    }
     
-    return(p_map)
+    hdr_str &lt;- if (x_var == "step") paste0("Step ", community$nstep) else paste0("Day ", community$nstep)
+    
+    # Extract future table for Moose
+    moose_fut &lt;- community$datasets[["future.moose"]]
+    if (is.null(moose_fut)) {
+      moose_fut_file &lt;- get_site_cache_file("future.moose.txt", site = community$ecosystem %||% "isle_royale")
+      if (file.exists(moose_fut_file)) moose_fut &lt;- tryCatch(utils::read.table(moose_fut_file, header = TRUE, sep = "\t", stringsAsFactors = FALSE), error = function(e) NULL)
+    }
+    if (!is.null(moose_fut) &amp;&amp; "ageclass" %in% names(moose_fut)) {
+      moose_fut_sub &lt;- moose_fut[!is.na(moose_fut$ageclass) &amp; moose_fut$ageclass != "" &amp; moose_fut$ageclass != "NA", ]
+      moose_fut_sub &lt;- moose_fut_sub[!duplicated(moose_fut_sub$ageclass), ]
+      moose_pch_vals &lt;- suppressWarnings(as.numeric(moose_fut_sub$pch))
+      moose_pch_vals[is.na(moose_pch_vals)] &lt;- moose_fut_sub$pch[is.na(moose_pch_vals)]
+      moose_shapes &lt;- stats::setNames(moose_pch_vals, moose_fut_sub$ageclass)
+      moose_colors &lt;- stats::setNames(moose_fut_sub$color, moose_fut_sub$ageclass)
+    } else {
+      moose_shapes &lt;- c("calf" = 0, "yearling" = 1, "adult" = 2, "senior" = 3)
+      moose_colors &lt;- c("calf" = "lightgreen", "yearling" = "green", "adult" = "darkgreen", "senior" = "brown")
+    }
+    
+    # Extract future table for Wolf
+    wolf_fut &lt;- community$datasets[["future.wolf"]]
+    if (is.null(wolf_fut)) {
+      wolf_fut_file &lt;- get_site_cache_file("future.wolf.txt", site = community$ecosystem %||% "isle_royale")
+      if (file.exists(wolf_fut_file)) wolf_fut &lt;- tryCatch(utils::read.table(wolf_fut_file, header = TRUE, sep = "\t", stringsAsFactors = FALSE), error = function(e) NULL)
+    }
+    if (!is.null(wolf_fut) &amp;&amp; "ageclass" %in% names(wolf_fut)) {
+      wolf_fut_sub &lt;- wolf_fut[!is.na(wolf_fut$ageclass) &amp; wolf_fut$ageclass != "" &amp; wolf_fut$ageclass != "NA", ]
+      wolf_fut_sub &lt;- wolf_fut_sub[!duplicated(wolf_fut_sub$ageclass), ]
+      wolf_pch_vals &lt;- suppressWarnings(as.numeric(wolf_fut_sub$pch))
+      wolf_pch_vals[is.na(wolf_pch_vals)] &lt;- wolf_fut_sub$pch[is.na(wolf_pch_vals)]
+      wolf_shapes &lt;- stats::setNames(wolf_pch_vals, wolf_fut_sub$ageclass)
+      wolf_colors &lt;- stats::setNames(wolf_fut_sub$color, wolf_fut_sub$ageclass)
+    } else {
+      wolf_shapes &lt;- c("pup" = 0, "subadult" = 1, "adult" = 2)
+      wolf_colors &lt;- c("pup" = "orange", "subadult" = "darkorange", "adult" = "black")
+    }
+    
+    species_lower &lt;- tolower(species)
+    include_moose &lt;- any(species_lower %in% c("moose", "host"))
+    include_wolf  &lt;- any(species_lower %in% c("wolf", "wolves", "predator", "parasite"))
+    
+    p_base &lt;- autoplot(community$habitat_overlay, show_landmarks = show_land, show_habitat = show_hab)
+    
+    plot_moose_fn &lt;- function() {
+      if (is.null(community$moose_pop) || nrow(community$moose_pop) == 0) return(p_base + ggplot2::ggtitle(paste0(eco_title, " Moose (0 Individuals)")))
+      m_df &lt;- community$moose_pop
+      m_df$ageclass &lt;- factor(m_df$ageclass, levels = names(moose_shapes))
+      m_sf &lt;- sf::st_as_sf(m_df, coords = c("lon", "lat"), crs = sf::st_crs(community$habitat_overlay$layer))
+      p_base +
+        ggplot2::geom_sf(data = m_sf, ggplot2::aes(shape = .data$ageclass, color = .data$ageclass),
+                         stroke = 1.0, size = 1.8, alpha = 0.85) +
+        ggplot2::scale_shape_manual(name = "Moose Age", values = moose_shapes) +
+        ggplot2::scale_color_manual(name = "Moose Age", values = moose_colors) +
+        ggplot2::ggtitle(paste0(eco_title, " Moose (", hdr_str, ")"))
+    }
+    
+    plot_wolf_fn &lt;- function() {
+      if (is.null(community$wolf_pop) || nrow(community$wolf_pop) == 0) return(p_base + ggplot2::ggtitle(paste0(eco_title, " Wolves (0 Individuals)")))
+      w_df &lt;- community$wolf_pop
+      w_df$ageclass &lt;- factor(w_df$ageclass, levels = names(wolf_shapes))
+      w_sf &lt;- sf::st_as_sf(w_df, coords = c("lon", "lat"), crs = sf::st_crs(community$habitat_overlay$layer))
+      p_base +
+        ggplot2::geom_sf(data = w_sf, ggplot2::aes(shape = .data$ageclass, color = .data$ageclass),
+                         stroke = 1.2, size = 2.2, alpha = 0.95) +
+        ggplot2::scale_shape_manual(name = "Wolf Age", values = wolf_shapes) +
+        ggplot2::scale_color_manual(name = "Wolf Age", values = wolf_colors) +
+        ggplot2::ggtitle(paste0(eco_title, " Wolves (", hdr_str, ")"))
+    }
+    
+    if (sp_mode == "separate" &amp;&amp; include_moose &amp;&amp; include_wolf) {
+      p1 &lt;- plot_moose_fn()
+      p2 &lt;- plot_wolf_fn()
+      return(cowplot::plot_grid(p1, p2, ncol = 2, align = "h"))
+    }
+    
+    if (include_moose &amp;&amp; !include_wolf) {
+      return(plot_moose_fn())
+    }
+    
+    if (!include_moose &amp;&amp; include_wolf) {
+      return(plot_wolf_fn())
+    }
+    
+    if (include_moose &amp;&amp; include_wolf) {
+      m_df &lt;- community$moose_pop
+      w_df &lt;- community$wolf_pop
+      
+      sf_list &lt;- list()
+      if (!is.null(m_df) &amp;&amp; nrow(m_df) &gt; 0) {
+        m_df$Stage &lt;- paste0("Moose: ", m_df$ageclass)
+        m_sf &lt;- sf::st_as_sf(m_df, coords = c("lon", "lat"), crs = sf::st_crs(community$habitat_overlay$layer))
+        sf_list[["moose"]] &lt;- m_sf
+      }
+      if (!is.null(w_df) &amp;&amp; nrow(w_df) &gt; 0) {
+        w_df$Stage &lt;- paste0("Wolf: ", w_df$ageclass)
+        w_sf &lt;- sf::st_as_sf(w_df, coords = c("lon", "lat"), crs = sf::st_crs(community$habitat_overlay$layer))
+        sf_list[["wolf"]] &lt;- w_sf
+      }
+      
+      if (length(sf_list) == 0) {
+        return(p_base + ggplot2::ggtitle(paste0(eco_title, " Substrate Plot (", hdr_str, ")")))
+      }
+      
+      m_labels &lt;- paste0("Moose: ", names(moose_shapes))
+      w_labels &lt;- paste0("Wolf: ", names(wolf_shapes))
+      
+      all_labels &lt;- c(m_labels, w_labels)
+      all_shapes &lt;- c(moose_shapes, wolf_shapes)
+      names(all_shapes) &lt;- all_labels
+      all_colors &lt;- c(moose_colors, wolf_colors)
+      names(all_colors) &lt;- all_labels
+      
+      combined_sf &lt;- do.call(rbind, lapply(sf_list, function(x) x[, c("id", "species", "ageclass", "Stage", "geometry")]))
+      combined_sf$Stage &lt;- factor(combined_sf$Stage, levels = all_labels[all_labels %in% unique(combined_sf$Stage)])
+      
+      p_over &lt;- p_base +
+        ggplot2::geom_sf(data = combined_sf, ggplot2::aes(shape = .data$Stage, color = .data$Stage),
+                         stroke = 1.1, size = 1.9, alpha = 0.90) +
+        ggplot2::scale_shape_manual(name = "Species &amp; Stage", values = all_shapes) +
+        ggplot2::scale_color_manual(name = "Species &amp; Stage", values = all_colors) +
+        ggplot2::ggtitle(paste0(eco_title, " Substrate Plot (", hdr_str, ")"))
+      
+      return(p_over)
+    }
+    
+    return(p_base + ggplot2::ggtitle(paste0(eco_title, " Substrate Plot (No Species Selected)")))
   }
 
   layout &lt;- match.arg(layout)
@@ -4426,6 +4560,22 @@ get.organisms &lt;- function(datafile = "") {
 }
 ###########################################################################################
 get.species &lt;- function( community, species ) {
+  if (inherits(community, "ecosystem_sim") || inherits(community, "isle_royale_sim")) {
+    spp_names &lt;- if (!is.null(community$pop) &amp;&amp; length(community$pop) &gt; 0) {
+      names(community$pop)
+    } else {
+      c("moose", "wolf")
+    }
+    if (missing(species)) return(spp_names)
+    if (is.numeric(species)) species &lt;- spp_names[species]
+    if (is.null(species)) return(NULL)
+    sp_lower &lt;- tolower(species)
+    if (sp_lower %in% c("moose", "host") &amp;&amp; !is.null(community$moose_pop)) return(community$moose_pop)
+    if (sp_lower %in% c("wolf", "wolves", "predator", "parasite") &amp;&amp; !is.null(community$wolf_pop)) return(community$wolf_pop)
+    if (!is.null(community$pop[[species]])) return(community$pop[[species]])
+    return(NULL)
+  }
+  
   if( missing( species ))
     return( names( community$pop ))
   if( is.numeric( species ))
@@ -5344,6 +5494,44 @@ ageClassControlServer &lt;- function(id) {
       x_var = x_var,
       norm = shiny::reactive({ if (!is.null(input$norm)) input$norm else TRUE }),
       total = shiny::reactive({ if (!is.null(input$total)) input$total else TRUE })
+    )
+  })
+}
+
+substrateControlInput &lt;- function(id,
+                                  species = c("Moose" = "moose", "Wolves" = "wolf"),
+                                  selected = as.character(species),
+                                  time_label = "Days",
+                                  show_habitat = TRUE) {
+  ns &lt;- shiny::NS(id)
+  shiny::tagList(
+    shiny::checkboxGroupInput(ns("show_species"), "Species to Display:",
+                              choices = species,
+                              selected = selected,
+                              inline = TRUE),
+    shiny::radioButtons(ns("species_mode"), "Species Mode:",
+                        choices = c("Overlay (1 Map)" = "overlay", "Separate (Adjacent Maps)" = "separate"),
+                        selected = "overlay", inline = TRUE),
+    if (show_habitat) {
+      shiny::div(
+        style = "display: flex; gap: 12px; align-items: center; margin-bottom: 2px;",
+        shiny::checkboxInput(ns("show_habitat"), "Habitat Features", value = TRUE),
+        shiny::checkboxInput(ns("show_landmarks"), "Landmarks", value = TRUE)
+      )
+    },
+    axisUnitInput(ns("axis_unit"), time_label = time_label)
+  )
+}
+
+substrateControlServer &lt;- function(id) {
+  shiny::moduleServer(id, function(input, output, session) {
+    x_var &lt;- axisUnitServer("axis_unit")
+    list(
+      species = shiny::reactive({ input$show_species }),
+      species_mode = shiny::reactive({ if (!is.null(input$species_mode)) input$species_mode else "overlay" }),
+      show_habitat = shiny::reactive({ if (!is.null(input$show_habitat)) input$show_habitat else TRUE }),
+      show_landmarks = shiny::reactive({ if (!is.null(input$show_landmarks)) input$show_landmarks else TRUE }),
+      x_var = x_var
     )
   })
 }
@@ -7058,7 +7246,8 @@ sysetholApp()</code></pre>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -7067,8 +7256,69 @@ sysetholApp()</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -7082,6 +7332,7 @@ sysetholApp()</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -7244,44 +7495,54 @@ sysetholApp()</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -7379,6 +7640,9 @@ sysetholApp()</code></pre>
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

@@ -187,6 +187,8 @@
   [`axisUnitServer()`](https://byandell.github.io/ewing/reference/step_controls.md)
   [`ageClassControlInput()`](https://byandell.github.io/ewing/reference/step_controls.md)
   [`ageClassControlServer()`](https://byandell.github.io/ewing/reference/step_controls.md)
+  [`substrateControlInput()`](https://byandell.github.io/ewing/reference/step_controls.md)
+  [`substrateControlServer()`](https://byandell.github.io/ewing/reference/step_controls.md)
   : Simulation Step Size Slider and Parsing Controls
 - [`substrate.host`](https://byandell.github.io/ewing/reference/substrate.host.md)
   [`substrate.parasite`](https://byandell.github.io/ewing/reference/substrate.host.md)

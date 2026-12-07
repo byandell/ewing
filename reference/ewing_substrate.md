@@ -91,6 +91,10 @@ autoplot(object, ...)
   local coordinates so they fit strictly within each substrate patch's
   surface area.
 
+- x_var:
+
+  Axis variable to display: \`"step"\` (default) or \`"time"\`.
+
 - ...:
 
   Additional arguments

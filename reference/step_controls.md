@@ -5,6 +5,13 @@ logarithmic step choices (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000,
 2000), axis units selection modules (Steps vs Time/Days), and Age
 Classes display control modules.
 
+Modular UI input controls for substrate plots supporting species
+selection, separate adjacent panels vs single overlay map modes, habitat
+layer toggles, and display axis units.
+
+Server module pairing with \`substrateControlInput\` resolving reactive
+accessors.
+
 ## Usage
 
 ``` r
@@ -21,6 +28,16 @@ axisUnitServer(id)
 ageClassControlInput(id, time_label = "Time")
 
 ageClassControlServer(id)
+
+substrateControlInput(
+  id,
+  species = c(Moose = "moose", Wolves = "wolf"),
+  selected = as.character(species),
+  time_label = "Days",
+  show_habitat = TRUE
+)
+
+substrateControlServer(id)
 ```
 
 ## Arguments
@@ -35,7 +52,7 @@ ageClassControlServer(id)
 
 - selected:
 
-  Default selected step value or choice
+  Character vector of initially selected species.
 
 - val:
 
@@ -47,5 +64,14 @@ ageClassControlServer(id)
 
 - time_label:
 
-  Time unit label string for radio button display (default: \`"Time"\`,
-  e.g. \`"Days"\`)
+  Time unit label string for axis display (default: \`"Days"\`).
+
+- species:
+
+  Named vector or character vector of species choices (default:
+  \`c("Moose" = "moose", "Wolves" = "wolf")\`).
+
+- show_habitat:
+
+  Logical; whether to include habitat features and landmarks checkboxes
+  (default: \`TRUE\`).
