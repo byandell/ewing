@@ -95,4 +95,4 @@ touch docs/.nojekyll
 python3 -m http.server 8000 --directory docs
 ```
 
-See [Local Verification](https://byandell.github.io/Documentation/github/actions.html#local-verification--server-testing) for troubleshooting details.
+See `Local Verification & Server Testing` in [Document Tools: Deploy with GitHub Actions](https://byandell.github.io/DocumentTools/github/actions.html) for troubleshooting details.
