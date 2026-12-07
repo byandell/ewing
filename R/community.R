@@ -20,6 +20,22 @@ get.organisms <- function(datafile = "") {
 }
 ###########################################################################################
 get.species <- function( community, species ) {
+  if (inherits(community, "ecosystem_sim") || inherits(community, "isle_royale_sim")) {
+    spp_names <- if (!is.null(community$pop) && length(community$pop) > 0) {
+      names(community$pop)
+    } else {
+      c("moose", "wolf")
+    }
+    if (missing(species)) return(spp_names)
+    if (is.numeric(species)) species <- spp_names[species]
+    if (is.null(species)) return(NULL)
+    sp_lower <- tolower(species)
+    if (sp_lower %in% c("moose", "host") && !is.null(community$moose_pop)) return(community$moose_pop)
+    if (sp_lower %in% c("wolf", "wolves", "predator", "parasite") && !is.null(community$wolf_pop)) return(community$wolf_pop)
+    if (!is.null(community$pop[[species]])) return(community$pop[[species]])
+    return(NULL)
+  }
+  
   if( missing( species ))
     return( names( community$pop ))
   if( is.numeric( species ))

@@ -2,7 +2,7 @@
 
 This document outlines the deployment workflow and package-specific configurations for publishing the **ewing** package documentation, vignettes, and interactive serverless Quarto Shinylive applications to GitHub Pages.
 
-For universal guidelines and architecture details on deploying R packages and Quarto Shinylive apps, refer to the [General GitHub Actions Guide](https://byandell.github.io/Documentation/github/actions.html) and [pkgdown Guide](https://byandell.github.io/Documentation/github/pkgdown.html).
+For universal guidelines and architecture details on deploying R packages and Quarto Shinylive apps, refer to the [Document Tools: Deploy with GitHub Actions](https://byandell.github.io/DocumentTools/github/actions.html) and [Document Tools: Use `pkgdown` to Auto-Build GitHub Website](https://byandell.github.io/DocumentTools/github/pkgdown.html).
 
 ---
 
@@ -26,13 +26,14 @@ When changes are pushed to `main`, GitHub Actions automatically builds and deplo
 - **Server-Side Build**: All WebAssembly assets (`docs/demos/`) are built dynamically by CI/CD and are kept untracked in `.gitignore`.
 - **Workflow Location**: Pipeline logic is defined in [.github/workflows/pkgdown.yaml](../../.github/workflows/pkgdown.yaml).
 
-For workflow diagrams, full YAML examples, WASM security requirements (`embed-resources: false`), and `.nojekyll` configuration details, see [GitHub Actions Documentation](https://byandell.github.io/Documentation/github/actions.html).
+For workflow diagrams, full YAML examples, WASM security requirements (`embed-resources: false`), and `.nojekyll` configuration details, see [Document Tools: Deploy with GitHub Actions](https://byandell.github.io/DocumentTools/github/actions.html).
 
 ---
 
 ## 3. Configuration Snapshots
 
 ### `demos/_quarto.yml`
+
 ```yaml
 project:
   type: website
@@ -69,6 +70,7 @@ filters:
 ```
 
 ### `_pkgdown.yml`
+
 ```yaml
 navbar:
   structure:

@@ -15,6 +15,7 @@
 #' @param width Substrate radius limit (default: 10)
 #' @param step_density Grid density spacing interval (default: 1)
 #' @param rescale Logical; if `TRUE` (default for `"hex"` layout), rescales organism local coordinates so they fit strictly within each substrate patch's surface area.
+#' @param x_var Axis variable to display: `"step"` (default) or `"time"`.
 #' @param ... Additional arguments
 #' @export ewing_substrate
 #' @importFrom dplyr distinct filter mutate arrange
@@ -37,19 +38,152 @@ ewing_substrate <- function( community,
 {
   x_var <- match.arg(x_var)
   
-  if (inherits(community, "isle_royale_sim")) {
-    p_map <- autoplot(community$habitat_overlay, show_landmarks = TRUE)
-    moose_sf <- sf::st_as_sf(community$moose_pop, coords = c("lon", "lat"), crs = sf::st_crs(community$habitat_overlay$layer))
-    wolf_sf  <- sf::st_as_sf(community$wolf_pop, coords = c("lon", "lat"), crs = sf::st_crs(community$habitat_overlay$layer))
+  if (inherits(community, "ecosystem_sim") || inherits(community, "isle_royale_sim")) {
+    if (missing(species) || is.null(species) || length(species) == 0) {
+      species <- get.species(community)
+    }
+    if (is.null(species) || length(species) == 0) {
+      species <- c("moose", "wolf")
+    }
     
-    hdr_str <- if (x_var == "step") paste0("Step ", community$nstep) else paste0("Time Units ", community$nstep)
+    dots <- list(...)
+    show_land <- if ("show_landmarks" %in% names(dots)) dots$show_landmarks else TRUE
+    show_hab <- if ("show_habitat" %in% names(dots)) dots$show_habitat else TRUE
+    sp_mode <- if ("species_mode" %in% names(dots)) dots$species_mode else "overlay"
     
-    p_map <- p_map +
-      ggplot2::geom_sf(data = moose_sf, color = "#27ae60", shape = 21, fill = NA, stroke = 1.0, size = 0.8, alpha = 0.85) +
-      ggplot2::geom_sf(data = wolf_sf, color = "#e74c3c", shape = 21, fill = NA, stroke = 1.4, size = 1.5, alpha = 0.95) +
-      ggplot2::ggtitle(paste0("Isle Royale Substrate Plot (", hdr_str, ")"))
+    eco_title <- if (!is.null(community$ecosystem) && community$ecosystem != "") {
+      if (community$ecosystem == "isle_royale") "Isle Royale" else paste0(toupper(substr(community$ecosystem, 1, 1)), substring(community$ecosystem, 2))
+    } else {
+      "Isle Royale"
+    }
     
-    return(p_map)
+    hdr_str <- if (x_var == "step") paste0("Step ", community$nstep) else paste0("Day ", community$nstep)
+    
+    # Extract future table for Moose
+    moose_fut <- community$datasets[["future.moose"]]
+    if (is.null(moose_fut)) {
+      moose_fut_file <- get_site_cache_file("future.moose.txt", site = community$ecosystem %||% "isle_royale")
+      if (file.exists(moose_fut_file)) moose_fut <- tryCatch(utils::read.table(moose_fut_file, header = TRUE, sep = "\t", stringsAsFactors = FALSE), error = function(e) NULL)
+    }
+    if (!is.null(moose_fut) && "ageclass" %in% names(moose_fut)) {
+      moose_fut_sub <- moose_fut[!is.na(moose_fut$ageclass) & moose_fut$ageclass != "" & moose_fut$ageclass != "NA", ]
+      moose_fut_sub <- moose_fut_sub[!duplicated(moose_fut_sub$ageclass), ]
+      moose_pch_vals <- suppressWarnings(as.numeric(moose_fut_sub$pch))
+      moose_pch_vals[is.na(moose_pch_vals)] <- moose_fut_sub$pch[is.na(moose_pch_vals)]
+      moose_shapes <- stats::setNames(moose_pch_vals, moose_fut_sub$ageclass)
+      moose_colors <- stats::setNames(moose_fut_sub$color, moose_fut_sub$ageclass)
+    } else {
+      moose_shapes <- c("calf" = 0, "yearling" = 1, "adult" = 2, "senior" = 3)
+      moose_colors <- c("calf" = "lightgreen", "yearling" = "green", "adult" = "darkgreen", "senior" = "brown")
+    }
+    
+    # Extract future table for Wolf
+    wolf_fut <- community$datasets[["future.wolf"]]
+    if (is.null(wolf_fut)) {
+      wolf_fut_file <- get_site_cache_file("future.wolf.txt", site = community$ecosystem %||% "isle_royale")
+      if (file.exists(wolf_fut_file)) wolf_fut <- tryCatch(utils::read.table(wolf_fut_file, header = TRUE, sep = "\t", stringsAsFactors = FALSE), error = function(e) NULL)
+    }
+    if (!is.null(wolf_fut) && "ageclass" %in% names(wolf_fut)) {
+      wolf_fut_sub <- wolf_fut[!is.na(wolf_fut$ageclass) & wolf_fut$ageclass != "" & wolf_fut$ageclass != "NA", ]
+      wolf_fut_sub <- wolf_fut_sub[!duplicated(wolf_fut_sub$ageclass), ]
+      wolf_pch_vals <- suppressWarnings(as.numeric(wolf_fut_sub$pch))
+      wolf_pch_vals[is.na(wolf_pch_vals)] <- wolf_fut_sub$pch[is.na(wolf_pch_vals)]
+      wolf_shapes <- stats::setNames(wolf_pch_vals, wolf_fut_sub$ageclass)
+      wolf_colors <- stats::setNames(wolf_fut_sub$color, wolf_fut_sub$ageclass)
+    } else {
+      wolf_shapes <- c("pup" = 0, "subadult" = 1, "adult" = 2)
+      wolf_colors <- c("pup" = "orange", "subadult" = "darkorange", "adult" = "black")
+    }
+    
+    species_lower <- tolower(species)
+    include_moose <- any(species_lower %in% c("moose", "host"))
+    include_wolf  <- any(species_lower %in% c("wolf", "wolves", "predator", "parasite"))
+    
+    p_base <- autoplot(community$habitat_overlay, show_landmarks = show_land, show_habitat = show_hab)
+    
+    plot_moose_fn <- function() {
+      if (is.null(community$moose_pop) || nrow(community$moose_pop) == 0) return(p_base + ggplot2::ggtitle(paste0(eco_title, " Moose (0 Individuals)")))
+      m_df <- community$moose_pop
+      m_df$ageclass <- factor(m_df$ageclass, levels = names(moose_shapes))
+      m_sf <- sf::st_as_sf(m_df, coords = c("lon", "lat"), crs = sf::st_crs(community$habitat_overlay$layer))
+      p_base +
+        ggplot2::geom_sf(data = m_sf, ggplot2::aes(shape = .data$ageclass, color = .data$ageclass),
+                         stroke = 1.0, size = 1.8, alpha = 0.85) +
+        ggplot2::scale_shape_manual(name = "Moose Age", values = moose_shapes) +
+        ggplot2::scale_color_manual(name = "Moose Age", values = moose_colors) +
+        ggplot2::ggtitle(paste0(eco_title, " Moose (", hdr_str, ")"))
+    }
+    
+    plot_wolf_fn <- function() {
+      if (is.null(community$wolf_pop) || nrow(community$wolf_pop) == 0) return(p_base + ggplot2::ggtitle(paste0(eco_title, " Wolves (0 Individuals)")))
+      w_df <- community$wolf_pop
+      w_df$ageclass <- factor(w_df$ageclass, levels = names(wolf_shapes))
+      w_sf <- sf::st_as_sf(w_df, coords = c("lon", "lat"), crs = sf::st_crs(community$habitat_overlay$layer))
+      p_base +
+        ggplot2::geom_sf(data = w_sf, ggplot2::aes(shape = .data$ageclass, color = .data$ageclass),
+                         stroke = 1.2, size = 2.2, alpha = 0.95) +
+        ggplot2::scale_shape_manual(name = "Wolf Age", values = wolf_shapes) +
+        ggplot2::scale_color_manual(name = "Wolf Age", values = wolf_colors) +
+        ggplot2::ggtitle(paste0(eco_title, " Wolves (", hdr_str, ")"))
+    }
+    
+    if (sp_mode == "separate" && include_moose && include_wolf) {
+      p1 <- plot_moose_fn()
+      p2 <- plot_wolf_fn()
+      return(cowplot::plot_grid(p1, p2, ncol = 2, align = "h"))
+    }
+    
+    if (include_moose && !include_wolf) {
+      return(plot_moose_fn())
+    }
+    
+    if (!include_moose && include_wolf) {
+      return(plot_wolf_fn())
+    }
+    
+    if (include_moose && include_wolf) {
+      m_df <- community$moose_pop
+      w_df <- community$wolf_pop
+      
+      sf_list <- list()
+      if (!is.null(m_df) && nrow(m_df) > 0) {
+        m_df$Stage <- paste0("Moose: ", m_df$ageclass)
+        m_sf <- sf::st_as_sf(m_df, coords = c("lon", "lat"), crs = sf::st_crs(community$habitat_overlay$layer))
+        sf_list[["moose"]] <- m_sf
+      }
+      if (!is.null(w_df) && nrow(w_df) > 0) {
+        w_df$Stage <- paste0("Wolf: ", w_df$ageclass)
+        w_sf <- sf::st_as_sf(w_df, coords = c("lon", "lat"), crs = sf::st_crs(community$habitat_overlay$layer))
+        sf_list[["wolf"]] <- w_sf
+      }
+      
+      if (length(sf_list) == 0) {
+        return(p_base + ggplot2::ggtitle(paste0(eco_title, " Substrate Plot (", hdr_str, ")")))
+      }
+      
+      m_labels <- paste0("Moose: ", names(moose_shapes))
+      w_labels <- paste0("Wolf: ", names(wolf_shapes))
+      
+      all_labels <- c(m_labels, w_labels)
+      all_shapes <- c(moose_shapes, wolf_shapes)
+      names(all_shapes) <- all_labels
+      all_colors <- c(moose_colors, wolf_colors)
+      names(all_colors) <- all_labels
+      
+      combined_sf <- do.call(rbind, lapply(sf_list, function(x) x[, c("id", "species", "ageclass", "Stage", "geometry")]))
+      combined_sf$Stage <- factor(combined_sf$Stage, levels = all_labels[all_labels %in% unique(combined_sf$Stage)])
+      
+      p_over <- p_base +
+        ggplot2::geom_sf(data = combined_sf, ggplot2::aes(shape = .data$Stage, color = .data$Stage),
+                         stroke = 1.1, size = 1.9, alpha = 0.90) +
+        ggplot2::scale_shape_manual(name = "Species & Stage", values = all_shapes) +
+        ggplot2::scale_color_manual(name = "Species & Stage", values = all_colors) +
+        ggplot2::ggtitle(paste0(eco_title, " Substrate Plot (", hdr_str, ")"))
+      
+      return(p_over)
+    }
+    
+    return(p_base + ggplot2::ggtitle(paste0(eco_title, " Substrate Plot (No Species Selected)")))
   }
 
   layout <- match.arg(layout)

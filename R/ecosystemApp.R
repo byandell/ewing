@@ -75,21 +75,22 @@ ecosystemInput <- function(id, ecosystem = "isle_royale") {
     shiny::sliderInput(ns("n_predators"), "Initial Predators:", min = 0, max = 60, value = 50, step = 2),
     shiny::sliderInput(ns("hex_diameter"), "Hex Diameter:", min = 0.005, max = 0.03, value = 0.01, step = 0.001),
 
-    # 3. Conditional Map Overlay Options (Substrate Plot & Census Benchmarks)
+    # 3. Conditional Substrate Plot Display Options
     shiny::conditionalPanel(
-      condition = sprintf("input['%s'] == 'Substrate Plot' || input['%s'] == 'Census Benchmarks'", ns("tabset"), ns("tabset")),
+      condition = sprintf("input['%s'] == 'Substrate Plot'", ns("tabset")),
+      shiny::div(style = "border-top: 1px solid rgba(0,0,0,0.1); margin: 4px 0 2px 0;"),
+      substrateControlInput(ns("sub_ctrls"), species = c("Moose" = "moose", "Wolves" = "wolf"), time_label = "Days")
+    ),
+
+    # 4. Conditional Census Benchmarks Overlay Options
+    shiny::conditionalPanel(
+      condition = sprintf("input['%s'] == 'Census Benchmarks'", ns("tabset")),
       shiny::div(style = "border-top: 1px solid rgba(0,0,0,0.1); margin: 4px 0 2px 0;"),
       shiny::div(
         style = "display: flex; gap: 12px; align-items: center; margin-bottom: 2px;",
-        shiny::checkboxInput(ns("show_habitat"), "Habitat Features", value = TRUE),
-        shiny::checkboxInput(ns("show_landmarks"), "Landmarks", value = TRUE)
+        shiny::checkboxInput(ns("bench_show_habitat"), "Habitat Features", value = TRUE),
+        shiny::checkboxInput(ns("bench_show_landmarks"), "Landmarks", value = TRUE)
       )
-    ),
-
-    # 4. Conditional Substrate Plot Axis Units
-    shiny::conditionalPanel(
-      condition = sprintf("input['%s'] == 'Substrate Plot'", ns("tabset")),
-      axisUnitInput(ns("substrate_axis"), time_label = "Days")
     ),
 
     # 5. Conditional Age Classes Options (Age Classes tab)
@@ -157,7 +158,7 @@ ecosystemServer <- function(id, ecosystem = "isle_royale") {
 
     status_msg <- shiny::reactiveVal("")
     sim_state <- shiny::reactiveVal(NULL)
-    sub_x_var <- axisUnitServer("substrate_axis")
+    sub_ctrls <- substrateControlServer("sub_ctrls")
     age_ctrls <- ageClassControlServer("age_ctrls")
 
     shiny::observeEvent(input$start_year, {
@@ -218,7 +219,14 @@ ecosystemServer <- function(id, ecosystem = "isle_royale") {
     output$substrate_plot <- shiny::renderPlot({
       sim <- sim_state()
       shiny::req(sim)
-      ewing_substrate(sim, x_var = sub_x_var())
+      ewing_substrate(
+        sim,
+        species = sub_ctrls$species(),
+        species_mode = sub_ctrls$species_mode(),
+        show_habitat = sub_ctrls$show_habitat(),
+        show_landmarks = sub_ctrls$show_landmarks(),
+        x_var = sub_ctrls$x_var()
+      )
     })
 
     distPlotServer("dist_plot", simres = sim_state, x_var = age_ctrls$x_var, total = age_ctrls$total, norm = age_ctrls$norm)
@@ -226,7 +234,9 @@ ecosystemServer <- function(id, ecosystem = "isle_royale") {
     output$autoplot <- shiny::renderPlot({
       sim <- sim_state()
       shiny::req(sim)
-      ggplot_ecosystem_sim(sim)
+      show_hab <- if (!is.null(input$bench_show_habitat)) input$bench_show_habitat else TRUE
+      show_land <- if (!is.null(input$bench_show_landmarks)) input$bench_show_landmarks else TRUE
+      ggplot_ecosystem_sim(sim, show_habitat = show_hab, show_landmarks = show_land)
     })
 
     output$summary_table <- shiny::renderTable({

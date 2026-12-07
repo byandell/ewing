@@ -61,6 +61,8 @@ ggplot_ewing_substrate(
 
 \item{rescale}{Logical; if `TRUE` (default for `"hex"` layout), rescales organism local coordinates so they fit strictly within each substrate patch's surface area.}
 
+\item{x_var}{Axis variable to display: `"step"` (default) or `"time"`.}
+
 \item{...}{Additional arguments}
 
 \item{object}{Object of class `ewing_substrate`}

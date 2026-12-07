@@ -2,7 +2,7 @@
 
 This document records the structure, WebAssembly patterns, and navigation integration for the interactive **Quarto Shinylive Demos Gallery** in the **ewing** package.
 
-For detailed deployment workflows and general engineering patterns, refer to [Deploy with GitHub Actions](https://byandell.github.io/Documentation/github/actions.html) and [Use pkgdown to Auto-Build GitHub Website](https://byandell.github.io/Documentation/github/pkgdown.html).
+For detailed deployment workflows and general engineering patterns, refer to [Document Tools: Deploy with GitHub Actions](https://byandell.github.io/DocumentTools/github/actions.html) and [Document Tools: Use pkgdown to Auto-Build GitHub Website](https://byandell.github.io/DocumentTools/github/pkgdown.html).
 
 ---
 
@@ -39,6 +39,7 @@ Rather than requiring `webr::install()` to download heavy compiled dependencies 
 source("shinylive_helpers.R")
 render_standalone_app("sysetholApp", height = 880)
 ```
+
 ```
 
 ### Best Practices & Advice
@@ -52,19 +53,20 @@ render_standalone_app("sysetholApp", height = 880)
    r_dir <- if (dir.exists("R")) "R" else if (dir.exists("../R")) "../R" else file.path("..", "..", "R")
    ```
 
-3. **Strip Roxygen Comments**:
+1. **Strip Roxygen Comments**:
    Prevent Pandoc JSON serialization errors by stripping docstring comments using safe vector evaluation (`!grepl`):
+
    ```r
    lines <- lines[!grepl("^\\s*#'", lines)]
    ```
 
-4. **Auto-Embed Default Datasets**:
+2. **Auto-Embed Default Datasets**:
    Serialize required configuration tables (`data/*.txt`) via `dput()` directly into `.GlobalEnv` so simulation routines (`init.simulation()`, `mydata()`) execute offline seamlessly.
 
-5. **Pixel Specifications for Graphic Outputs**:
+3. **Pixel Specifications for Graphic Outputs**:
    Use standard CSS pixel strings (`height = "400px"`, `height = "500px"`) in `shiny::plotOutput()` rather than inch strings (e.g. `"4in"`) to prevent webR graphic device initialization errors (`invalid 'width' argument`).
 
-6. **Un-name Numeric Input Values**:
+4. **Un-name Numeric Input Values**:
    Cast named numeric vectors using `as.numeric(...)[1]` when setting reactive states or calling `updateNumericInput()` to prevent `jsonlite` from serializing named vectors as JSON objects (`[object Object]`).
 
 ---
@@ -74,4 +76,4 @@ render_standalone_app("sysetholApp", height = 880)
 - **Main Site Navbar (`_pkgdown.yml`)**: Displays **Demos** prominently (`href: demos/index.html`).
 - **Demos Return Navigation (`demos/_quarto.yml`)**: Points **Home** back to `../index.html` for seamless navigation back to the main `pkgdown` portal.
 
-For publishing troubleshooting (such as Jekyll 404 resolutions and `.nojekyll` setup), see [pkgdown Guide](https://byandell.github.io/Documentation/github/pkgdown.html).
+For publishing troubleshooting (such as Jekyll 404 resolutions and `.nojekyll` setup), see [Document Tools: Use `pkgdown` to Auto-Build GitHub Website](https://byandell.github.io/DocumentTools/github/pkgdown.html).

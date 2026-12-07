@@ -97,3 +97,61 @@ ageClassControlServer <- function(id) {
     )
   })
 }
+
+#' Substrate Plot Display Controls UI Module
+#'
+#' Modular UI input controls for substrate plots supporting species selection,
+#' separate adjacent panels vs single overlay map modes, habitat layer toggles,
+#' and display axis units.
+#'
+#' @param id Module ID string
+#' @param species Named vector or character vector of species choices (default: `c("Moose" = "moose", "Wolves" = "wolf")`).
+#' @param selected Character vector of initially selected species.
+#' @param time_label Time unit label string for axis display (default: `"Days"`).
+#' @param show_habitat Logical; whether to include habitat features and landmarks checkboxes (default: `TRUE`).
+#' @export
+#' @rdname step_controls
+substrateControlInput <- function(id,
+                                  species = c("Moose" = "moose", "Wolves" = "wolf"),
+                                  selected = as.character(species),
+                                  time_label = "Days",
+                                  show_habitat = TRUE) {
+  ns <- shiny::NS(id)
+  shiny::tagList(
+    shiny::checkboxGroupInput(ns("show_species"), "Species to Display:",
+                              choices = species,
+                              selected = selected,
+                              inline = TRUE),
+    shiny::radioButtons(ns("species_mode"), "Species Mode:",
+                        choices = c("Overlay (1 Map)" = "overlay", "Separate (Adjacent Maps)" = "separate"),
+                        selected = "overlay", inline = TRUE),
+    if (show_habitat) {
+      shiny::div(
+        style = "display: flex; gap: 12px; align-items: center; margin-bottom: 2px;",
+        shiny::checkboxInput(ns("show_habitat"), "Habitat Features", value = TRUE),
+        shiny::checkboxInput(ns("show_landmarks"), "Landmarks", value = TRUE)
+      )
+    },
+    axisUnitInput(ns("axis_unit"), time_label = time_label)
+  )
+}
+
+#' Substrate Plot Display Controls Server Module
+#'
+#' Server module pairing with `substrateControlInput` resolving reactive accessors.
+#'
+#' @param id Module ID string
+#' @export
+#' @rdname step_controls
+substrateControlServer <- function(id) {
+  shiny::moduleServer(id, function(input, output, session) {
+    x_var <- axisUnitServer("axis_unit")
+    list(
+      species = shiny::reactive({ input$show_species }),
+      species_mode = shiny::reactive({ if (!is.null(input$species_mode)) input$species_mode else "overlay" }),
+      show_habitat = shiny::reactive({ if (!is.null(input$show_habitat)) input$show_habitat else TRUE }),
+      show_landmarks = shiny::reactive({ if (!is.null(input$show_landmarks)) input$show_landmarks else TRUE }),
+      x_var = x_var
+    )
+  })
+}

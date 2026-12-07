@@ -8,6 +8,8 @@
 \alias{axisUnitServer}
 \alias{ageClassControlInput}
 \alias{ageClassControlServer}
+\alias{substrateControlInput}
+\alias{substrateControlServer}
 \title{Simulation Step Size Slider and Parsing Controls}
 \usage{
 step_size_choices
@@ -23,22 +25,42 @@ axisUnitServer(id)
 ageClassControlInput(id, time_label = "Time")
 
 ageClassControlServer(id)
+
+substrateControlInput(
+  id,
+  species = c(Moose = "moose", Wolves = "wolf"),
+  selected = as.character(species),
+  time_label = "Days",
+  show_habitat = TRUE
+)
+
+substrateControlServer(id)
 }
 \arguments{
 \item{inputId}{Shiny input ID string}
 
 \item{label}{Slider label string (default: `"Steps per click:"`)}
 
-\item{selected}{Default selected step value or choice}
+\item{selected}{Character vector of initially selected species.}
 
 \item{val}{Input value from slider to parse}
 
 \item{id}{Module ID string}
 
-\item{time_label}{Time unit label string for radio button display (default: `"Time"`, e.g. `"Days"`)}
+\item{time_label}{Time unit label string for axis display (default: `"Days"`).}
+
+\item{species}{Named vector or character vector of species choices (default: `c("Moose" = "moose", "Wolves" = "wolf")`).}
+
+\item{show_habitat}{Logical; whether to include habitat features and landmarks checkboxes (default: `TRUE`).}
 }
 \description{
 Centralized utilities for discrete simulation step controls offering logarithmic
 step choices (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000), axis units selection modules (Steps vs Time/Days),
 and Age Classes display control modules.
+
+Modular UI input controls for substrate plots supporting species selection,
+separate adjacent panels vs single overlay map modes, habitat layer toggles,
+and display axis units.
+
+Server module pairing with `substrateControlInput` resolving reactive accessors.
 }

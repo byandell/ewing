@@ -47,7 +47,13 @@ add_habitat_hex_overlay(
   site = "isle_royale"
 )
 
-\method{autoplot}{habitat_hex_overlay}(object, show_landmarks = TRUE, ...)
+\method{autoplot}{habitat_hex_overlay}(
+  object,
+  show_landmarks = TRUE,
+  show_habitat = TRUE,
+  show_weights = FALSE,
+  ...
+)
 }
 \arguments{
 \item{watershed_obj}{Target spatial watershed or landscape object.}
@@ -81,6 +87,10 @@ add_habitat_hex_overlay(
 \item{landmarks}{Deprecated alias for `landmarks_sf`.}
 
 \item{show_landmarks}{Logical; if TRUE, renders moose sighting landmarks on map.}
+
+\item{show_habitat}{Logical; if TRUE, renders habitat polygon features on map.}
+
+\item{show_weights}{Logical; if TRUE, colors hex grid by habitat suitability weight score.}
 }
 \value{
 `get_habitat_features`: An `sf` data frame of habitat features clipped to the target geometry.

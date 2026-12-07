@@ -143,6 +143,7 @@ init_ecosystem_sim <- function(ecosystem = "isle_royale",
     ecosystem = ecosystem,
     moose_pop = moose_df,
     wolf_pop = wolf_df,
+    pop = list(moose = moose_df, wolf = wolf_df),
     historical_data = hist_data,
     history = hist_df,
     datafile = datafile,
@@ -303,6 +304,7 @@ run_ecosystem_sim <- function(sim_obj, nstep = 1000, refresh = 10, ...) {
     sim_obj$history <- rbind(sim_obj$history, step_df)
   }
   
+  sim_obj$pop <- list(moose = sim_obj$moose_pop, wolf = sim_obj$wolf_pop)
   sim_obj$nstep <- curr_step
   return(sim_obj)
 }

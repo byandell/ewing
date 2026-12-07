@@ -443,6 +443,8 @@ add_habitat_hex_overlay <- function(hex_obj, habitat_sf = NULL, landmarks_sf = N
 #'
 #' @param object An S3 object of class `habitat_hex_overlay`.
 #' @param show_landmarks Logical; if TRUE, renders moose sighting landmarks on map.
+#' @param show_habitat Logical; if TRUE, renders habitat polygon features on map.
+#' @param show_weights Logical; if TRUE, colors hex grid by habitat suitability weight score.
 #' @param ... Additional arguments passed to plotting functions.
 #'
 #' @return A `ggplot` object.
@@ -450,17 +452,21 @@ add_habitat_hex_overlay <- function(hex_obj, habitat_sf = NULL, landmarks_sf = N
 #' @rdname habitat
 #'
 #' @importFrom ggplot2 ggplot geom_sf aes scale_color_viridis_c theme_minimal ggtitle labs geom_sf_text
-autoplot.habitat_hex_overlay <- function(object, show_landmarks = TRUE, ...) {
+autoplot.habitat_hex_overlay <- function(object, show_landmarks = TRUE, show_habitat = TRUE, show_weights = FALSE, ...) {
   p <- ggplot2::ggplot() +
     ggplot2::geom_sf(data = object$layer, fill = "#eef4f8", color = "#2c3e50", linewidth = 0.8)
   
-  if (!is.null(object$habitat_sf) && nrow(object$habitat_sf) > 0) {
+  if (show_habitat && !is.null(object$habitat_sf) && nrow(object$habitat_sf) > 0) {
     p <- p + ggplot2::geom_sf(data = object$habitat_sf, ggplot2::aes(fill = .data$habitat_type), alpha = 0.5, color = NA)
   }
   
   if (!is.null(object$hex_habitat_sf)) {
-    p <- p + ggplot2::geom_sf(data = object$hex_habitat_sf, ggplot2::aes(color = .data$habitat_score), fill = NA, linewidth = 0.6) +
-      ggplot2::scale_color_viridis_c(option = "viridis", name = "Habitat Weight")
+    if (show_weights) {
+      p <- p + ggplot2::geom_sf(data = object$hex_habitat_sf, ggplot2::aes(color = .data$habitat_score), fill = NA, linewidth = 0.6) +
+        ggplot2::scale_color_viridis_c(option = "viridis", name = "Habitat Weight")
+    } else {
+      p <- p + ggplot2::geom_sf(data = object$hex_habitat_sf, fill = NA, color = "gray75", linewidth = 0.3)
+    }
   }
   
   if (show_landmarks && !is.null(object$landmarks_sf) && nrow(object$landmarks_sf) > 0) {
