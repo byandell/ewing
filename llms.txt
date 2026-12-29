@@ -24,7 +24,7 @@ executes this package. See also
     Ewing](https://byandell.github.io/pages/ewing/)
 - Tools and Data
   - [Predator-Prey
-    Datasets](https://github.com/byandell/ewing/blob/master/inst/doc/datasets.md)
+    Datasets](https://github.com/byandell/ewing/blob/master/inst/generic/datasets.md)
   - [Articles](https://byandell.github.io/ewing/articles/)
     - [Tutorial
       Vignette](https://byandell.github.io/ewing/articles/ewing.html)
