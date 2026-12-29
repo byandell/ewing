@@ -41,17 +41,18 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../../articles/ewing.html">Get started</a></li>
-<li class="nav-item"><a class="nav-link" href="../../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../../demos/index.html">Demos</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Guides</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-guides">
-<li><h6 class="dropdown-header" data-toc-skip>User Guides</h6></li>
-    <li><a class="dropdown-item" href="../../articles/ewing.html">Tutorial Vignette</a></li>
+<li><a class="dropdown-item" href="../../articles/ewing.html">Get started</a></li>
+    <li><a class="dropdown-item" href="../../reference/index.html">Reference</a></li>
+    <li><a class="dropdown-item" href="../../articles/datasets.html">Predator-Prey Datasets</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../../articles/devel_guide/index.html">Developer Guide</a></li>
     <li><a class="dropdown-item" href="../../articles/tech_guide/index.html">Technical Guide</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../../articles/index.html">All Guides</a></li>
   </ul>
 </li>
       </ul>
@@ -89,8 +90,8 @@ a comprehensive developer onboarding resource detailing the package
 architecture, internal state structures, Shiny module systems, and
 mathematical coordinate mappings.</p>
 <p>This developer guide is structured similarly to the <a href="https://byandell-sysgen.github.io/qtl2shiny/articles/devel_guide/" class="external-link">qtl2shiny
-Developer Guide</a>. See <a href="../../inst/doc/guides/devel_guide.html">devel_guide.md</a> for the
-process and design prompts used to build this documentation.</p>
+Developer Guide</a>. See <a href="https://github.com/byandell/ewing/blob/master/inst/doc/chats/devel_guide.md" class="external-link">devel_guide.md</a>
+for the process and design prompts used to build this documentation.</p>
 <div class="section level2">
 <h2 id="table-of-contents">Table of Contents<a class="anchor" aria-label="anchor" href="#table-of-contents"></a>
 </h2>
@@ -116,6 +117,8 @@ Runs)</a></li>
 Spatial Grids, &amp; Envelopes)</a></li>
 <li><a href="./utilities.html">Utility &amp; Companion
 Applications</a></li>
+<li><a href="./publish.html">Publishing, CI/CD &amp; Shinylive
+Demos</a></li>
 </ul>
 </li>
 <li><a href="#id_3-complete-file--module-index">3. Complete File &amp;
@@ -133,28 +136,27 @@ metadata, configurations, and scripts).</p>
 <h3 id="the-state-object-community">The State Object (<code>community</code>)<a class="anchor" aria-label="anchor" href="#the-state-object-community"></a>
 </h3>
 <p>At the center of any simulation run is a S3 class object of type
-<code>community</code>, created by <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/init.simulation.R">init.simulation()</a>.
+<code>community</code>, created by <a href="https://github.com/byandell/ewing/blob/master/R/init.simulation.R" class="external-link">init.simulation()</a>.
 The community structure comprises: - <code>pop</code>: A matrix for each
 species storing individual attributes. Rows are feature attributes, and
 columns map to individuals O(n). - <code>org</code>: Organism feature
 thresholds and rates. - <code>temp</code>: Environmental temperature and
 degree-day spline thresholds. - <code>count</code>: Historical counts
 and logs.</p>
-<p>For detailed information on state matrices, see <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/inst/doc/refactor/dataorg.md">dataorg.md</a>.</p>
 </div>
 <div class="section level3">
 <h3 id="input-configurations-excel-text-files">Input Configurations (Excel &amp; Text files)<a class="anchor" aria-label="anchor" href="#input-configurations-excel-text-files"></a>
 </h3>
 <p>The default parameters and connectivity tables are stored under
-<code>inst/extdata/</code> and <code>data/</code>: - <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/inst/extdata/default">inst/extdata/default/</a>:
+<code>inst/extdata/</code> and <code>data/</code>: - <a href="https://github.com/byandell/ewing/tree/master/inst/extdata/default" class="external-link">inst/extdata/default/</a>:
 Core default simulation organism tables
 (<code>organism.features.txt</code>, <code>future.host.txt</code>,
 <code>future.parasite.txt</code>, <code>host.parasite.txt</code>,
 <code>substrate.host.txt</code>, <code>substrate.parasite.txt</code>,
 <code>substrate.substrate.txt</code>, <code>temperature.base.txt</code>,
-<code>temperature.par.txt</code>). - <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/data/default.xlsx">default.xlsx</a>:
+<code>temperature.par.txt</code>). - <a href="https://github.com/byandell/ewing/blob/master/data/default.xlsx" class="external-link">default.xlsx</a>:
 Baseline Excel spreadsheet containing all configuration parameter
-sheets. - <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/data/simdata.rda">simdata.rda</a>:
+sheets. - <a href="https://github.com/byandell/ewing/blob/master/data/simdata.rda" class="external-link">simdata.rda</a>:
 Pre-computed discrete simulation runs used for envelope testing.</p>
 <hr>
 </div>
@@ -172,20 +174,27 @@ communication using reactive interfaces, and the central download router
 framework.</li>
 <li>
 <strong><a href="./simulation.html">Simulation &amp; Parameters
-Setup</a></strong> Examine how parameter worksheets are parsed (<a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/initParApp.R">initParApp.R</a>)
-and how simulations are stepped forward (<a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/simApp.R">simApp.R</a>).</li>
+Setup</a></strong> Examine how parameter worksheets are parsed
+(<code>R/initParApp.R</code>) and how simulations are stepped forward
+(<code>R/simApp.R</code>).</li>
 <li>
 <strong><a href="./visualization.html">Dynamic
-Visualizations</a></strong> Trace age class plotting (<a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/distPlotApp.R">distPlotApp.R</a>),
-spatial triangular grids (<a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/substrateApp.R">substrateApp.R</a>),
-and confidence envelope bounds (<a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/envPlotApp.R">envPlotApp.R</a>).</li>
+Visualizations</a></strong> Trace age class plotting
+(<code>R/distPlotApp.R</code>), spatial triangular grids
+(<code>R/substrateApp.R</code>), and confidence envelope bounds
+(<code>R/envPlotApp.R</code>).</li>
 <li>
 <strong><a href="./utilities.html">Utility &amp; Companion
-Modules</a></strong> Explore file exports (<a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/downloadApp.R">downloadApp.R</a>)
+Modules</a></strong> Explore file exports (<code>R/downloadApp.R</code>)
 and developer test applications (<code>futureApp</code>,
 <code>initApp</code>). Interactive Leaflet GIS exploration is provided
 by the standalone <a href="https://github.com/byandell/hexmap" class="external-link"><code>hexmap</code></a>
 package.</li>
+<li>
+<strong><a href="./publish.html">Publishing, CI/CD &amp; Shinylive
+Demos</a></strong> Learn how the <code>pkgdown</code> site, Quarto
+Shinylive WebAssembly demos (<code>demos/shinylive_helpers.R</code>),
+and GitHub Actions workflow are built and deployed.</li>
 </ol>
 <hr>
 </div>
@@ -211,8 +220,8 @@ the <code>R/</code> directory, mapped to their design roles:</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/ewingApp.R">ewingApp.R</a></td>
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/ewingApp.R#L31">ewingServer()</a></td>
+<td><code>R/ewingApp.R</code></td>
+<td><code><a href="../../reference/ewingApp.html">ewingServer()</a></code></td>
 <td>
 <code><a href="../../reference/ewingApp.html">ewingInput()</a></code>, <code><a href="../../reference/ewingApp.html">ewingOutput()</a></code>
 </td>
@@ -222,7 +231,7 @@ tabs switching between <code>nsim = 1</code> and
 <code>nsim &gt; 1</code> modes.</td>
 </tr>
 <tr class="even">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/ecosystem_sim.R">ecosystem_sim.R</a></td>
+<td><code>R/ecosystem_sim.R</code></td>
 <td><code><a href="../../reference/ecosystem_sim.html">init_ecosystem_sim()</a></code></td>
 <td><code><a href="../../reference/ecosystem_sim.html">ggplot_ecosystem_sim()</a></code></td>
 <td>Generalized Engine</td>
@@ -230,7 +239,7 @@ tabs switching between <code>nsim = 1</code> and
 <code><a href="../../reference/get_site_cache_file.html">get_site_cache_file()</a></code> site cache resolver.</td>
 </tr>
 <tr class="odd">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/ecosystemApp.R">ecosystemApp.R</a></td>
+<td><code>R/ecosystemApp.R</code></td>
 <td><code><a href="../../reference/ecosystemApp.html">ecosystemServer()</a></code></td>
 <td>
 <code><a href="../../reference/ecosystemApp.html">ecosystemInput()</a></code>, <code><a href="../../reference/ecosystemApp.html">ecosystemOutput()</a></code>
@@ -240,7 +249,7 @@ tabs switching between <code>nsim = 1</code> and
 site asset resolution.</td>
 </tr>
 <tr class="even">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/isle_royale_sim.R">isle_royale_sim.R</a></td>
+<td><code>R/isle_royale_sim.R</code></td>
 <td><code><a href="../../reference/isle_royale_sim.html">init_isle_royale_sim()</a></code></td>
 <td><code><a href="../../reference/isle_royale_sim.html">ggplot_isle_royale_sim()</a></code></td>
 <td>Wrapper Shell</td>
@@ -248,7 +257,7 @@ site asset resolution.</td>
 <code>ecosystem_sim.R</code>.</td>
 </tr>
 <tr class="odd">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/IsleRoyaleApp.R">IsleRoyaleApp.R</a></td>
+<td><code>R/IsleRoyaleApp.R</code></td>
 <td><code><a href="../../reference/IsleRoyaleApp.html">IsleRoyaleServer()</a></code></td>
 <td>
 <code><a href="../../reference/IsleRoyaleApp.html">IsleRoyaleInput()</a></code>, <code><a href="../../reference/IsleRoyaleApp.html">IsleRoyaleOutput()</a></code>
@@ -258,8 +267,8 @@ site asset resolution.</td>
 <code>ecosystemApp.R</code>.</td>
 </tr>
 <tr class="even">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/initParApp.R">initParApp.R</a></td>
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/initParApp.R#L29">initParServer()</a></td>
+<td><code>R/initParApp.R</code></td>
+<td><code><a href="../../reference/initParApp.html">initParServer()</a></code></td>
 <td>
 <code><a href="../../reference/initParApp.html">initParInput()</a></code>, <code><a href="../../reference/initParApp.html">initParOutput()</a></code>
 </td>
@@ -268,8 +277,8 @@ site asset resolution.</td>
 summaries of species attributes.</td>
 </tr>
 <tr class="odd">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/simApp.R">simApp.R</a></td>
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/simApp.R#L31">simServer()</a></td>
+<td><code>R/simApp.R</code></td>
+<td><code><a href="../../reference/simApp.html">simServer()</a></code></td>
 <td>
 <code><a href="../../reference/simApp.html">simInput()</a></code>, <code><a href="../../reference/simApp.html">simUI()</a></code>
 </td>
@@ -278,8 +287,8 @@ summaries of species attributes.</td>
 <code>nsim</code> toggle, and runs step-wise stochastic iterations.</td>
 </tr>
 <tr class="even">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/distPlotApp.R">distPlotApp.R</a></td>
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/distPlotApp.R#L30">distPlotServer()</a></td>
+<td><code>R/distPlotApp.R</code></td>
+<td><code><a href="../../reference/distPlotApp.html">distPlotServer()</a></code></td>
 <td>
 <code><a href="../../reference/distPlotApp.html">distPlotInput()</a></code>, <code><a href="../../reference/distPlotApp.html">distPlotOutput()</a></code>
 </td>
@@ -288,8 +297,8 @@ summaries of species attributes.</td>
 steps.</td>
 </tr>
 <tr class="odd">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/substrateApp.R">substrateApp.R</a></td>
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/substrateApp.R#L31">substrateServer()</a></td>
+<td><code>R/substrateApp.R</code></td>
+<td><code><a href="../../reference/substrateApp.html">substrateServer()</a></code></td>
 <td>
 <code><a href="../../reference/substrateApp.html">substrateInput()</a></code>, <code><a href="../../reference/substrateApp.html">substrateOutput()</a></code>
 </td>
@@ -298,8 +307,8 @@ steps.</td>
 coordinate translations.</td>
 </tr>
 <tr class="even">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/envPlotApp.R">envPlotApp.R</a></td>
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/envPlotApp.R#L30">envPlotServer()</a></td>
+<td><code>R/envPlotApp.R</code></td>
+<td><code><a href="../../reference/envPlotApp.html">envPlotServer()</a></code></td>
 <td>
 <code><a href="../../reference/envPlotApp.html">envPlotInput()</a></code>, <code><a href="../../reference/envPlotApp.html">envPlotOutput()</a></code>
 </td>
@@ -308,8 +317,8 @@ coordinate translations.</td>
 multi-simulation bounds.</td>
 </tr>
 <tr class="odd">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/downloadApp.R">downloadApp.R</a></td>
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/downloadApp.R#L26">downloadServer()</a></td>
+<td><code>R/downloadApp.R</code></td>
+<td><code><a href="../../reference/downloadApp.html">downloadServer()</a></code></td>
 <td>
 <code><a href="../../reference/downloadApp.html">downloadInput()</a></code>, <code>downloadOutput()</code>
 </td>
@@ -318,8 +327,8 @@ multi-simulation bounds.</td>
 CSV tables and PDF documents with exit lock protections.</td>
 </tr>
 <tr class="even">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/futureApp.R">futureApp.R</a></td>
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/futureApp.R#L44">futureServer()</a></td>
+<td><code>R/futureApp.R</code></td>
+<td><code><a href="../../reference/futureApp.html">futureServer()</a></code></td>
 <td>
 <code><a href="../../reference/futureApp.html">futureInput()</a></code>, <code><a href="../../reference/futureApp.html">futureOutput()</a></code>
 </td>
@@ -328,7 +337,7 @@ CSV tables and PDF documents with exit lock protections.</td>
 <code>future.events</code> runs directly without iterations.</td>
 </tr>
 <tr class="odd">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/fivePlotApp.R">fivePlotApp.R</a></td>
+<td><code>R/fivePlotApp.R</code></td>
 <td><code><a href="../../reference/fivePlotApp.html">fivePlotApp()</a></code></td>
 <td>(Standalone)</td>
 <td>Mini App / Explorer Tool</td>
@@ -336,7 +345,7 @@ CSV tables and PDF documents with exit lock protections.</td>
 interactive baseline splines.</td>
 </tr>
 <tr class="even">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/fiveShowApp.R">fiveShowApp.R</a></td>
+<td><code>R/fiveShowApp.R</code></td>
 <td><code><a href="../../reference/fiveShowApp.html">fiveShowApp()</a></code></td>
 <td>(Standalone)</td>
 <td>Mini App / Explorer Tool</td>
@@ -344,7 +353,7 @@ interactive baseline splines.</td>
 click-to-move interactive baseline splines.</td>
 </tr>
 <tr class="odd">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/fivetimeApp.R">fivetimeApp.R</a></td>
+<td><code>R/fivetimeApp.R</code></td>
 <td><code><a href="../../reference/fivetimeApp.html">fivetimeApp()</a></code></td>
 <td>(Standalone)</td>
 <td>Mini App / Explorer Tool</td>
@@ -352,8 +361,8 @@ click-to-move interactive baseline splines.</td>
 binary search target goal curves.</td>
 </tr>
 <tr class="even">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/initApp.R">initApp.R</a></td>
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/initApp.R#L35">initServer()</a></td>
+<td><code>R/initApp.R</code></td>
+<td><code><a href="../../reference/initApp.html">initServer()</a></code></td>
 <td>
 <code>initInput()</code>, <code><a href="../../reference/initApp.html">initOutput()</a></code>
 </td>
@@ -362,8 +371,8 @@ binary search target goal curves.</td>
 statistics immediately upon initialization.</td>
 </tr>
 <tr class="odd">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/origEwingApp.R">origEwingApp.R</a></td>
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/origEwingApp.R#L30">origEwingServer()</a></td>
+<td><code>R/origEwingApp.R</code></td>
+<td><code><a href="../../reference/origEwingApp.html">origEwingServer()</a></code></td>
 <td>
 <code><a href="../../reference/origEwingApp.html">origEwingInput()</a></code>, <code><a href="../../reference/origEwingApp.html">origEwingOutput()</a></code>
 </td>
@@ -372,8 +381,8 @@ statistics immediately upon initialization.</td>
 regression validation.</td>
 </tr>
 <tr class="even">
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/multApp.R">multApp.R</a></td>
-<td><a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/multApp.R#L35">multServer()</a></td>
+<td><code>R/multApp.R</code></td>
+<td><code><a href="../../reference/multApp.html">multServer()</a></code></td>
 <td>
 <code><a href="../../reference/multApp.html">multInput()</a></code>, <code><a href="../../reference/multApp.html">multOutput()</a></code>
 </td>

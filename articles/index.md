@@ -4,6 +4,8 @@
 
 - [Ewing Individual-Based
   Modeling](https://byandell.github.io/ewing/articles/ewing.md):
+- [Predator-Prey
+  Datasets](https://byandell.github.io/ewing/articles/datasets.md):
 
 ### Developer Guide
 
@@ -17,6 +19,8 @@
   Modules](https://byandell.github.io/ewing/articles/devel_guide/visualization.md):
 - [Utility & Companion Application
   Modules](https://byandell.github.io/ewing/articles/devel_guide/utilities.md):
+- [Publishing, CI/CD & Shinylive
+  Demos](https://byandell.github.io/ewing/articles/devel_guide/publish.md):
 
 ### Technical Guide
 
