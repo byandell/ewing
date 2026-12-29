@@ -49,8 +49,11 @@ jobs:
           quarto render
         shell: bash
 
-      - name: Disable Jekyll for GitHub Pages
-        run: touch docs/.nojekyll
+      - name: Add Guides Redirect & Disable Jekyll for GitHub Pages
+        run: |
+          mkdir -p docs/guides
+          printf '<!doctype html><meta http-equiv="refresh" content="0; url=../articles/index.html"><title>Guides</title>\n' > docs/guides/index.html
+          touch docs/.nojekyll
         shell: bash
 
       - name: Deploy to GitHub pages 🚀

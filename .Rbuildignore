@@ -17,6 +17,7 @@ inst/examples
 ^_pkgdown\.yml$
 ^\.github$
 ^vignettes/devel_guide$
+^vignettes/tech_guide$
 ^docs$
 ^demos$
 ^\.quarto$

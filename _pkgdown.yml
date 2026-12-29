@@ -20,28 +20,35 @@ template:
 
 navbar:
   structure:
-    left:  [intro, reference, demos, articles, news]
+    left:  [demos, guides, news]
     right: [search, github]
   components:
     demos:
       text: Demos
       href: demos/index.html
-    articles:
+    guides:
       text: Guides
       menu:
-        - text: "User Guides"
-        - text: "Tutorial Vignette"
+        - text: "Get started"
           href: articles/ewing.html
+        - text: "Reference"
+          href: reference/index.html
+        - text: "Predator-Prey Datasets"
+          href: articles/datasets.html
         - text: "-------"
         - text: "Developer Guide"
           href: articles/devel_guide/index.html
         - text: "Technical Guide"
           href: articles/tech_guide/index.html
+        - text: "-------"
+        - text: "All Guides"
+          href: articles/index.html
 
 articles:
   - title: "User Documentation"
     contents:
       - ewing
+      - datasets
   - title: "Developer Guide"
     contents:
       - "devel_guide/index"
@@ -49,6 +56,7 @@ articles:
       - "devel_guide/simulation"
       - "devel_guide/visualization"
       - "devel_guide/utilities"
+      - "devel_guide/publish"
   - title: "Technical Guide"
     contents:
       - "tech_guide/index"

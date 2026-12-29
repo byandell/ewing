@@ -24,12 +24,13 @@ See also
   - [SystemsEthology](https://byandell.github.io/SystemsEthology): draft book
   - [Systems Ethology--The Life and Work of Bland Ewing](https://byandell.github.io/pages/ewing/)
 - Tools and Data
-  - [Predator-Prey Datasets](https://github.com/byandell/ewing/blob/master/inst/doc/guides/datasets.md)
-  - [Articles](https://byandell.github.io/ewing/articles/)
-    - [Tutorial Vignette](https://byandell.github.io/ewing/articles/ewing.html)
+  - [Demos](https://byandell.github.io/ewing/demos/)
+  - [Guides](https://byandell.github.io/ewing/articles/)
+    - [Get started](https://byandell.github.io/ewing/articles/ewing.html)
+    - [Reference](https://byandell.github.io/ewing/reference/)
+    - [Predator-Prey Datasets](https://byandell.github.io/ewing/articles/datasets.html)
     - [Developer Guide](https://byandell.github.io/ewing/articles/devel_guide/)
     - [Technical Guide](https://byandell.github.io/ewing/articles/tech_guide/)
-  - [Demos](https://byandell.github.io/ewing/demos/)
   - [Systems Ethology App](https://connect.doit.wisc.edu/SystemsEthology)
 
 # Install and Run Package
