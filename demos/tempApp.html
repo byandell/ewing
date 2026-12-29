@@ -250,6 +250,7 @@ library(rlang)
 library(splines)
 library(stats)
 library(graphics)
+.ewing_pkg &lt;- "ewing"
 
 # --- Auto-Included Data Table: future.host ---
 future.host &lt;- structure(list(current = c("crawler", "first.instar", "first.molt", 
@@ -3555,7 +3556,7 @@ NULL
 NULL
 
 # --- Source: init.simulation.R ---
-init.simulation &lt;- function( package = "ewing", 
+init.simulation &lt;- function( package = .ewing_pkg, 
                              count = 200,
                              interact = FALSE,
                              messages = TRUE,

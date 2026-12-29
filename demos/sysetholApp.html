@@ -252,6 +252,7 @@ library(rlang)
 library(splines)
 library(stats)
 library(graphics)
+.ewing_pkg &lt;- "ewing"
 
 # --- Auto-Included Data Table: future.host ---
 future.host &lt;- structure(list(current = c("crawler", "first.instar", "first.molt", 
@@ -3557,7 +3558,7 @@ NULL
 NULL
 
 # --- Source: init.simulation.R ---
-init.simulation &lt;- function( package = "ewing", 
+init.simulation &lt;- function( package = .ewing_pkg, 
                              count = 200,
                              interact = FALSE,
                              messages = TRUE,
@@ -6155,6 +6156,140 @@ multOutput &lt;- function(id) {
   )
 }
 
+# --- Source: default_choices.R ---
+default_choices &lt;- function(ecosystem = "default") {
+  pkg_dir &lt;- ""
+  
+  if (is.character(ecosystem) &amp;&amp; length(ecosystem) == 1 &amp;&amp; nzchar(ecosystem)) {
+    if (dir.exists(ecosystem)) {
+      pkg_dir &lt;- ecosystem
+    } else {
+      pkg_dir &lt;- system.file(file.path("extdata", ecosystem), package = .ewing_pkg)
+      if (pkg_dir == "" || !dir.exists(pkg_dir)) {
+        pkg_dir &lt;- file.path("inst", "extdata", ecosystem)
+      }
+    }
+  }
+  
+  found &lt;- character(0)
+  if (dir.exists(pkg_dir)) {
+    files &lt;- list.files(pkg_dir, pattern = "\\.(txt|csv|tsv)$", full.names = FALSE)
+    if (length(files) &gt; 0) {
+      found &lt;- tools::file_path_sans_ext(files)
+    }
+  }
+  
+  if (length(found) == 0) {
+    if (identical(ecosystem, "isle_royale")) {
+      found &lt;- c(
+        "organism.features", "future.moose", "future.wolf",
+        "moose.wolf", "substrate.moose", "substrate.wolf",
+        "substrate.substrate"
+      )
+    } else {
+      found &lt;- c(
+        "organism.features", "future.host", "future.parasite",
+        "host.parasite", "substrate.host", "substrate.parasite",
+        "substrate.substrate", "temperature.base", "temperature.par"
+      )
+    }
+  }
+  
+  if ("organism.features" %in% found) {
+    found &lt;- c("organism.features", setdiff(found, "organism.features"))
+  }
+  found
+}
+
+default_choice &lt;- function(ecosystem = "default") {
+  default_choices(ecosystem = ecosystem)
+}
+
+available_ecosystems &lt;- function(extra_dirs = character(0)) {
+  pkg_dir &lt;- system.file("extdata", package = .ewing_pkg)
+  if (pkg_dir == "" || !dir.exists(pkg_dir)) {
+    pkg_dir &lt;- file.path("inst", "extdata")
+  }
+  
+  dirs &lt;- character(0)
+  if (dir.exists(pkg_dir)) {
+    dirs &lt;- list.dirs(pkg_dir, full.names = FALSE, recursive = FALSE)
+  }
+  
+  if (length(extra_dirs) &gt; 0) {
+    for (ed in extra_dirs) {
+      if (dir.exists(ed)) {
+        sub_dirs &lt;- list.dirs(ed, full.names = FALSE, recursive = FALSE)
+        dirs &lt;- c(dirs, sub_dirs, ed)
+      }
+    }
+  }
+  
+  dirs &lt;- unique(dirs[nzchar(dirs)])
+  if (length(dirs) == 0) {
+    dirs &lt;- c("default", "isle_royale")
+  }
+  
+  # Ensure "default" is first if present
+  if ("default" %in% dirs) {
+    dirs &lt;- c("default", setdiff(dirs, "default"))
+  }
+  
+  dirs
+}
+
+# --- Source: discover_dataset_tables.R ---
+discover_dataset_tables &lt;- function(datafile = "", sim = NULL, ecosystem = "default") {
+  found &lt;- character(0)
+  
+  eco &lt;- if (!is.null(sim) &amp;&amp; !is.null(sim$ecosystem) &amp;&amp; is.character(sim$ecosystem) &amp;&amp; nzchar(sim$ecosystem)) {
+    sim$ecosystem
+  } else {
+    ecosystem
+  }
+  
+  # 1. Inspect datafile directory
+  d_path &lt;- if (is.character(datafile) &amp;&amp; datafile != "") {
+    datafile
+  } else if (!is.null(sim) &amp;&amp; !is.null(sim$datafile) &amp;&amp; is.character(sim$datafile) &amp;&amp; datafile != "") {
+    sim$datafile
+  } else ""
+  
+  if (d_path != "" &amp;&amp; file.exists(d_path)) {
+    if (dir.exists(d_path)) {
+      files &lt;- list.files(d_path, pattern = "\\.(txt|csv|tsv)$", full.names = FALSE)
+      if (length(files) &gt; 0) {
+        found &lt;- tools::file_path_sans_ext(files)
+      }
+    } else if (grepl("\\.xlsx$", d_path, ignore.case = TRUE)) {
+      sheets &lt;- tryCatch(readxl::excel_sheets(d_path), error = function(e) character(0))
+      if (length(sheets) &gt; 0) found &lt;- sheets
+    }
+  }
+  
+  # 2. Inspect sim$datasets if present
+  if (!is.null(sim) &amp;&amp; !is.null(sim$datasets)) {
+    found &lt;- unique(c(found, names(sim$datasets)))
+  }
+  if (!is.null(sim) &amp;&amp; !is.null(sim$community) &amp;&amp; !is.null(sim$community$datasets)) {
+    found &lt;- unique(c(found, names(sim$community$datasets)))
+  }
+  
+  # Filter out any .rds spatial layers or non-table objects
+  found &lt;- found[!grepl("\\.rds$", found, ignore.case = TRUE)]
+  
+  # 3. Default fallback choices if nothing found
+  if (length(found) == 0) {
+    found &lt;- default_choices(eco)
+  } else {
+    if ("organism.features" %in% found) {
+      found &lt;- c("organism.features", setdiff(found, "organism.features"))
+    }
+  }
+  
+  unique(found)
+}
+
 # --- Source: inputApp.R ---
 inputApp &lt;- function(title = "Input Data Explorer", ecosystem = "default") {
   ui &lt;- bslib::page_sidebar(
@@ -6228,7 +6363,7 @@ inputAppServer &lt;- function(id, simres = shiny::reactiveVal(NULL), datafile = 
           if (dir.exists(eco)) {
             target_eco_dir &lt;- eco
           } else {
-            pkg_dir &lt;- system.file(file.path("extdata", eco), package = "ewing")
+            pkg_dir &lt;- system.file(file.path("extdata", eco), package = .ewing_pkg)
             if (pkg_dir == "" || !dir.exists(pkg_dir)) {
               pkg_dir &lt;- file.path("inst", "extdata", eco)
             }
@@ -6294,7 +6429,7 @@ inputAppServer &lt;- function(id, simres = shiny::reactiveVal(NULL), datafile = 
 
         # 4. Fallback to reading from default package directory
         if (is.null(res) || !is.data.frame(res) || nrow(res) == 0) {
-          pkg_dir &lt;- system.file("extdata/default", package = "ewing")
+          pkg_dir &lt;- system.file("extdata/default", package = .ewing_pkg)
           if (pkg_dir == "" || !dir.exists(pkg_dir)) pkg_dir &lt;- file.path("inst", "extdata", "default")
           if (dir.exists(pkg_dir)) {
             txt_path &lt;- file.path(pkg_dir, paste0(name, ".txt"))
