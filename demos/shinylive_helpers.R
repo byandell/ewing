@@ -23,7 +23,8 @@ render_standalone_app <- function(app_name, height = 800) {
     cat("library(splines)\n")
   }
   cat("library(stats)\n")
-  cat("library(graphics)\n\n")
+  cat("library(graphics)\n")
+  cat('.ewing_pkg <- "ewing"\n\n')
   
   # Locate R and data directories robustly regardless of current working directory
   r_dir <- if (dir.exists("R")) "R" else if (dir.exists("../R")) "../R" else file.path("..", "..", "R")
@@ -111,12 +112,12 @@ render_standalone_app <- function(app_name, height = 800) {
     hexmoveApp  = c(sim_core_files, "step_controls.R", "initParApp.R", "initApp.R", "substrateApp.R", "hexmoveApp.R"),
     sysetholApp = c(
       sim_core_files, "step_controls.R", "initParApp.R", "initApp.R", "substrateApp.R", "distPlotApp.R",
-      "multApp.R", "inputApp.R", "origEwingApp.R", "envPlotApp.R", "downloadApp.R",
+      "multApp.R", "default_choices.R", "discover_dataset_tables.R", "inputApp.R", "origEwingApp.R", "envPlotApp.R", "downloadApp.R",
       "simApp.R", "futureApp.R", "sysetholApp.R"
     ),
     IsleRoyaleApp = c(
       sim_core_files, "step_controls.R", "initParApp.R", "initApp.R", "substrateApp.R", "distPlotApp.R",
-      "multApp.R", "inputApp.R", "habitat.R", "ecosystem_sim.R", "ecosystemApp.R", "isle_royale_sim.R", "IsleRoyaleApp.R"
+      "multApp.R", "default_choices.R", "discover_dataset_tables.R", "inputApp.R", "habitat.R", "ecosystem_sim.R", "ecosystemApp.R", "isle_royale_sim.R", "IsleRoyaleApp.R"
     )
   )
   
@@ -126,6 +127,7 @@ render_standalone_app <- function(app_name, height = 800) {
     if (file.exists(fp)) {
       lines <- readLines(fp, warn = FALSE)
       lines <- lines[!grepl("^\\s*#'", lines)]
+      lines <- gsub('package\\s*=\\s*["\']ewing["\']', 'package = .ewing_pkg', lines)
       cat(paste0("# --- Source: ", f, " ---\n"))
       cat(paste(lines, collapse = "\n"))
       cat("\n\n")
