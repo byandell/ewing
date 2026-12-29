@@ -6,7 +6,7 @@ To install this file globally on your system, run:
 
 ```bash
 mkdir -p ~/.gemini/config
-cp inst/doc/global_agents_template.md ~/.gemini/config/AGENTS.md
+cp inst/generic/global_agents_template.md ~/.gemini/config/AGENTS.md
 ```
 
 ---

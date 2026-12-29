@@ -24,7 +24,7 @@ When changes are pushed to `main`, GitHub Actions automatically builds and deplo
 
 - **WebAssembly Font Compatibility**: `bslib::font_google()` relies on native `libcurl` network calls which crash inside `webR`. In `ewing` apps, Google Fonts are loaded via CSS `<link>` imports in `shiny::tags$head`.
 - **Server-Side Build**: All WebAssembly assets (`docs/demos/`) are built dynamically by CI/CD and are kept untracked in `.gitignore`.
-- **Workflow Location**: Pipeline logic is defined in [.github/workflows/pkgdown.yaml](../../.github/workflows/pkgdown.yaml).
+- **Workflow Location**: Pipeline logic is defined in [.github/workflows/pkgdown.yaml](../../../.github/workflows/pkgdown.yaml).
 
 For workflow diagrams, full YAML examples, WASM security requirements (`embed-resources: false`), and `.nojekyll` configuration details, see [Document Tools: Deploy with GitHub Actions](https://byandell.github.io/DocumentTools/github/actions.html).
 

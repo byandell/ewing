@@ -4,7 +4,7 @@ All Shinylive WebAssembly demonstration applications and documentation have been
 ### Summary of Architecture & Design
 
 1. **Targeted Quarto Shinylive Demo Applications (`demos/*.qmd`)**:
-   All 6 Shinylive demo documents ([sysetholApp.qmd](../demos/sysetholApp.qmd), [fivePlotApp.qmd](../demos/fivePlotApp.qmd), [fiveShowApp.qmd](../demos/fiveShowApp.qmd), [tempApp.qmd](../demos/tempApp.qmd), [triangleApp.qmd](../demos/triangleApp.qmd), [hexmoveApp.qmd](../demos/hexmoveApp.qmd)) use `render_standalone_app()` to dynamically bundle app-specific R code blocks:
+   All 6 Shinylive demo documents ([sysetholApp.qmd](../../../demos/sysetholApp.qmd), [fivePlotApp.qmd](../../../demos/fivePlotApp.qmd), [fiveShowApp.qmd](../../../demos/fiveShowApp.qmd), [tempApp.qmd](../../../demos/tempApp.qmd), [triangleApp.qmd](../../../demos/triangleApp.qmd), [hexmoveApp.qmd](../../../demos/hexmoveApp.qmd)) use `render_standalone_app()` to dynamically bundle app-specific R code blocks:
 
    ```r
    ```{r, echo=FALSE, results='asis'}

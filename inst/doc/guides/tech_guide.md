@@ -19,43 +19,43 @@ The Technical Guide is organized into five specialized domain vignettes under `v
 
 | Technical Vignette | Domain Scope | Code Base / R Files | Accompanying Shinylive Demo |
 | :--- | :--- | :--- | :--- |
-| **[index.Rmd](../../vignettes/tech_guide/index.Rmd)** | Overview & Table of Contents | N/A | [demos/index.qmd](../../demos/index.qmd) |
-| **[engine.Rmd](../../vignettes/tech_guide/engine.Rmd)** | Simulation Engine & Event Scheduling | `R/community.R`, `R/Org.R`, `R/event.R` | [demos/sysetholApp.qmd](../../demos/sysetholApp.qmd) |
-| **[geometry.Rmd](../../vignettes/tech_guide/geometry.Rmd)** | Substrate Geometry & Grid Movement | `R/triangle.R`, `R/substrate_triangle.R`, `R/ewing_substrate.R` | [demos/triangleApp.qmd](../../demos/triangleApp.qmd), [demos/hexmoveApp.qmd](../../demos/hexmoveApp.qmd) |
-| **[thermal.Rmd](../../vignettes/tech_guide/thermal.Rmd)** | Thermal Regimes & Spline Sensitivity | `R/temp.R`, `R/spline.R`, `R/five.R` | [demos/tempApp.qmd](../../demos/tempApp.qmd), [demos/fivePlotApp.qmd](../../demos/fivePlotApp.qmd), [demos/fiveShowApp.qmd](../../demos/fiveShowApp.qmd) |
-| **[gis.Rmd](../../vignettes/tech_guide/gis.Rmd)** | GIS Watersheds & Spatial Overlay | `R/habitat.R`, `R/ewing_substrate.R` | [byandell/hexmap](https://github.com/byandell/hexmap) |
+| **[index.Rmd](../../../vignettes/tech_guide/index.Rmd)** | Overview & Table of Contents | N/A | [demos/index.qmd](../../../demos/index.qmd) |
+| **[engine.Rmd](../../../vignettes/tech_guide/engine.Rmd)** | Simulation Engine & Event Scheduling | `R/community.R`, `R/Org.R`, `R/event.R` | [demos/sysetholApp.qmd](../../../demos/sysetholApp.qmd) |
+| **[geometry.Rmd](../../../vignettes/tech_guide/geometry.Rmd)** | Substrate Geometry & Grid Movement | `R/triangle.R`, `R/substrate_triangle.R`, `R/ewing_substrate.R` | [demos/triangleApp.qmd](../../../demos/triangleApp.qmd), [demos/hexmoveApp.qmd](../../../demos/hexmoveApp.qmd) |
+| **[thermal.Rmd](../../../vignettes/tech_guide/thermal.Rmd)** | Thermal Regimes & Spline Sensitivity | `R/temp.R`, `R/spline.R`, `R/five.R` | [demos/tempApp.qmd](../../../demos/tempApp.qmd), [demos/fivePlotApp.qmd](../../../demos/fivePlotApp.qmd), [demos/fiveShowApp.qmd](../../../demos/fiveShowApp.qmd) |
+| **[gis.Rmd](../../../vignettes/tech_guide/gis.Rmd)** | GIS Watersheds & Spatial Overlay | `R/habitat.R`, `R/ewing_substrate.R` | [byandell/hexmap](https://github.com/byandell/hexmap) |
 
 ---
 
 ## 3. Prompts & Results History by Technical Domain
 
-### I. Simulation Engine ([engine.Rmd](../../vignettes/tech_guide/engine.Rmd))
+### I. Simulation Engine ([engine.Rmd](../../../vignettes/tech_guide/engine.Rmd))
 - **Prompts**: Document the leftist-tree event queue scheduling, competing risk stage transitions, matrix state representations (`organism.features`, `future.host`, `future.parasite`), and degree-day event clocks.
 - **Results**:
   - Detailed the $O(\log N)$ event insertion/deletion mechanics of the leftist binary tree (`R/Org.R`).
   - Mapped species transition hazard functions and discrete step integration loops (`future.events()`).
   - Integrated full step execution controls (+1, +10, +100 events) into the serverless `sysetholApp.qmd` Shinylive demo.
 
-### II. Substrate Geometry ([geometry.Rmd](../../vignettes/tech_guide/geometry.Rmd))
+### II. Substrate Geometry ([geometry.Rmd](../../../vignettes/tech_guide/geometry.Rmd))
 - **Prompts**: Formalize the triangular coordinate system $(a, b, c)$ satisfying $c = -(a+b)$, grid scaling $[0, W_{sub}]$, 6-sided hexagonal polygon overlays, and organism movement algorithms.
 - **Results**:
   - Formulated `tricoord` mathematical properties and coordinate vector operators (`+`, `-`).
   - Specified `create_hex_overlay()` bounding box calculations and triangular tile geometry (`R/substrate_triangle.R`).
   - Built `demos/triangleApp.qmd` and `demos/hexmoveApp.qmd` enabling real-time interactive stepping and species spatial tracking in WebAssembly.
 
-### III. Thermal Regimes ([thermal.Rmd](../../vignettes/tech_guide/thermal.Rmd))
+### III. Thermal Regimes ([thermal.Rmd](../../../vignettes/tech_guide/thermal.Rmd))
 - **Prompts**: Document daily thermal cycle spline interpolation (`temp.design`), degree-day accumulation (`activeTemp`), and 5-parameter mean sensitivity search algorithms (`five.plot`, `five.show`).
 - **Results**:
   - Derived spline node movement math and binary search logic for target relative means.
   - Implemented interactive spline knot drag-and-drop in `demos/tempApp.qmd`, `demos/fivePlotApp.qmd`, and `demos/fiveShowApp.qmd`.
 
-### IV. GIS Watershed Overlays ([gis.Rmd](../../vignettes/tech_guide/gis.Rmd))
+### IV. GIS Watershed Overlays ([gis.Rmd](../../../vignettes/tech_guide/gis.Rmd))
 - **Prompts**: Document offline spatial hex substrate overlays (`R/habitat.R`), and reference interactive Leaflet subwatershed mapping in the external [`hexmap`](https://github.com/byandell/hexmap) package.
 - **Results**:
   - Refactored interactive Leaflet discovery and live USGS subwatershed querying into the standalone [`hexmap`](https://github.com/byandell/hexmap) package.
   - Retained offline spatial hex substrate overlays (`create_isle_royale_hex_overlay`, `add_habitat_hex_overlay`) in `ewing`.
 
-### V. UI Architecture ([ui.Rmd](../../vignettes/tech_guide/ui.Rmd))
+### V. UI Architecture ([ui.Rmd](../../../vignettes/tech_guide/ui.Rmd))
 - **Prompts**: Detail the modular Shiny architecture upgrading `ewingApp()`, standard `webr::install("byandell/ewing")` WebAssembly package loading for Shinylive documents, and download safety wrappers.
 - **Results**:
   - Formulated the code-reuse architecture allowing `.qmd` demos to load the installed R package directly via `webr::install()` in client-side WebAssembly.

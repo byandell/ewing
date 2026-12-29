@@ -1,0 +1,241 @@
+---
+title: "Wolf Ecology & Prey Relationships on Isle Royale"
+subtitle: "Concise Summary of Rolf O. Peterson (1977) — NPS Scientific Monograph No. 11"
+author: "Summary of Peterson (1977), Purdue University / National Park Service"
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    slide-number: true
+    show-slide-number: all
+    embed-resources: true
+    history: false
+    footer: "Peterson (1977) — Wolf Ecology & Prey Relationships on Isle Royale"
+---
+
+## Outline {#outline}
+
+1. [Study Context & Methods](#study-context)
+2. [Wolf Population, Diet & Behavior](#wolf-ecology)
+3. [Moose Dynamics & Vulnerability](#moose-dynamics)
+4. [Island Ecosystem Regulation](#ecosystem-regulation)
+5. [Key Takeaways](#takeaways)
+
+# Study Context & Methods {#study-context background-color="#e0f2fe"}
+
+## Isle Royale: A Natural Island Laboratory {.compact-slide}
+
+::: {.columns}
+::: {.column width="50%"}
+### System Overview
+- **Setting**: 544 km² island in Lake Superior (72 km × 14 km), 24 km from the Canadian mainland; National Park since 1940.
+- **Simple Food Web**: Moose (*Alces alces*) colonized in the early 1900s; gray wolves (*Canis lupus*) arrived in the late 1940s; no hunting.
+- **Scope**: Intensive 1970–74 field study integrated with 1958–74 Purdue–NPS records (begun under Durward L. Allen).
+:::
+::: {.column width="50%"}
+### Core Field Methods
+- **Winter Aerial Tracking**: 234 "pack-days" (1971–74) tracking wolf routes, kills, and social interactions.
+- **Moose Censuses**: Stratified winter aerial counts (1972, 1974) plus fall/summer composition counts.
+- **Mortality & Diet**: 836 moose carcasses/skeletons aged via molar cementum annuli; 554 summer wolf scats (1973).
+- **Snow Physics**: Compaction gauge (1972–73) and Rammsonde penetrometer (1974).
+:::
+:::
+
+## Geography of Isle Royale {.compact-slide}
+
+::: {.columns}
+::: {.column width="48%"}
+![Location of Isle Royale in Lake Superior (Peterson 1977, Fig. 3).](images/fig03_location_map.png){style="max-height: 430px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid #cbd5e1;"}
+:::
+::: {.column width="52%"}
+![Isle Royale landmarks, ridges, bays, and inland lakes (Peterson 1977, Fig. 4).](images/fig04_island_map.png){style="max-height: 430px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid #cbd5e1;"}
+:::
+:::
+
+## Topography & Forest Cover {.compact-slide}
+
+::: {.columns}
+::: {.column width="46%"}
+![Characteristic ridge-and-valley topography of Isle Royale (Fig. 6).](images/fig06_topography.png){style="max-height: 360px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid #cbd5e1;"}
+
+- Tilted bedrock strata create parallel ridges and valleys; cool shoreline spruce–fir contrasts with interior hardwoods and old burns.
+:::
+::: {.column width="54%"}
+![Vegetation map of Isle Royale showing shoreline conifers and 1936/1948 burns (Fig. 15).](images/fig15_vegetation_map.png){style="max-height: 430px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid #cbd5e1;"}
+:::
+:::
+
+# Wolf Population, Diet & Behavior {#wolf-ecology background-color="#e0f2fe"}
+
+## Wolf Expansion & Territorial Partitioning {.compact-slide}
+
+::: {.columns}
+::: {.column width="46%"}
+![Winter territories of Isle Royale wolf packs, 1971–74 (Peterson 1977, Fig. 58).](images/fig58_wolf_territories.png){style="max-height: 450px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff;"}
+:::
+::: {.column width="54%"}
+::: {.stat-card}
+::: {.stat-number}
+20 → 31 wolves (1971–74)
+:::
+::: {.stat-desc}
+Continued rising to 41 (1975) and 44 (1976) with a 3rd Middle Pack; winter food fell from **10.0 to 4.4 kg/wolf/day**.
+:::
+:::
+
+- **1960s Baseline**: A single large pack (~15–20 wolves) hunted the entire island.
+- **1971–72 Split**: West Pack contracted to the SW half, allowing the **East Pack** to establish in summer 1971 (16 wolves by 1974).
+- **Rising Overlap & Conflict**: As per-wolf food declined, East Pack trespassed into West Pack range, killing a West Pack pup in 1974.
+:::
+:::
+
+## Winter Hunting, Snow & Summer Diet Shift {.compact-slide}
+
+::: {.columns}
+::: {.column width="50%"}
+### Winter Predation & Snow Physics
+- Wolves subsisted almost entirely on moose in winter, averaging **11 km/day** and **33 km/kill** (range 18.5–54.1 km/kill).
+- **Foot-loading advantage**: Wolves (89–114 g/cm²) are supported by snow crusts that moose (381–1,000+ g/cm²) break through.
+- **Shoreline concentration**: 45% of 325 winter kills (1959–74) occurred within 200 m of Lake Superior or Siskiwit Lake.
+:::
+::: {.column width="50%"}
+### Summer Diet Shift: Beaver Boom
+
+| Period | Summer Scats | % Beaver | Active Colonies |
+| :--- | :---: | :---: | :---: |
+| 1958–60 | 205 | 13.1% | — |
+| 1961–63 | 232 | 15.6% | ~140 |
+| 1973 | 554 | 50.5% | ~300 |
+
+- Beaver colonies doubled while beaver in wolf scats **tripled**—buffering pup survival when moose calf crops were low.
+- Among identifiable summer moose remains (pre-August molt), **85.7%** were calves.
+:::
+:::
+
+## Pack Social Structure & Territorial Maintenance {.compact-slide}
+
+::: {.columns}
+::: {.column width="54%"}
+### Social Hierarchy & Breeding
+- **Alpha Leadership**: Dominant male and female lead daily travel, hunting, and scent-marking with strong year-to-year stability.
+- **Socially Controlled Mating**: Alpha pairs perform most mating and suppress subordinate courtship, providing an intrinsic check on pack reproduction.
+- **Communication & Homesites**: Exclusive territories are maintained via howling and scent-marking; dens (hollow logs, old beaver lodges) and midsummer rendezvous sites support pup rearing (≥13 East Pack pups survived to midwinter, 1972–74).
+:::
+::: {.column width="46%"}
+![Isle Royale wolves traveling on winter snow (Peterson 1977, Fig. 1).](images/fig01_wolves.png){style="max-height: 410px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid #cbd5e1;"}
+:::
+:::
+
+# Moose Dynamics & Vulnerability {#moose-dynamics background-color="#e0f2fe"}
+
+## Habitat Contraction & Winter Distribution {.compact-slide}
+
+::: {.columns}
+::: {.column width="52%"}
+- **Browse Contraction**: Succession in the 1936 burn and heavy browsing reduced browse (eliminating American yew *Taxus canadensis* as a shrub).
+- **Snow Threshold**: When snow exceeded 50 cm, kills within 0.8 km of lakeshores jumped from **47% to 79%** as moose concentrated in shoreline conifers (57% of moose on 14% of island area in 1974).
+- **Abundance & Productivity**: Aerial counts of **818 ± 234** (1972) and **875 ± 260** (1974); ~1:1 adult sex ratio; summer twinning fell from **34% (1959–65)** to **14% (1966–73)**; yearling recruitment **11–13%**.
+:::
+::: {.column width="48%"}
+![Relative winter distribution of moose in February 1974 (Peterson 1977, Fig. 79).](images/fig79_moose_distribution_1974.png){style="max-height: 430px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid #cbd5e1;"}
+:::
+:::
+
+## Moose Life Table & The 1970s Age Shift {.compact-slide}
+
+::: {.columns}
+::: {.column width="50%"}
+### Life Table (532 Adult Skeletons)
+- **U-Shaped Mortality**: Light losses ages 1–7 (≤10%/yr), rising steadily after age 7.
+- **Average Adult Mortality**: **13%/yr** (13.3% males, 12.0% females), closely matching 11–13% recruitment.
+- **Lifespan**: Mean life expectancy at age 1 is **7.3 yrs** (max: **15.5 yrs** bulls, **19.5 yrs** cows).
+- **Seasonal Peak**: Adult bull mortality is **12.4× higher** in late Dec–Apr than in May–Aug.
+:::
+::: {.column width="50%"}
+### Surge in Young-Adult Kills
+
+::: {.stat-card}
+::: {.stat-number}
+13% → 53%
+:::
+::: {.stat-label}
+Wolf-Killed Adults Aged 1–6 Years
+:::
+::: {.stat-desc}
+Pre-1970 baseline vs. 1970–74 deep-snow era.
+:::
+:::
+
+- **Cohort Carryover Effect**: Severe winters (1969–72) caused maternal malnutrition; calves born afterward had **shorter metatarsals** and remained disproportionately vulnerable to wolves as young adults.
+:::
+:::
+
+## Predation Selectivity & Predisposing Factors {.compact-slide}
+
+::: {.columns}
+::: {.column width="54%"}
+### Natural Mortality (836 Moose, 1958–74)
+
+| Cause of Death | Count | Mean Adult Age |
+| :--- | :---: | :---: |
+| Confirmed wolf kill | 296 | 8.2 yrs |
+| Probable wolf kill | 230 | 9.1 yrs |
+| Malnutrition | 27 | 9.8 yrs |
+| Drowning / accidents | 34 | 4.3–7.5 yrs |
+| Unknown (mostly wolves) | 249 | 7.9 yrs |
+
+- **Stand vs. Run**: Moose that stand at bay are rarely killed; every observed kill followed flight.
+- **Pathology**: Arthritis, jaw necrosis, marrow fat depletion, ticks, and hydatid cysts predispose adults.
+:::
+::: {.column width="46%"}
+![Moose browsing in winter on Isle Royale (Peterson 1977, Fig. 2).](images/fig02_moose.png){style="max-height: 410px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid #cbd5e1;"}
+:::
+:::
+
+# Island Ecosystem Regulation {#ecosystem-regulation background-color="#e0f2fe"}
+
+## Coupled Feedbacks in the Isle Royale System {.compact-slide}
+
+```{mermaid}
+flowchart LR
+  A["Forest Succession<br/>(1936 Burn Maturing)"] --> C["Moose Nutritional<br/>Stress & Low Twinning"]
+  B["Severe Winters<br/>(Deep/Crusted Snow)"] --> C
+  C --> D["Undersized Calves &<br/>Vulnerable Young Adults"]
+  D --> E["Expanded Wolf<br/>Food Supply"]
+  F["2x Beaver Boom<br/>(Summer Prey)"] --> E
+  E --> G["Territory Split &<br/>Wolf Growth (20→44)"]
+  G --> H["Intensified Culling &<br/>Inter-Pack Conflict"]
+```
+
+::: {.callout-note}
+Because Isle Royale is an isolated, species-poor island without dispersal or buffer ungulates, environmental shocks (snow, succession) propagate rapidly through both trophic levels.
+:::
+
+## Revising the Paradigm: Food, Weather & Predation {.compact-slide}
+
+::: {.columns}
+::: {.column width="50%"}
+### Moose Population Regulation
+- **Revises Mech (1966)**: Wolves did **not** hold moose below the level of food limitation.
+- **Primary Drivers**: Browse supply and winter snow govern moose reproduction, cohort quality, and vulnerability.
+- **Role of Wolves**: Non-compensatory culling hastens removal of weakened animals so limited browse supports healthy, vigorous survivors—preventing boom–bust starvation cycles.
+:::
+::: {.column width="50%"}
+### Wolf Population Adjustments
+- **Food Sets the Ceiling**: Wolf numbers and pack count track **vulnerable** prey (plus summer beaver), not total moose density per se.
+- **Social Mediation**: Territoriality adjusts pack spacing to food levels; social suppression of subordinate breeding and pup survival fine-tune pack size.
+- **Natural Fire Policy**: Without fire to renew browse, Isle Royale's moose—and eventually wolf—carrying capacity will slowly contract.
+:::
+:::
+
+# Key Takeaways {#takeaways background-color="#e0f2fe"}
+
+## Summary of Peterson (1977) {.compact-slide}
+
+- **Bottom-up sets the stage; top-down culls**: Forest succession and severe winters drive moose nutritional stress, which in turn determines the intensity of wolf predation.
+- **Early-life cohorts carry lasting risk**: Severe winters reduce twinning (34% → 14%) and produce undersized calves that remain vulnerable as young adults (1–6 yr wolf kills: 13% → 53%).
+- **Wolves respond to vulnerable prey & alternate food**: Higher moose vulnerability plus a doubled beaver population fueled wolf expansion (20 → 31 wolves in 1971–74; 44 by 1976) and territorial partitioning.
+- **Predation sustains herd vigor**: Removing wolves would shift mortality to slow winter starvation and sharper fluctuations, likely lowering long-term moose health and density.
+
+::: {.callout-tip}
+**Source**: Peterson, R. O. (1977). *Wolf Ecology and Prey Relationships on Isle Royale*. National Park Service Scientific Monograph Series, No. 11. Washington, D.C.
+:::

@@ -67,7 +67,7 @@ System security boundary rules prevent AI tools from mutating files inside `~/.g
 
 ```bash
 mkdir -p ~/.gemini/config
-cp inst/doc/global_agents_template.md ~/.gemini/config/AGENTS.md
+cp inst/generic/global_agents_template.md ~/.gemini/config/AGENTS.md
 ```
 
 ---

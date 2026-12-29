@@ -32,7 +32,7 @@ ewing/
 
 ## 2. WebAssembly Design Pattern & `shinylive_helpers.R` Advice
 
-Rather than requiring `webr::install()` to download heavy compiled dependencies (such as `sf`, `leaflet`, and `readxl`) inside the browser, demonstration applications use the targeted **`render_standalone_app()`** helper in [`shinylive_helpers.R`](../demos/shinylive_helpers.R):
+Rather than requiring `webr::install()` to download heavy compiled dependencies (such as `sf`, `leaflet`, and `readxl`) inside the browser, demonstration applications use the targeted **`render_standalone_app()`** helper in [`shinylive_helpers.R`](../../../demos/shinylive_helpers.R):
 
 ```r
 ```{r, echo=FALSE, results='asis'}
