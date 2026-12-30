@@ -11,8 +11,8 @@ In 2026, I am using AI
 [Antigravity](https://antigravity.google/)
  to improve the code and interface.
 
-- [Published Package](https://byandell.github.io/ewing)
-- [Development Repository](https://github.com/byandell/ewing)
+- [Published Package](https://byandell-syseth.github.io/ewing)
+- [Development Repository](https://github.com/byandell-syseth/ewing)
 
 Before installing the package, you may want to examine the interactive Shiny app
 <https://connect.doit.wisc.edu/SystemsEthology>,
@@ -24,13 +24,13 @@ See also
   - [SystemsEthology](https://byandell.github.io/SystemsEthology): draft book
   - [Systems Ethology--The Life and Work of Bland Ewing](https://byandell.github.io/pages/ewing/)
 - Tools and Data
-  - [Demos](https://byandell.github.io/ewing/demos/)
-  - [Guides](https://byandell.github.io/ewing/articles/)
-    - [Get started](https://byandell.github.io/ewing/articles/ewing.html)
-    - [Reference](https://byandell.github.io/ewing/reference/)
-    - [Predator-Prey Datasets](https://byandell.github.io/ewing/articles/datasets.html)
-    - [Developer Guide](https://byandell.github.io/ewing/articles/devel_guide/)
-    - [Technical Guide](https://byandell.github.io/ewing/articles/tech_guide/)
+  - [Demos](https://byandell-syseth.github.io/ewing/demos/)
+  - [Guides](https://byandell-syseth.github.io/ewing/articles/)
+    - [Get started](https://byandell-syseth.github.io/ewing/articles/ewing.html)
+    - [Reference](https://byandell-syseth.github.io/ewing/reference/)
+    - [Predator-Prey Datasets](https://byandell-syseth.github.io/ewing/articles/datasets.html)
+    - [Developer Guide](https://byandell-syseth.github.io/ewing/articles/devel_guide/)
+    - [Technical Guide](https://byandell-syseth.github.io/ewing/articles/tech_guide/)
   - [Systems Ethology App](https://connect.doit.wisc.edu/SystemsEthology)
 
 # Install and Run Package
@@ -50,10 +50,10 @@ This is an executable that will install some applications in c:\Rtools.
 You will also need pdflatex, which means you need a TeX distribution such as MikTeX or TeX Live.
 
 ```r
-pak::pak("byandell/ewing", dependencies = TRUE, upgrade = TRUE)
+pak::pak("byandell-syseth/ewing", dependencies = TRUE, upgrade = TRUE)
 ```
 
-See [vignettes/ewing.Rmd](https://github.com/byandell/ewing/blob/master/vignettes/ewing.Rmd) for example use of code. A simple example is below:
+See [vignettes/ewing.Rmd](https://github.com/byandell-syseth/ewing/blob/master/vignettes/ewing.Rmd) for example use of code. A simple example is below:
 
 ```r
 library(ewing) # attach package

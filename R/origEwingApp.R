@@ -275,7 +275,7 @@ origEwingInput <- function(id) {
       shiny::column(3, shiny::downloadButton(ns("downloadPlot"), "Plots"))),
     
     shiny::HTML("<hr  style='height:1px;border:none;color:#333;background-color:#333;' />"),
-    shiny::HTML("See <a href='https://github.com/byandell/ewing'>ewing package on github</a>"),
+    shiny::HTML("See <a href='https://github.com/byandell-syseth/ewing'>ewing package on github</a>"),
     shiny::uiOutput(ns("version"))
   )
 }

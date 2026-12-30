@@ -1,7 +1,7 @@
 # Following needed to prepare for Posit Connect
-#renv::install("byandell/ewing")
+#renv::install("byandell-syseth/ewing")
 #renv::snapshot()
-#renv::record("byandell/ewing")
+#renv::record("byandell-syseth/ewing")
 
 library(DT)
 library(cowplot)

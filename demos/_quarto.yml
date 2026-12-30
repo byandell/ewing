@@ -8,7 +8,7 @@ website:
   title: "ewing Demos"
   navbar:
     left:
-      - href: https://byandell.github.io/ewing/index.html
+      - href: https://byandell-syseth.github.io/ewing/index.html
         text: Home
       - href: index.qmd
         text: Gallery
@@ -30,7 +30,7 @@ website:
             text: hexmove
     right:
       - icon: github
-        href: https://github.com/byandell/ewing
+        href: https://github.com/byandell-syseth/ewing
 
 format:
   html:

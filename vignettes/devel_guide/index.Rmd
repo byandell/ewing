@@ -9,9 +9,9 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-This document is the main Developer Guide for the [ewing](https://github.com/byandell/ewing) package. It serves as a comprehensive developer onboarding resource detailing the package architecture, internal state structures, Shiny module systems, and mathematical coordinate mappings.
+This document is the main Developer Guide for the [ewing](https://github.com/byandell-syseth/ewing) package. It serves as a comprehensive developer onboarding resource detailing the package architecture, internal state structures, Shiny module systems, and mathematical coordinate mappings.
 
-This developer guide follows the shared structure in [DocumentSkills: `devel-guide`](https://github.com/byandell/DocumentSkills/blob/main/skills/devel-guide/SKILL.md) (similar to the [qtl2shiny Developer Guide](https://byandell-sysgen.github.io/qtl2shiny/articles/devel_guide/)). See [devel_guide.md](https://github.com/byandell/ewing/blob/master/inst/doc/chats/devel_guide.md) for the original design prompts.
+This developer guide follows the shared structure in [DocumentSkills: `devel-guide`](https://github.com/byandell/DocumentSkills/blob/main/skills/devel-guide/SKILL.md) (similar to the [qtl2shiny Developer Guide](https://byandell-sysgen.github.io/qtl2shiny/articles/devel_guide/)). See [devel_guide.md](https://github.com/byandell-syseth/ewing/blob/master/inst/doc/chats/devel_guide.md) for the original design prompts.
 
 ## Table of Contents
 
@@ -34,7 +34,7 @@ The package source files reside inside `R/` (modular source functions and Shiny 
 
 ### The State Object (`community`)
 
-At the center of any simulation run is a S3 class object of type `community`, created by [init.simulation()](https://github.com/byandell/ewing/blob/master/R/init.simulation.R). The community structure comprises:
+At the center of any simulation run is a S3 class object of type `community`, created by [init.simulation()](https://github.com/byandell-syseth/ewing/blob/master/R/init.simulation.R). The community structure comprises:
 - `pop`: A matrix for each species storing individual attributes. Rows are feature attributes, and columns map to individuals O(n).
 - `org`: Organism feature thresholds and rates.
 - `temp`: Environmental temperature and degree-day spline thresholds.
@@ -43,9 +43,9 @@ At the center of any simulation run is a S3 class object of type `community`, cr
 ### Input Configurations (Excel & Text files)
 
 The default parameters and connectivity tables are stored under `inst/extdata/` and `data/`:
-- [inst/extdata/default/](https://github.com/byandell/ewing/tree/master/inst/extdata/default): Core default simulation organism tables (`organism.features.txt`, `future.host.txt`, `future.parasite.txt`, `host.parasite.txt`, `substrate.host.txt`, `substrate.parasite.txt`, `substrate.substrate.txt`, `temperature.base.txt`, `temperature.par.txt`).
-- [default.xlsx](https://github.com/byandell/ewing/blob/master/data/default.xlsx): Baseline Excel spreadsheet containing all configuration parameter sheets.
-- [simdata.rda](https://github.com/byandell/ewing/blob/master/data/simdata.rda): Pre-computed discrete simulation runs used for envelope testing.
+- [inst/extdata/default/](https://github.com/byandell-syseth/ewing/tree/master/inst/extdata/default): Core default simulation organism tables (`organism.features.txt`, `future.host.txt`, `future.parasite.txt`, `host.parasite.txt`, `substrate.host.txt`, `substrate.parasite.txt`, `substrate.substrate.txt`, `temperature.base.txt`, `temperature.par.txt`).
+- [default.xlsx](https://github.com/byandell-syseth/ewing/blob/master/data/default.xlsx): Baseline Excel spreadsheet containing all configuration parameter sheets.
+- [simdata.rda](https://github.com/byandell-syseth/ewing/blob/master/data/simdata.rda): Pre-computed discrete simulation runs used for envelope testing.
 
 ---
 

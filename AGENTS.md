@@ -10,7 +10,7 @@ Act as an expert R package developer, ecological modeler, and Shiny/Shinylive sy
 
 ## Action & Verification
 - **Package Verification**: Run `devtools::document()`, `devtools::test()`, and `devtools::check()`.
-- **Shinylive Verification**: When editing `demos/*.qmd`, verify with `quarto render demos/`. Ensure `{shinylive-r}` blocks strip roxygen comments and load via `webr::install("byandell/ewing")`.
+- **Shinylive Verification**: When editing `demos/*.qmd`, verify with `quarto render demos/`. Ensure `{shinylive-r}` blocks strip roxygen comments and load via `webr::install("byandell-syseth/ewing")`.
 - **Documentation**: Never edit `man/` directly; update roxygen tags in `R/` and reference guides in `vignettes/`.
 
 ## Format & Conventions

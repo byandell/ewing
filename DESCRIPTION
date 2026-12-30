@@ -9,7 +9,10 @@ Imports: splines, graphics, stats, utils, tools, readxl, tidyselect,
     tidyr, dplyr, ggplot2, tibble, rlang, purrr, GET, sf, shiny, patchwork,
     stringr, DT, cowplot, bslib
 License: GPL-3
-URL: http://www.stat.wisc.edu/~yandell/ewing
+URL: https://byandell-syseth.github.io/ewing/,
+    https://github.com/byandell-syseth/ewing,
+    http://www.stat.wisc.edu/~yandell/ewing
+BugReports: https://github.com/byandell-syseth/ewing/issues
 Encoding: UTF-8
 Includes:
     cowplot, dplyr, DT, GET, ggplot2, graphics, shiny, splines, stats,

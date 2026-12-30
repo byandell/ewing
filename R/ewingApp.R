@@ -60,7 +60,7 @@ ewingInput <- function(id) {
     shiny::HTML("<hr style='height:1px;border:none;color:#333;background-color:#333;' />"),
     downloadInput(ns("download")),
     shiny::HTML("<hr style='height:1px;border:none;color:#333;background-color:#333;' />"),
-    shiny::HTML("See <a href='https://github.com/byandell/ewing'>ewing package on github</a><br>"),
+    shiny::HTML("See <a href='https://github.com/byandell-syseth/ewing'>ewing package on github</a><br>"),
     shiny::uiOutput(ns("version"))
   )
 }

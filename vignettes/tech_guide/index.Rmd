@@ -9,7 +9,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-The **Technical Guide** serves as the comprehensive internal technical reference manual for the `ewing` package. While the high-level [Developer Guide](https://byandell.github.io/ewing/articles/devel_guide/) covers Shiny module composition and dashboard architecture, this guide details the deep mathematical foundations, state engine physics, spatial geometry, thermal spline integration, and GIS watershed overlay algorithms governing the package.
+The **Technical Guide** serves as the comprehensive internal technical reference manual for the `ewing` package. While the high-level [Developer Guide](https://byandell-syseth.github.io/ewing/articles/devel_guide/) covers Shiny module composition and dashboard architecture, this guide details the deep mathematical foundations, state engine physics, spatial geometry, thermal spline integration, and GIS watershed overlay algorithms governing the package.
 
 ---
 
