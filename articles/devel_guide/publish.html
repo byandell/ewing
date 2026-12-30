@@ -77,7 +77,7 @@
                         <h4 data-toc-skip class="author">Brian S.
 Yandell</h4>
             
-            <h4 data-toc-skip class="date">29 December 2026</h4>
+            <h4 data-toc-skip class="date">30 December 2026</h4>
       
 
       <div class="d-none name"><code>publish.Rmd</code></div>
@@ -85,33 +85,40 @@ Yandell</h4>
 
     
     
-<p>This guide documents how the <strong>ewing</strong> website,
-<code>pkgdown</code> documentation, and serverless Quarto
-<strong>Shinylive</strong> WebAssembly demos are structured, built
-locally, and deployed to GitHub Pages.</p>
-<p>For universal deployment patterns across repositories, see <a href="https://byandell.github.io/DocumentTools/github/actions.html" class="external-link">Document
-Tools: Deploy with GitHub Actions</a> and <a href="https://byandell.github.io/DocumentTools/github/pkgdown.html" class="external-link">Document
-Tools: Use <code>pkgdown</code> to Auto-Build GitHub Website</a>.</p>
+<p>This guide documents <strong>ewing</strong>-specific paths, URLs, and
+build commands for <code>pkgdown</code> documentation and serverless
+Quarto <strong>Shinylive</strong> WebAssembly demos.</p>
+<p>For the underlying generic patterns—including WebR conventions
+(roxygen stripping, offline <code><a href="https://rdrr.io/r/base/dput.html" class="external-link">dput()</a></code> embedding, CSS pixel
+plot heights, un-naming numeric inputs, CSS font links),
+<code>.nojekyll</code>, and GitHub Actions YAML—see:</p>
+<ul>
+<li><a href="https://byandell.github.io/DocumentTools/github/pages/pkgdown/" class="external-link">DocumentTools:
+Use <code>pkgdown</code> to Auto-Build GitHub Website</a></li>
+<li><a href="https://byandell.github.io/DocumentTools/github/pages/actions/" class="external-link">DocumentTools:
+Deploy with GitHub Actions</a></li>
+<li><a href="https://github.com/byandell/DocumentSkills/blob/main/skills/shiny-gallery/SKILL.md" class="external-link">DocumentSkills:
+<code>shiny-gallery</code></a></li>
+</ul>
 <hr>
 <div class="section level2">
-<h2 id="site-architecture-published-urls">1. Site Architecture &amp; Published URLs<a class="anchor" aria-label="anchor" href="#site-architecture-published-urls"></a>
+<h2 id="site-layout-published-urls">1. Site Layout &amp; Published URLs<a class="anchor" aria-label="anchor" href="#site-layout-published-urls"></a>
 </h2>
 <pre><code>ewing/
-├── _pkgdown.yml                # Main pkgdown navbar, Guides menu &amp; article groups
+├── _pkgdown.yml                # Navbar (Demos | Guides) &amp; article groups
 ├── .github/workflows/
-│   └── pkgdown.yaml            # Automated build &amp; gh-pages deployment
-├── demos/                      # Quarto Shinylive source project
-│   ├── _quarto.yml             # Website config (output-dir: ../docs/demos)
-│   ├── shinylive_helpers.R     # Standalone WASM bundler (render_standalone_app)
+│   └── pkgdown.yaml            # Automated pkgdown + Quarto Shinylive deploy
+├── demos/                      # Quarto Shinylive project (output-dir: ../docs/demos)
+│   ├── _quarto.yml             # Gallery navbar linking Home -&gt; ../index.html
+│   ├── shinylive_helpers.R     # Pure-R bundler (render_standalone_app)
 │   ├── index.qmd               # Demos gallery landing page
 │   ├── sysetholApp.qmd         # Systems Ethology platform
 │   ├── IsleRoyaleApp.qmd       # Isle Royale Wolf-Moose platform
-│   └── *App.qmd                # Interactive tool demos (fivePlot, fiveShow, temp, triangle, hexmove)
+│   └── *App.qmd                # Interactive tools (fivePlot, fiveShow, temp, triangle, hexmove)
 └── docs/                       # Compiled static site (gitignored; deployed to gh-pages)
     ├── .nojekyll               # Disables GitHub Pages Jekyll processing
-    ├── index.html              # pkgdown homepage
     ├── articles/               # Compiled Guides (ewing, datasets, devel_guide, tech_guide)
-    ├── guides/index.html       # Redirect to ../articles/index.html
+    ├── guides/index.html       # Meta-refresh redirect to ../articles/index.html
     └── demos/                  # Compiled Quarto Shinylive gallery</code></pre>
 <table class="table">
 <colgroup>
@@ -146,95 +153,35 @@ Tools: Use <code>pkgdown</code> to Auto-Build GitHub Website</a>.</p>
 <hr>
 </div>
 <div class="section level2">
-<h2 id="shinylive-webassembly-pattern-demosshinylive_helpers-r">2. Shinylive WebAssembly Pattern
-(<code>demos/shinylive_helpers.R</code>)<a class="anchor" aria-label="anchor" href="#shinylive-webassembly-pattern-demosshinylive_helpers-r"></a>
+<h2 id="ewing-webassembly-bundling-demosshinylive_helpers-r">2. <code>ewing</code> WebAssembly Bundling
+(<code>demos/shinylive_helpers.R</code>)<a class="anchor" aria-label="anchor" href="#ewing-webassembly-bundling-demosshinylive_helpers-r"></a>
 </h2>
-<p>Instead of calling <code>webr::install()</code> to download heavy
-compiled dependencies (<code>sf</code>, <code>readxl</code>, etc.) in
-the browser, each <code>demos/*.qmd</code> page uses
+<p>Because <code>ewing</code> depends on <code>sf</code> and
+<code>readxl</code>, each <code>demos/*.qmd</code> page uses
 <code>render_standalone_app()</code> from
 <code>demos/shinylive_helpers.R</code> inside an
-<code>{r, echo=FALSE, results='asis'}</code> chunk:</p>
+<code>{r, echo=FALSE, results='asis'}</code> chunk instead of
+<code>webr::install()</code>:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"shinylive_helpers.R"</span><span class="op">)</span></span>
 <span><span class="fu">render_standalone_app</span><span class="op">(</span><span class="st">"sysetholApp"</span>, height <span class="op">=</span> <span class="fl">880</span><span class="op">)</span></span></code></pre></div>
-<div class="section level3">
-<h3 id="key-webassembly-conventions">Key WebAssembly Conventions<a class="anchor" aria-label="anchor" href="#key-webassembly-conventions"></a>
-</h3>
-<ol style="list-style-type: decimal">
-<li><p><strong>Pure-R Bundling</strong>: Bundle only the R source files
-needed by each app and rely on pre-installed webR packages
-(<code>shiny</code>, <code>bslib</code>, <code>ggplot2</code>,
-<code>splines</code>, <code>stats</code>, <code>graphics</code>) for
-fast startup.</p></li>
-<li>
-<p><strong>Roxygen Stripping</strong>: Always strip <code>#'</code>
-docstrings with safe logical negation before emitting
-<code>{shinylive-r}</code> blocks to avoid Pandoc JSON serialization
-errors:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">lines</span> <span class="op">&lt;-</span> <span class="va">lines</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"^\\s*#'"</span>, <span class="va">lines</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
-</li>
-<li><p><strong>Auto-Embedded Data Tables</strong>: Serialize default
-configuration tables (<code>data/*.txt</code> and
-<code>inst/extdata/</code>) via <code><a href="https://rdrr.io/r/base/dput.html" class="external-link">dput()</a></code> directly into
-<code>.GlobalEnv</code> so simulations run 100% offline.</p></li>
-<li>
-<p><strong>WebR Font &amp; UI Compatibility</strong>:</p>
-<ul>
-<li>Load Google Fonts via CSS <code>&lt;link&gt;</code> tags in
-<code>shiny::tags$head()</code> rather than
-<code><a href="https://rstudio.github.io/sass/reference/font_face.html" class="external-link">bslib::font_google()</a></code> (which requires native
-<code>libcurl</code>).</li>
-<li>Specify plot heights in pixels (<code>"400px"</code>), not inches
-(<code>"4in"</code>).</li>
-<li>Un-name numeric vectors (<code>as.numeric(x)[1]</code>) before
-passing values to <code>updateNumericInput()</code> to avoid
-<code>[object Object]</code> JSON serialization.</li>
-</ul>
-</li>
-<li><p><strong>Dynamic Path Resolution</strong>: Resolve <code>R/</code>
-and <code>data/</code> relative to either the repository root or
-<code>demos/</code> so rendering works from either working
-directory.</p></li>
-</ol>
-<hr>
-</div>
-</div>
-<div class="section level2">
-<h2 id="navigation-cicd-pipeline">3. Navigation &amp; CI/CD Pipeline<a class="anchor" aria-label="anchor" href="#navigation-cicd-pipeline"></a>
-</h2>
-<ul>
-<li>
-<strong>Main Navbar (<code>_pkgdown.yml</code>)</strong>: Top-left
-bar shows <strong>Demos</strong> and <strong>Guides</strong> (grouping
-<em>Get started</em>, <em>Reference</em>, <em>Predator-Prey
-Datasets</em>, <em>Developer Guide</em>, and <em>Technical
-Guide</em>).</li>
-<li>
-<strong>Demos Navbar (<code>demos/_quarto.yml</code>)</strong>:
-<strong>Home</strong> links back to
-<code>https://byandell.github.io/ewing/index.html</code>.</li>
-<li>
-<strong>GitHub Actions
-(<code>.github/workflows/pkgdown.yaml</code>)</strong>: On push to
-<code>main</code>/<code>master</code>, builds <code>pkgdown</code>,
-renders <code>demos/</code> with <code>quarto-ext/shinylive</code>,
-writes <code>docs/guides/index.html</code> redirect and
-<code>docs/.nojekyll</code> (preventing Jekyll 404s on <code>_</code>
-assets), and deploys <code>docs/</code> to <code>gh-pages</code>.</li>
-</ul>
+<p>This bundles only the pure-R source files and
+<code><a href="https://rdrr.io/r/base/dput.html" class="external-link">dput()</a></code>-serialized tables from <code>data/</code> and
+<code>inst/extdata/</code> required by each demo, using pre-installed
+webR packages (<code>shiny</code>, <code>bslib</code>,
+<code>ggplot2</code>, <code>splines</code>, <code>stats</code>,
+<code>graphics</code>).</p>
 <hr>
 </div>
 <div class="section level2">
-<h2 id="local-build-preview">4. Local Build &amp; Preview<a class="anchor" aria-label="anchor" href="#local-build-preview"></a>
+<h2 id="local-build-preview">3. Local Build &amp; Preview<a class="anchor" aria-label="anchor" href="#local-build-preview"></a>
 </h2>
-<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">"pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)"</span></span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> docs/demos <span class="kw">&amp;&amp;</span> <span class="kw">(</span><span class="bu">cd</span> demos <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render<span class="kw">)</span></span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> docs/guides</span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'&lt;meta http-equiv="refresh" content="0; url=../articles/index.html"&gt;\n'</span> <span class="op">&gt;</span> docs/guides/index.html</span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="fu">touch</span> docs/.nojekyll</span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> http.server 8000 <span class="at">--directory</span> docs</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">"pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)"</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> docs/demos <span class="kw">&amp;&amp;</span> <span class="kw">(</span><span class="bu">cd</span> demos <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render<span class="kw">)</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> docs/guides</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'&lt;!doctype html&gt;&lt;meta http-equiv="refresh" content="0; url=../articles/index.html"&gt;&lt;title&gt;Guides&lt;/title&gt;\n'</span> <span class="op">&gt;</span> docs/guides/index.html</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="fu">touch</span> docs/.nojekyll</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> http.server 8000 <span class="at">--directory</span> docs</span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

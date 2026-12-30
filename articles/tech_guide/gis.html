@@ -77,7 +77,7 @@
                         <h4 data-toc-skip class="author">Brian S.
 Yandell</h4>
             
-            <h4 data-toc-skip class="date">29 December 2026</h4>
+            <h4 data-toc-skip class="date">30 December 2026</h4>
       
 
       <div class="d-none name"><code>gis.Rmd</code></div>
@@ -170,7 +170,10 @@ provides interactive Leaflet controls, slider extent scaling, and
 <p><code>ewing</code> resolves pre-computed <code>.rds</code> spatial
 datasets (<code>[site]_layer.rds</code>,
 <code>[site]_features.rds</code>, <code>[site]_landmarks.rds</code>)
-using <code>get_site_cache_file(filename, site)</code>:</p>
+using <code>get_site_cache_file(filename, site)</code> (following the
+generic dependency-decoupling and dual-path <code>extdata</code> pattern
+in <a href="https://byandell.github.io/DocumentTools/R/organize/package/#decoupling-heavy-dependencies--offline-extdata-resolvers" class="external-link">DocumentTools:
+R Packages</a>):</p>
 <ul>
 <li>Resolves dataset paths dynamically across installed package
 directories (<code>extdata/[site]</code>) and development source trees

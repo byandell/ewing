@@ -66,7 +66,10 @@ pak::pak("byandell/hexmap")
 
 `ewing` resolves pre-computed `.rds` spatial datasets
 (`[site]_layer.rds`, `[site]_features.rds`, `[site]_landmarks.rds`)
-using `get_site_cache_file(filename, site)`:
+using `get_site_cache_file(filename, site)` (following the generic
+dependency-decoupling and dual-path `extdata` pattern in [DocumentTools:
+R
+Packages](https://byandell.github.io/DocumentTools/R/organize/package/#decoupling-heavy-dependencies--offline-extdata-resolvers)):
 
 - Resolves dataset paths dynamically across installed package
   directories (`extdata/[site]`) and development source trees

@@ -77,7 +77,7 @@
                         <h4 data-toc-skip class="author">Brian S.
 Yandell</h4>
             
-            <h4 data-toc-skip class="date">29 December 2026</h4>
+            <h4 data-toc-skip class="date">30 December 2026</h4>
       
 
       <div class="d-none name"><code>utilities.Rmd</code></div>
@@ -85,138 +85,75 @@ Yandell</h4>
 
     
     
-<p>This sub-guide covers the data downloader module
-(<code>downloadApp</code>), the interactive GIS Leaflet mapping module
-(<code>leafletApp</code>), and the developer debug apps
-(<code>futureApp</code> and <code>initApp</code>).</p>
+<p>This sub-guide covers the <code>ewing</code> data downloader module
+(<code>downloadApp</code>) and standalone developer/explorer apps
+(<code>initApp</code>, <code>futureApp</code>, <code>fivePlotApp</code>,
+<code>fiveShowApp</code>). Generic Shiny patterns used here (safe
+<code>on.exit(dev.off())</code> download closures and web-safe plot
+click replacements for <code><a href="https://rdrr.io/r/graphics/locator.html" class="external-link">graphics::locator()</a></code>) are documented
+in <a href="https://byandell.github.io/DocumentTools/shiny/patterns/" class="external-link">DocumentTools:
+Shiny Engineering Patterns</a>.</p>
+<p>Interactive Leaflet/USGS watershed mapping previously in
+<code>leafletApp</code> has been extracted to the standalone <a href="https://github.com/byandell/hexmap" class="external-link"><code>hexmap</code></a>
+package (see <a href="../tech_guide/gis.html">Technical Guide: GIS
+Watersheds</a>).</p>
 <hr>
 <div class="section level2">
 <h2 id="export-data-and-plots-downloadapp">1. Export Data and Plots (<code>downloadApp</code>)<a class="anchor" aria-label="anchor" href="#export-data-and-plots-downloadapp"></a>
 </h2>
-<p>Defined in <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/downloadApp.R">R/downloadApp.R</a>,
-this utility module bridges visual panels to physical disk storage,
-exporting data tables as CSV files and graphs as vector PDF
-documents.</p>
-<div class="section level3">
-<h3 id="safe-device-closures-on-exit">Safe Device Closures (<code>on.exit</code>)<a class="anchor" aria-label="anchor" href="#safe-device-closures-on-exit"></a>
-</h3>
-<p>To prevent the application from freezing or keeping open file locks
-on the host filesystem when a plot rendering crashes, the server employs
-<code><a href="https://rdrr.io/r/base/on.exit.html" class="external-link">on.exit()</a></code> to guarantee cleanup:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">content</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">file</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu">grDevices</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf</a></span><span class="op">(</span><span class="va">file</span>, width <span class="op">=</span> <span class="fl">9</span><span class="op">)</span></span>
-<span>  <span class="co"># Lock release is guaranteed to fire regardless of runtime errors</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/on.exit.html" class="external-link">on.exit</a></span><span class="op">(</span><span class="fu">grDevices</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grDevices/dev.html" class="external-link">dev.off</a></span><span class="op">(</span><span class="op">)</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span>  </span>
-<span>  <span class="va">nsim</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/req.html" class="external-link">req</a></span><span class="op">(</span><span class="va">sim_data</span><span class="op">$</span><span class="fu">nsim</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="kw">if</span><span class="op">(</span><span class="va">nsim</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/req.html" class="external-link">req</a></span><span class="op">(</span><span class="fu">distplot</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span>    <span class="va">...</span></span>
-<span>  <span class="op">}</span></span>
-<span><span class="op">}</span></span></code></pre></div>
-</div>
-<div class="section level3">
-<h3 id="export-outputs">Export Outputs<a class="anchor" aria-label="anchor" href="#export-outputs"></a>
-</h3>
+<p>Defined in <code>R/downloadApp.R</code>, this utility module exports
+simulation data tables as CSV and plots as vector PDF, using
+<code>on.exit(grDevices::dev.off(), add = TRUE)</code> to guarantee
+device cleanup on error:</p>
 <ul>
 <li>
-<strong>Run data CSV</strong>: Extracts time series counts using <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/fileCount.R">readCount()</a>
-for single runs or retrieves confidence limits from envelopes for
-multi-runs.</li>
+<strong>Run data CSV</strong>: Extracts time-series counts via
+<code>readCount()</code> for single runs (<code>nsim == 1</code>) or
+confidence limits from envelopes for multi-runs
+(<code>nsim &gt; 1</code>).</li>
 <li>
-<strong>Plot PDF</strong>: Saves a PDF of the age distribution and
-spatial plots (<code>nsim == 1</code>) or the multi-run confidence
-envelope plot (<code>nsim &gt; 1</code>).</li>
+<strong>Plot PDF</strong>: Saves age distribution and spatial plots
+(<code>nsim == 1</code>) or multi-run confidence envelopes
+(<code>nsim &gt; 1</code>).</li>
 </ul>
 <hr>
 </div>
-</div>
 <div class="section level2">
-<h2 id="interactive-map-explorer-leafletapp">2. Interactive Map Explorer (<code>leafletApp</code>)<a class="anchor" aria-label="anchor" href="#interactive-map-explorer-leafletapp"></a>
+<h2 id="developer-explorer-applications">2. Developer &amp; Explorer Applications<a class="anchor" aria-label="anchor" href="#developer-explorer-applications"></a>
 </h2>
-<p>Defined in <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/leafletApp.R">R/leafletApp.R</a>,
-this module integrates spatial GIS capabilities into individual-based
-population tracking.</p>
-<div class="section level3">
-<h3 id="boundary-discovery-flow">Boundary Discovery Flow<a class="anchor" aria-label="anchor" href="#boundary-discovery-flow"></a>
-</h3>
-<p>The map explorer tracks user mouse clicks on the canvas and performs
-dynamic reverse-geocoding:</p>
-<pre class="mermaid"><code>graph LR
-    Click[User clicks Leaflet Canvas] --&gt; Coordinates[Extract Lat / Lng]
-    Coordinates --&gt; USGS[Query USGS Boundary API]
-    USGS --&gt; CheckHUC{HUC12 polygon found?}
-    CheckHUC --&gt;|Yes| Draw[leafletProxy draw Red Boundary]
-    CheckHUC --&gt;|No| Fail[Display out-of-bounds warning]</code></pre>
-</div>
-<div class="section level3">
-<h3 id="key-functions">Key Functions<a class="anchor" aria-label="anchor" href="#key-functions"></a>
-</h3>
-<ul>
-<li>
-<code>build_base_map()</code>: Spawns the default OpenStreetMap
-layer.</li>
-<li>
-<code>get_huc_from_point(lng, lat)</code>: Accesses external USGS
-Web Feature Services to fetch the local HUC12 shapefile.</li>
-<li>
-<code>leafletProxy("mapper")</code>: Redraws and clears polygons
-dynamically without re-rendering the entire base map.</li>
-</ul>
-<hr>
-</div>
-</div>
-<div class="section level2">
-<h2 id="developer-test-applications">3. Developer Test Applications<a class="anchor" aria-label="anchor" href="#developer-test-applications"></a>
-</h2>
-<p>To aid in debugging specific parts of the codebase, two lightweight
-companion apps are included:</p>
 <div class="section level3">
 <h3 id="a--initialization-inspector-initapp">A. Initialization Inspector (<code>initApp</code>)<a class="anchor" aria-label="anchor" href="#a--initialization-inspector-initapp"></a>
 </h3>
-<p>Defined in <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/initApp.R">R/initApp.R</a>,
-this app isolates and inspects the community topology right after
-creation: - Triggers <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/init.simulation.R">init.simulation()</a>
-on the inputs. - Displays summary statistics on individuals, stages, and
-species using <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/summary_simobj.R">summary_simobj()</a>.
-- Renders the initial substrate layout to check spatial placement
-correctness.</p>
+<p>Defined in <code>R/initApp.R</code>: runs
+<code><a href="../../reference/init.simulation.html">init.simulation()</a></code>, prints summary statistics via
+<code>summary_simobj()</code>, and renders the initial substrate layout
+to verify spatial placement.</p>
 </div>
 <div class="section level3">
 <h3 id="b--event-horizon-inspector-futureapp">B. Event Horizon Inspector (<code>futureApp</code>)<a class="anchor" aria-label="anchor" href="#b--event-horizon-inspector-futureapp"></a>
 </h3>
-<p>Defined in <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/futureApp.R">R/futureApp.R</a>,
-this app bypasses multi-run simulations to evaluate deterministic event
-queue behavior: - Runs <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/future.events.R">future.events()</a>
-directly on the starting community. - Inspects continuous event
-horizons. - Renders age classes and substrate coordinates to verify
-state transition calculations.</p>
+<p>Defined in <code>R/futureApp.R</code>: runs
+<code><a href="../../reference/future.events.html">future.events()</a></code> directly on a single starting community to
+inspect continuous event horizons, age classes, and substrate
+coordinates.</p>
 </div>
 <div class="section level3">
 <h3 id="c--spline-parameter-explorer-fiveplotapp">C. Spline Parameter Explorer (<code>fivePlotApp</code>)<a class="anchor" aria-label="anchor" href="#c--spline-parameter-explorer-fiveplotapp"></a>
 </h3>
-<p>Defined in <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/fivePlotApp.R">R/fivePlotApp.R</a>,
-this app allows interactive, web-safe adjustment of time-temperature
-spline nodes: - Uses a point-click listener on the baseline plot rather
-than R console’s blocking <code><a href="https://rdrr.io/r/graphics/locator.html" class="external-link">graphics::locator()</a></code>. - Calculates
-closest nodes to click positions, modifying them subject to monotonicity
-boundaries. - Triggers dynamic, real-time recalculation of parameter
-sensitivity curves via <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/five.R#L151">five.plot()</a>.
-- Synchronizes values bi-directionally between graphical plot clicks and
-text input controls.</p>
+<p>Defined in <code>R/fivePlotApp.R</code>: provides web-safe
+click-to-move adjustment of time-temperature spline nodes (replacing
+console <code><a href="https://rdrr.io/r/graphics/locator.html" class="external-link">graphics::locator()</a></code>), enforcing monotonicity
+boundaries, synchronizing plot clicks with numeric inputs, and updating
+sensitivity curves via <code>five.plot()</code>.</p>
 </div>
 <div class="section level3">
 <h3 id="d--spline-goal-explorer-fiveshowapp">D. Spline Goal Explorer (<code>fiveShowApp</code>)<a class="anchor" aria-label="anchor" href="#d--spline-goal-explorer-fiveshowapp"></a>
 </h3>
-<p>Defined in <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/fiveShowApp.R">R/fiveShowApp.R</a>,
-this companion explorer app targets binary-search goal calculations: -
-Shares the click-to-move interactive baseline spline editor UI. -
-Implements a goal-target numeric/slider input to choose target relative
-mean times. - Runs and displays <a href="file:///Users/brianyandell/Documents/Research/ewing/ewing/R/five.R#L97">five.show()</a>
-plots showing target adjustments for all five parameters. - Captures
-console output of binary search details using
-<code><a href="https://rdrr.io/r/utils/capture.output.html" class="external-link">utils::capture.output()</a></code> and renders it on a card.</p>
+<p>Defined in <code>R/fiveShowApp.R</code>: shares the interactive
+spline editor UI, adds a target relative mean input, renders
+<code>five.show()</code> adjustment curves across all five parameters,
+and captures binary-search output via
+<code><a href="https://rdrr.io/r/utils/capture.output.html" class="external-link">utils::capture.output()</a></code>.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

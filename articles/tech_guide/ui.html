@@ -77,7 +77,7 @@
                         <h4 data-toc-skip class="author">Brian S.
 Yandell</h4>
             
-            <h4 data-toc-skip class="date">29 December 2026</h4>
+            <h4 data-toc-skip class="date">30 December 2026</h4>
       
 
       <div class="d-none name"><code>ui.Rmd</code></div>
@@ -85,529 +85,52 @@ Yandell</h4>
 
     
     
-<p>This document details the user interface architecture for the Systems
-Ethology platform (<code>sysetholApp</code>, <code>ewingApp</code>),
-sidebar scoping with <code>conditionalPanel</code>, log-scale geometric
-step sliders, multi-species overlay views, <code>downloadApp</code>
-integration, and AI prompt engineering history.</p>
+<p>This document details the <strong>ewing</strong>-specific user
+interface architecture for the Systems Ethology
+(<code>sysetholApp</code>, <code>ewingApp</code>) and Isle Royale
+(<code>IsleRoyaleApp</code>, <code>ecosystemApp</code>) platforms.</p>
+<p>Generic Shiny engineering patterns applied across these
+modules—including <code>bindCache()</code> + <code>bindEvent()</code>
+separation, <code><a href="https://rdrr.io/pkg/DT/man/dataTableOutput.html" class="external-link">DT::dataTableOutput</a></code> inside
+<code>renderUI</code>, <code>on.exit(dev.off())</code> download
+closures, <code>conditionalPanel</code> tab scoping, and
+<code>ion.rangeSlider</code> 0-based index parsing—are documented in <a href="https://byandell.github.io/DocumentTools/shiny/patterns/" class="external-link">DocumentTools:
+Shiny Engineering Patterns</a>. For serverless Quarto Shinylive bundling
+(<code>demos/*.qmd</code>), see <a href="../devel_guide/publish.html">Publishing, CI/CD &amp; Shinylive
+Demos</a>.</p>
 <hr>
 <div class="section level2">
-<h2 id="systems-ethology-shiny-ui-architecture">1. Systems Ethology Shiny UI Architecture<a class="anchor" aria-label="anchor" href="#systems-ethology-shiny-ui-architecture"></a>
+<h2 id="core-modularization-decisions">1. Core Modularization Decisions<a class="anchor" aria-label="anchor" href="#core-modularization-decisions"></a>
 </h2>
-<ul>
-<li><a href="#prompt">Prompt</a></li>
-<li>
-<a href="#response">Response</a>
-<ul>
-<li><a href="#id_1-the-caching-vs-action-button-conundrum">1. The
-Caching vs. Action Button Conundrum</a></li>
-<li><a href="#id_2-properly-managing-dtrenderdatatable-inside-generics">2.
-Properly Managing <code>DT::renderDataTable</code> Inside
-Generics</a></li>
-<li><a href="#id_3-safely-managing-download-closures">3. Safely Managing
-Download Closures</a></li>
-<li><a href="#additional-tidyverse-modernizing">Additional Tidyverse
-Modernizing</a></li>
-</ul>
-</li>
-<li>
-<a href="#walkthrough">Walkthrough</a>
-<ul>
-<li><a href="#rewingappr"><code>R/ewingApp.R</code></a></li>
-<li><a href="#verification">Verification</a></li>
-</ul>
-</li>
-<li>
-<a href="#modularization-refactor">Modularization Refactor</a>
-<ul>
-<li><a href="#prompt-1">Prompt</a></li>
-<li><a href="#walkthrough-1">Walkthrough</a></li>
-</ul>
-</li>
-<li>
-<a href="#systems-ethology-platform-refactor-sysetholapp-inputapp--ewingapp">Systems
-Ethology Platform Refactor (<code>sysetholApp</code>,
-<code>inputApp</code> &amp; <code>ewingApp</code>)</a>
-<ul>
-<li><a href="#geometric-log-scale-step-size-slider">Geometric Log-Scale
-Step Size Slider</a></li>
-<li><a href="#standalone-inputapp-module-extraction">Standalone
-<code>inputApp</code> Module Extraction</a></li>
-<li><a href="#fine-time-series-granularity-in-dist-plots">Fine
-Time-Series Granularity in Dist Plots</a></li>
-<li><a href="#sidebar-de-cluttering--conditional-panels">Sidebar
-De-cluttering &amp; Conditional Panels</a></li>
-<li><a href="#multi-species-hex-substrate-layouts">Multi-Species Hex
-Substrate Layouts</a></li>
-<li><a href="#composition-of-ewingappr-from-sysetholappr">Composition of
-<code>ewingApp.R</code> from <code>sysetholApp.R</code></a></li>
-</ul>
-</li>
-</ul>
-<hr>
-</div>
-<div class="section level2">
-<h2 id="prompt">Prompt<a class="anchor" aria-label="anchor" href="#prompt"></a>
-</h2>
-<ul>
-<li>Context: I have an R package called “ewing” that simulates
-predator-prey dynamics</li>
-<li>Role: Act as an expert R developer and Shiny application
-designer</li>
-<li>Action: Review my draft shiny app code in this repo and suggest
-improvements</li>
-<li>Format: Provide feedback as tracked changes with explanations</li>
-<li>Tone: Professional, constructive, and encouraging</li>
-</ul>
-<hr>
-</div>
-<div class="section level2">
-<h2 id="response">Response<a class="anchor" aria-label="anchor" href="#response"></a>
-</h2>
-<p>It is fantastic to see you modernizing the legacy application logic
-to use the Shiny Modules framework! Building modular Shiny components is
-incredibly important for scaling research tools.</p>
-<p>Following the <code>ewingApp.R</code> file logic, here is a
-professional technical review. I’ve broken down three critical
-architectural suggestions regarding caching, safely downloading, and
-ensuring dynamic UI objects (like your data tables) successfully
-render.</p>
-<hr>
-<div class="section level3">
-<h3 id="the-caching-vs--action-button-conundrum">1. The Caching vs. Action Button Conundrum<a class="anchor" aria-label="anchor" href="#the-caching-vs--action-button-conundrum"></a>
-</h3>
-<p><em>Analogy:</em> Caching is like saving a complicated recipe’s final
-dish in the freezer. But using an Action Button (<code>input$go</code>)
-as part of the caching sequence is like freezing the dish with a label
-that has a constantly changing serial number—you’ll never be able to
-find the dish again because the label never repeats!</p>
-<p>In <code>ewingServer</code>, you wrap your main simulation
-<code>simres</code> inside <code>bindCache()</code>, but you include
-<code>input$go</code> as one of the cache keys. Since Action Buttons are
-incrementing integers (1 on first click, 2 on second), every click
-creates a unique cache key, guaranteeing a cache miss and destroying the
-memory efficiencies of <code>bindCache()</code>.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode diff"><code class="sourceCode diff"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="st">-        input$host, input$parasite, input$steps, input$nsim, input$go,</span></span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="va">+        input$host, input$parasite, input$steps, input$nsim,</span></span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>         input$datafile),</span></code></pre></div>
-<p><strong>Explanation:</strong> By dropping <code>input$go</code> from
-the <code>bindCache</code> tuple, the cache successfully utilizes the
-inputs. The simulation only re-runs if the <em>actual</em> parameters
-change. The wrapping <code>bindEvent(..., input$go)</code> is completely
-sufficient to stop execution until the user clicks!</p>
-<hr>
-</div>
-<div class="section level3">
-<h3 id="properly-managing-dtrenderdatatable-inside-generics">2. Properly Managing <code>DT::renderDataTable</code> Inside
-Generics<a class="anchor" aria-label="anchor" href="#properly-managing-dtrenderdatatable-inside-generics"></a>
-</h3>
-<p>Currently, you pass <code><a href="https://rdrr.io/pkg/DT/man/dataTableOutput.html" class="external-link">DT::renderDataTable</a></code> as a direct list
-item inside of another <code>renderUI</code>.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span>   <span class="va">output</span><span class="op">$</span><span class="va">inputfiles</span> <span class="op">&lt;-</span> <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/renderUI.html" class="external-link">renderUI</a></span><span class="op">(</span><span class="op">{</span></span>
-<span>     <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/tagList.html" class="external-link">tagList</a></span><span class="op">(</span></span>
-<span>       <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/selectInput.html" class="external-link">selectInput</a></span><span class="op">(</span><span class="va">...</span><span class="op">)</span>,</span>
-<span>       <span class="fu">DT</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/DT/man/dataTableOutput.html" class="external-link">renderDataTable</a></span><span class="op">(</span><span class="va">...</span><span class="op">)</span> <span class="co"># This returns a server hook, not a UI element!</span></span>
-<span>     <span class="op">)</span></span>
-<span>   <span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<p>Because <code>renderDataTable()</code> returns a server closure (not
-raw HTML), the application might fail to display the table or throw an
-active binding error inside <code>tagList</code>. Instead, you split the
-UI and server bindings explicitly:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode diff"><code class="sourceCode diff"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>     output$inputfiles &lt;- shiny::renderUI({</span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>       shiny::tagList(</span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>         shiny::selectInput(ns("dataname"), "", datanames(), "organism.features"),</span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="st">-        DT::renderDataTable({</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="st">-          getOrgDataSimple(simres(), shiny::req(input$dataname), datafile())</span></span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="st">-        }, escape = FALSE,</span></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="st">-        options = list(scrollX = TRUE, pageLength = 10)))</span></span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="va">+        DT::dataTableOutput(ns("org_table")) # Correct UI Hook Here</span></span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="va">+      )</span></span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>     })</span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="va">+    </span></span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="va">+    output$org_table &lt;- DT::renderDataTable({</span></span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="va">+      getOrgDataSimple(simres(), shiny::req(input$dataname), datafile())</span></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="va">+    }, escape = FALSE, options = list(scrollX = TRUE, pageLength = 10))</span></span></code></pre></div>
-<hr>
-</div>
-<div class="section level3">
-<h3 id="safely-managing-download-closures">3. Safely Managing Download Closures<a class="anchor" aria-label="anchor" href="#safely-managing-download-closures"></a>
-</h3>
-<p>In your <code>output$downloadPlot</code>, the PDF is initialized, the
-plots print dynamically, and then <code><a href="https://rdrr.io/r/grDevices/dev.html" class="external-link">grDevices::dev.off()</a></code>
-closes the file stream. If any of the plots fail to build and R throws
-an error, the code aborts <em>before</em> reaching
-<code><a href="https://rdrr.io/r/grDevices/dev.html" class="external-link">dev.off()</a></code>, meaning the PDF file lock remains open and
-corrupts future downloads.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode diff"><code class="sourceCode diff"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>     output$downloadPlot &lt;- shiny::downloadHandler(</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>       filename = function() {</span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>         paste0(paste(shiny::req(input$plotfile), params(), sep = "_"), ".pdf") },</span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>       content = function(file) {</span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>         grDevices::pdf(file, width = 9)</span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="va">+        on.exit(grDevices::dev.off(), add = TRUE) # Safety Closure</span></span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>         nsim &lt;- as.integer(shiny::req(input$nsim))</span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>         if(nsim == 1) {</span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>           print(distplot())</span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>           for(i in species()) {</span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>             print(sppplot()[[i]])</span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a>           }</span>
-<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a>         } else {</span>
-<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a>           print(envelopePlot())</span>
-<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a>         }</span>
-<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="st">-        grDevices::dev.off()</span></span>
-<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a>       }</span>
-<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a>     )</span></code></pre></div>
-<p><strong>Explanation:</strong> <code><a href="https://rdrr.io/r/base/on.exit.html" class="external-link">on.exit()</a></code> guarantees that
-<code><a href="https://rdrr.io/r/grDevices/dev.html" class="external-link">dev.off()</a></code> fires the instant the <code>content</code>
-scoping function finishes, regardless of whether it completed
-beautifully or aborted violently due to an error. This is a highly
-recommended safety practice for dealing with open connections!</p>
-<hr>
-</div>
-<div class="section level3">
-<h3 id="additional-tidyverse-modernizing">Additional Tidyverse Modernizing<a class="anchor" aria-label="anchor" href="#additional-tidyverse-modernizing"></a>
-</h3>
-<p>Following your team’s objective to lean into the
-<code>tidyverse</code>:</p>
-<ul>
-<li>You might consider swapping your <code>.GlobalEnv</code> dependent
-<code>lapply(species(), ...)</code> blocks building your dynamic sliders
-with <code><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">purrr::map()</a></code>.</li>
-<li>Ensure your <code>readCount()</code> handlers are returning nicely
-formatted <code>tibble()</code> output where feasible for downstream
-<code>ggplot2</code> compatibility.</li>
-</ul>
-<hr>
-</div>
-</div>
-<div class="section level2">
-<h2 id="walkthrough">Walkthrough<a class="anchor" aria-label="anchor" href="#walkthrough"></a>
-</h2>
-<p>The UI and server configurations in <code>ewingApp.R</code> have been
-fully upgraded and deployed! The refactor tackled logic failures related
-to cache busting, asynchronous UI data tables, and PDF lock timeouts.
-Following your request, all explicit <code>lapply</code> loops driving
-dynamic application configurations have successfully been converted to
-their <code>tidyverse</code> syntax equivalent
-(<code><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">purrr::map()</a></code>).</p>
-<div class="section level3">
-<h3 id="rewingapp-r">
-<code>R/ewingApp.R</code><a class="anchor" aria-label="anchor" href="#rewingapp-r"></a>
-</h3>
+<p>The <code>ewing</code> dashboard evolved from a monolithic app
+(<code>origEwingApp.R</code>) into composable <code>bslib</code>
+modules:</p>
 <ul>
 <li>
-<strong>Resolved Cache Busting</strong>: Stripped
-<code>input$go</code> indexing out of the
-<code>shiny::bindCache(...)</code> tuple. By separating the execution
-constraint wrapper <code>shiny::bindEvent(...)</code> from the specific
-inputs dictating the cache signature, the application backend can now
-accurately cache execution outputs for faster re-renders.</li>
+<strong>Reactive Caching &amp; Rendering</strong>:
+<code>simApp.R</code> caches simulation outputs strictly on model inputs
+(excluding action buttons from <code>bindCache()</code>),
+<code>initParApp.R</code> / <code>inputApp.R</code> decouple
+<code><a href="https://rdrr.io/pkg/DT/man/dataTableOutput.html" class="external-link">DT::dataTableOutput</a></code> from <code><a href="https://rdrr.io/pkg/DT/man/dataTableOutput.html" class="external-link">DT::renderDataTable</a></code>,
+and <code>downloadApp.R</code> guards <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">grDevices::pdf()</a></code> with
+<code>on.exit(grDevices::dev.off(), add = TRUE)</code>.</li>
 <li>
-<strong>Decoupled DT Servers from UI hooks</strong>: Separated the
-single <code>renderUI</code> list component into correctly matched
-components. Pushed <code>DT::dataTableOutput(ns("org_table"))</code>
-explicitly into the visual renderer, and mapped the actual dataset
-constructor function back into explicit logic blocks evaluated locally
-at the server’s scope
-(<code>output$org_table &lt;- DT::renderDataTable</code>).</li>
+<strong>Standalone <code>inputApp</code> Module
+(<code>R/inputApp.R</code>)</strong>: Dynamically discovers and renders
+package parameter tables (<code>organism.features</code>,
+<code>future.*</code>, <code>substrate.*</code>,
+<code>temperature.*</code>) via <code><a href="../../reference/inputApp.html">discover_dataset_tables()</a></code>,
+excluding spatial <code>.rds</code> layers.</li>
 <li>
-<strong>Safe Handling over File Buffers</strong>: Explicit closures
-utilizing <code>on.exit(grDevices::dev.off(), add=TRUE)</code> have been
-appended dynamically following every execution of
-<code>grDevices::pdf(...)</code> inside the primary
-<code>downloadHandler()</code>. This natively prevents system file locks
-in scenarios where a plot graphic structurally crashes before correctly
-hitting <code><a href="https://rdrr.io/r/grDevices/dev.html" class="external-link">dev.off()</a></code>.</li>
-<li>
-<strong>Tidyverse Architecture:</strong> Converted all basic
-<code>lapply(species(), function(x) {...})</code> iterators into strict
-<code><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">purrr::map()</a></code> constructs natively matching the rest of the
-package’s design intent.</li>
+<strong>Composable Wrapper (<code>R/ewingApp.R</code>)</strong>:
+Composes <code><a href="../../reference/sysetholApp.html">sysetholInput()</a></code> / <code><a href="../../reference/sysetholApp.html">sysetholOutput()</a></code> /
+<code><a href="../../reference/sysetholApp.html">sysetholServer()</a></code> directly and appends
+<code>downloadApp</code> CSV/PDF controls and package version
+metadata:</li>
 </ul>
-</div>
-<div class="section level3">
-<h3 id="verification">Verification<a class="anchor" aria-label="anchor" href="#verification"></a>
-</h3>
-<ul>
-<li>Local evaluation commands via <code>devtools::load_all('.')</code>
-verified that all namespace requirements imported cleanly, meaning
-<code>purrr</code> dependencies bind natively alongside Shiny rendering
-outputs without any syntax-level bugs or mismatched bracket scopes.</li>
-</ul>
-<hr>
-</div>
-</div>
-<div class="section level2">
-<h2 id="modularization-refactor">Modularization Refactor<a class="anchor" aria-label="anchor" href="#modularization-refactor"></a>
-</h2>
-<div class="section level3">
-<h3 id="prompt-1">Prompt<a class="anchor" aria-label="anchor" href="#prompt-1"></a>
-</h3>
-<ul>
-<li>Context: We need to modularize <code>R/ewingApp.R</code> drawing
-heavily upon successful abstraction frameworks pioneered in
-<code>R/futureApp.R</code> and <code>R/watershedApp.R</code>.</li>
-<li>Role: Act as an expert Shiny system orchestrator.</li>
-<li>Action: Break apart monolithic logic into dynamic interactive
-components wrapping UI routing around the <code>nsim</code> toggle
-configurations logically (using <code>bslib</code> architectures).
-Document the resulting parameter interfaces using standard
-<code>@param</code> annotations.</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="walkthrough-1">Walkthrough<a class="anchor" aria-label="anchor" href="#walkthrough-1"></a>
-</h3>
-<p>The <code>ewingApp.R</code> script was entirely refactored across
-several purpose-built modules. Below is the updated system
-structure:</p>
-<ol style="list-style-type: decimal">
-<li>
-<strong><code>simApp.R</code></strong>: Extracts the Chronological
-Run simulation loop arrays, sliders (<code>steps</code>,
-<code>step_size</code>), and interactive execution triggers. Button
-logic uses a conditional panel tracking <code>nsim</code> to restrict
-Step Forward accessibility exclusively to single evaluations.</li>
-<li>
-<strong><code>initParApp.R</code></strong>: The parameters UI is now
-wrapped dynamically, correctly accepting reactive variables
-(<code>simres</code>, <code>datafile</code>) safely downstream instead
-of failing out as a missing closure hook when
-<code>input$dataname</code> initializes.</li>
-<li>
-<strong><code>envPlotApp.R</code> &amp;
-<code>distPlotApp.R</code></strong>: Generalized statistics and
-envelopes generated by iterations are explicitly mapped here. These
-isolate complex plotting routines completely, leaving the central app
-visually clean.</li>
-<li>
-<strong><code>downloadApp.R</code></strong>: Safely packages PDF and
-CSV logic using internal system state bindings for robust downstream
-data export mappings.</li>
-</ol>
-<hr>
-</div>
-</div>
-<div class="section level2">
-<h2 id="systems-ethology-platform-refactor-sysetholapp-inputapp-ewingapp">Systems Ethology Platform Refactor (<code>sysetholApp</code>,
-<code>inputApp</code> &amp; <code>ewingApp</code>)<a class="anchor" aria-label="anchor" href="#systems-ethology-platform-refactor-sysetholapp-inputapp-ewingapp"></a>
-</h2>
-<p>The Systems Ethology platform was further refactored to introduce
-<strong><a href="../../R/sysetholApp.R"><code>R/sysetholApp.R</code></a></strong>
-(<code>sysetholApp</code>, <code>sysetholInput</code>,
-<code>sysetholOutput</code>, <code>sysetholServer</code>), export
-<strong><a href="../../R/inputApp.R"><code>R/inputApp.R</code></a></strong>
-(<code>inputApp</code>, <code>inputAppInput</code>,
-<code>inputAppOutput</code>, <code>inputAppServer</code>), and
-streamline <strong><a href="../../R/ewingApp.R"><code>R/ewingApp.R</code></a></strong> as a
-composable wrapper.</p>
-<div class="section level3">
-<h3 id="geometric-log-scale-step-size-slider">Geometric Log-Scale Step Size Slider<a class="anchor" aria-label="anchor" href="#geometric-log-scale-step-size-slider"></a>
-</h3>
-<p>To provide intuitive logarithmic control over simulation step
-increments, the <strong><code>Steps per click</code></strong> slider in
-<code>sysetholInput</code> uses discrete geometric steps:</p>
-<ul>
-<li>
-<strong>Discrete Values</strong>:
-<code>1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000</code>.</li>
-<li>
-<strong><code><a href="../../reference/step_controls.html">step_size_slider()</a></code> Helper</strong>: Attaches
-<code>data-values="1,2,5,10,20,50,100,200,500,1000,2000"</code> to
-<code><a href="https://rdrr.io/pkg/shiny/man/sliderInput.html" class="external-link">shiny::sliderInput</a></code>, configuring the underlying JavaScript
-slider (<code>ion.rangeSlider</code>) to display discrete geometric tick
-marks.</li>
-<li>
-<strong><code><a href="../../reference/step_controls.html">parse_step_size()</a></code> Server Parsing</strong>:
-Evaluates incoming values from the client slider, resolving string
-values directly or falling back to index positions.</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="standalone-inputapp-module-extraction">Standalone <code>inputApp</code> Module Extraction<a class="anchor" aria-label="anchor" href="#standalone-inputapp-module-extraction"></a>
-</h3>
-<p>The dataset table inspection tab was extracted into a reusable module
-export <strong><a href="../../R/inputApp.R"><code>R/inputApp.R</code></a></strong>:</p>
-<ul>
-<li>
-<strong><code><a href="../../reference/inputApp.html">inputAppInput()</a></code></strong>: Renders dataset
-selection (<code>organism.features</code>, <code>future.host</code>,
-<code>future.parasite</code>, <code>substrate.host</code>,
-<code>substrate.parasite</code>, <code>substrate.substrate</code>,
-<code>host.parasite</code>, <code>temperature.base</code>,
-<code>temperature.par</code>).</li>
-<li>
-<strong><code><a href="../../reference/inputApp.html">inputAppOutput()</a></code></strong>: Displays formatted
-table output (<code>tableOutput</code>).</li>
-<li>
-<strong><code><a href="../../reference/inputApp.html">inputAppServer()</a></code></strong>: Dynamically extracts
-parameter and interaction matrices from active <code>ewing</code>
-simulation instances.</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="fine-time-series-granularity-continuous-stepping-in-dist-plots">Fine Time-Series Granularity &amp; Continuous Stepping in Dist
-Plots<a class="anchor" aria-label="anchor" href="#fine-time-series-granularity-continuous-stepping-in-dist-plots"></a>
-</h3>
-<p>The <strong><code>Dist Plots</code></strong> panel visualizes
-age-class counts over time using <code>geom_step()</code> step lines and
-<code>geom_point()</code>:</p>
-<ul>
-<li>
-<strong>Title &amp; Labels</strong>: Uses
-<code>"Age Distribution over Time (&lt;nstep&gt; steps)"</code> (or
-<code>"(&lt;nstep&gt; steps, nsim = &lt;nsim&gt;)"</code> for multi-run
-simulations).</li>
-<li>
-<strong>Species Legend &amp; Open Symbols</strong>: Maps
-<code>shape = .data$Species</code> with open symbol aesthetics
-(<code>scale_shape_manual(name = "Species", values = c(1, 2, 0, 5, 6, 3, 4))</code>)
-to render species with distinct open shape markers (open circle, open
-triangle, open square, etc.).</li>
-<li>
-<strong>Continuous Step History Across Stepping</strong>: When
-clicking <strong><code>Run Engine</code></strong> repeatedly in
-<code><a href="../../reference/sysetholApp.html">sysetholApp()</a></code> / <code><a href="../../reference/ewingApp.html">ewingApp()</a></code>, simulation history
-is preserved continuously (<code>append = TRUE</code>) and step numbers
-accumulate (<code>start_step + istep</code>). Dist Plots display full
-time-series history from step 0 to the current total accumulated step
-count instead of resetting to the endpoint of the previous block.</li>
-<li>
-<strong>Granular Time-Series &amp; Vector-Preserving
-Normalization</strong>: <code>step_sim_community</code> and
-<code>ewing_ageclass</code> retain history ticks across stepping
-intervals so age class time-series step curves render fine temporal
-granularity over time. Replaced <code><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse()</a></code> logic inside
-<code>mutate()</code> with scalar-evaluated vector normalization
-(<code>{ m &lt;- max(...); if (!is.na(m) &amp;&amp; m &gt; 0) .data$Count / m else 0 }</code>)
-to preserve the full time-series vector for each state instead of
-truncating data to single-row flatlines. Sets <code>na.rm = TRUE</code>
-on <code>geom_step()</code> / <code>geom_point()</code> to suppress
-spurious missing-value warnings.</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="geometric-log-scale-step-size-slider-reset-behavior">Geometric Log-Scale Step Size Slider &amp; Reset Behavior<a class="anchor" aria-label="anchor" href="#geometric-log-scale-step-size-slider-reset-behavior"></a>
-</h3>
-<ul>
-<li>
-<strong>Log-Scale Slider Parsing
-(<code>parse_step_size</code>)</strong>: Fixed a 1-off index offset
-where Shiny’s <code>ion.rangeSlider</code> sent 0-based JavaScript
-indices (<code>0..10</code>) for custom <code>data-values</code>.
-Updated <code><a href="../../reference/step_controls.html">parse_step_size()</a></code> to map 0-based JS indices
-(<code>num + 1</code>) to <code>step_size_choices[1..11]</code>. This
-ensures selecting 50 advances exactly 50 steps, 100 advances 100 steps,
-etc., eliminating the 1-off mapping error.</li>
-<li>
-<strong>Dynamic Reset &amp; Startup Steps</strong>: App startup and
-the <strong><code>Reset</code></strong> button now dynamically read
-<code>parse_step_size(input$step_size)</code> to initialize the
-simulation with the exact number of steps selected on the <strong>Steps
-per click</strong> slider.</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="sidebar-de-cluttering-conditional-panels">Sidebar De-cluttering &amp; Conditional Panels<a class="anchor" aria-label="anchor" href="#sidebar-de-cluttering-conditional-panels"></a>
-</h3>
-<p>To create a clean, modern user experience, controls in
-<code>sysetholInput</code> are conditionally scoped using
-<code><a href="https://rdrr.io/pkg/shiny/man/conditionalPanel.html" class="external-link">shiny::conditionalPanel</a></code>:</p>
-<ul>
-<li>
-<strong><code>Steps per click</code></strong>: Shown
-<strong>ONLY</strong> when single simulation mode is selected
-(<code>input.nsim == '1'</code>).</li>
-<li>
-<strong><code>Total Simulation steps</code></strong>: Shown
-<strong>ONLY</strong> when multi-run simulation mode is selected
-(<code>input.nsim != '1'</code>).</li>
-<li>
-<strong><code>Confidence Band Envelope</code></strong>: Shown
-<strong>ONLY</strong> when multi-run envelope mode is active
-(<code>input.nsim != '1'</code>).</li>
-<li>
-<strong>Sidebar Action Buttons</strong>:
-<strong><code>Run Engine</code></strong> (primary action) and
-<strong><code>Reset</code></strong> (secondary reset) are embedded
-directly inside the sidebar, keeping the main panel header clean and
-uncluttered.</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="dynamic-navigation-tabs">Dynamic Navigation Tabs<a class="anchor" aria-label="anchor" href="#dynamic-navigation-tabs"></a>
-</h3>
-<p><code>sysetholOutput</code> renders dynamic navigation tabs based on
-the active simulation mode:</p>
-<ul>
-<li>
-<strong>Single Simulation (<code>nsim == 1</code>)</strong>:
-Displays <strong><code>Dist Plots</code></strong>,
-<strong><code>Substrate Plots</code></strong>, and
-<strong><code>Input Data</code></strong>.</li>
-<li>
-<strong>Multi-Run Simulation (<code>nsim &gt; 1</code>)</strong>:
-Displays <strong><code>Dist Plots</code></strong>,
-<strong><code>Substrate Plots</code></strong>,
-<strong><code>Envelope Plots</code></strong>, and
-<strong><code>Input Data</code></strong>. The
-<strong><code>Envelope Plots</code></strong> tab is displayed
-<strong>ONLY</strong> when <code>nsim &gt; 1</code>.</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="multi-species-hex-substrate-layouts">Multi-Species Hex Substrate Layouts<a class="anchor" aria-label="anchor" href="#multi-species-hex-substrate-layouts"></a>
-</h3>
-<p><code>sysetholServer</code> integrates hexagonal substrate grid
-mapping (<code>ewing_substrate</code>) with:</p>
-<ul>
-<li>Inline <strong><code>Species to Display</code></strong> checkboxes
-(<code>Host</code>, <code>Parasite</code>).</li>
-<li>Inline <strong><code>Species Mode</code></strong> radio buttons:
-<ul>
-<li>
-<strong><code>Overlay (1 Map)</code></strong>: Draws hosts and
-parasites simultaneously on a single hexagonal substrate map to reveal
-spatial parasitism overlaps.</li>
-<li>
-<strong><code>Separate (Adjacent Maps)</code></strong>: Displays
-host and parasite maps on separate hex grids side-by-side
-(<code>cowplot::plot_grid(ncol = length(spp), align = "h")</code>) with
-a 5.0in fixed height to eliminate excess whitespace and tall vertical
-scrolling.</li>
-</ul>
-</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="composition-of-ewingapp-r-from-sysetholapp-r">Composition of <code>ewingApp.R</code> from
-<code>sysetholApp.R</code><a class="anchor" aria-label="anchor" href="#composition-of-ewingapp-r-from-sysetholapp-r"></a>
-</h3>
-<p><a href="../../R/ewingApp.R"><code>R/ewingApp.R</code></a> was
-simplified to compose its UI and server directly from
-<code>sysetholApp</code> elements while preserving CSV data and PDF
-graphic downloads:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ewingInput</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">id</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">ns</span> <span class="op">&lt;-</span> <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/NS.html" class="external-link">NS</a></span><span class="op">(</span><span class="va">id</span><span class="op">)</span></span>
-<span>  <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/tagList.html" class="external-link">tagList</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/sysetholApp.html">sysetholInput</a></span><span class="op">(</span><span class="fu">ns</span><span class="op">(</span><span class="st">"sysethol"</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/HTML.html" class="external-link">HTML</a></span><span class="op">(</span><span class="st">"&lt;hr style='height:1px;border:none;color:#333;background-color:#333;' /&gt;"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/downloadApp.html">downloadInput</a></span><span class="op">(</span><span class="fu">ns</span><span class="op">(</span><span class="st">"download"</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/HTML.html" class="external-link">HTML</a></span><span class="op">(</span><span class="st">"&lt;hr style='height:1px;border:none;color:#333;background-color:#333;' /&gt;"</span><span class="op">)</span>,</span>
-<span>    <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/HTML.html" class="external-link">HTML</a></span><span class="op">(</span><span class="st">"See &lt;a href='https://github.com/byandell/ewing'&gt;ewing package on github&lt;/a&gt;&lt;br&gt;"</span><span class="op">)</span>,</span>
-<span>    <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/htmlOutput.html" class="external-link">uiOutput</a></span><span class="op">(</span><span class="fu">ns</span><span class="op">(</span><span class="st">"version"</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span></span>
-<span><span class="va">ewingOutput</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">id</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">ns</span> <span class="op">&lt;-</span> <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/NS.html" class="external-link">NS</a></span><span class="op">(</span><span class="va">id</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="../../reference/sysetholApp.html">sysetholOutput</a></span><span class="op">(</span><span class="fu">ns</span><span class="op">(</span><span class="st">"sysethol"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span></span>
-<span><span class="va">ewingServer</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">id</span><span class="op">)</span> <span class="op">{</span></span>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ewingServer</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">id</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/moduleServer.html" class="external-link">moduleServer</a></span><span class="op">(</span><span class="va">id</span>, <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="va">ns</span> <span class="op">&lt;-</span> <span class="va">session</span><span class="op">$</span><span class="va">ns</span></span>
 <span>    <span class="va">current_sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/sysetholApp.html">sysetholServer</a></span><span class="op">(</span><span class="st">"sysethol"</span><span class="op">)</span></span>
 <span>    <span class="fu"><a href="../../reference/downloadApp.html">downloadServer</a></span><span class="op">(</span><span class="st">"download"</span>, sim_data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>simres <span class="op">=</span> <span class="va">current_sim</span>, nsim <span class="op">=</span> <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/reactive.html" class="external-link">reactive</a></span><span class="op">(</span><span class="op">{</span> <span class="fl">1</span> <span class="op">}</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span>    <span class="va">output</span><span class="op">$</span><span class="va">version</span> <span class="op">&lt;-</span> <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/renderPrint.html" class="external-link">renderText</a></span><span class="op">(</span><span class="op">{</span></span>
@@ -616,197 +139,120 @@ graphic downloads:</p>
 <span>    <span class="va">current_sim</span></span>
 <span>  <span class="op">}</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
+<hr>
+</div>
+<div class="section level2">
+<h2 id="systems-ethology-platform-sysetholapp">2. Systems Ethology Platform (<code>sysetholApp</code>)<a class="anchor" aria-label="anchor" href="#systems-ethology-platform-sysetholapp"></a>
+</h2>
+<div class="section level3">
+<h3 id="geometric-log-scale-step-size-slider-rstep_controls-r">Geometric Log-Scale Step Size Slider
+(<code>R/step_controls.R</code>)<a class="anchor" aria-label="anchor" href="#geometric-log-scale-step-size-slider-rstep_controls-r"></a>
+</h3>
+<ul>
+<li>
+<code><a href="../../reference/step_controls.html">step_size_slider()</a></code> attaches
+<code>data-values="1,2,5,10,20,50,100,200,500,1000,2000"</code> to
+<code><a href="https://rdrr.io/pkg/shiny/man/sliderInput.html" class="external-link">shiny::sliderInput()</a></code>.</li>
+<li>
+<code><a href="../../reference/step_controls.html">parse_step_size()</a></code> maps 0-based
+<code>ion.rangeSlider</code> indices to exact step increments; both
+startup and <strong>Reset</strong> read
+<code>parse_step_size(input$step_size)</code>.</li>
+</ul>
 </div>
 <div class="section level3">
-<h3 id="serverless-webassembly-integration-for-quarto-shinylive-demos">Serverless WebAssembly Integration for Quarto Shinylive Demos<a class="anchor" aria-label="anchor" href="#serverless-webassembly-integration-for-quarto-shinylive-demos"></a>
+<h3 id="fine-time-series-granularity-in-dist-plots">Fine Time-Series Granularity in Dist Plots<a class="anchor" aria-label="anchor" href="#fine-time-series-granularity-in-dist-plots"></a>
 </h3>
-<p>To provide a clean, robust, and zero-maintenance architecture between
-R package files (<code>R/</code>, <code>data/</code>) and the serverless
-WebAssembly Shinylive demo documents in <code>demos/*.qmd</code>, all
-<code>.qmd</code> demonstration applications use the standard
-<strong><code>webr::install()</code></strong> WebAssembly package
-installer.</p>
-<p>During client-side execution in the browser: 1. <strong>WebAssembly
-Package Loading (<code>webr::install</code>)</strong>: Shinylive uses
-browser <code>webR</code> to load the R package directly via
-<code>webr::install("byandell/ewing")</code>. 2. <strong>Native Package
-Namespace (<code><a href="http://www.stat.wisc.edu/~yandell/ewing" class="external-link">library(ewing)</a></code>)</strong>: Once installed in the
-browser’s R WebAssembly session, calling <code><a href="http://www.stat.wisc.edu/~yandell/ewing" class="external-link">library(ewing)</a></code>
-exposes all exported Shiny functions, dataset structures, and simulation
-methods natively.</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="st">```</span><span class="at">{shinylive-r}</span></span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="at">#| standalone: true</span></span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="at">#| viewerHeight: 880</span></span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="at">#| components: [viewer]</span></span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="at">webr::install("byandell/ewing")</span></span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="at">library(ewing)</span></span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a></span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="at">sysetholApp()</span></span></code></pre></div>
-<p>```</p>
-<div class="section level4">
-<h4 id="demo-application-launcher-mapping">Demo Application Launcher Mapping<a class="anchor" aria-label="anchor" href="#demo-application-launcher-mapping"></a>
-</h4>
-<table class="table">
-<colgroup>
-<col width="33%">
-<col width="33%">
-<col width="33%">
-</colgroup>
-<thead><tr class="header">
-<th align="left">Quarto Demo Document</th>
-<th align="left">Executed Package Function</th>
-<th align="left">WebAssembly Namespace Scope</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left"><strong><code>demos/sysetholApp.qmd</code></strong></td>
-<td align="left"><code><a href="../../reference/sysetholApp.html">sysetholApp()</a></code></td>
-<td align="left"><code><a href="../../reference/sysetholApp.html">ewing::sysetholApp()</a></code></td>
-</tr>
-<tr class="even">
-<td align="left"><strong><code>demos/fivePlotApp.qmd</code></strong></td>
-<td align="left"><code><a href="../../reference/fivePlotApp.html">fivePlotApp()</a></code></td>
-<td align="left"><code><a href="../../reference/fivePlotApp.html">ewing::fivePlotApp()</a></code></td>
-</tr>
-<tr class="odd">
-<td align="left"><strong><code>demos/fiveShowApp.qmd</code></strong></td>
-<td align="left"><code><a href="../../reference/fiveShowApp.html">fiveShowApp()</a></code></td>
-<td align="left"><code><a href="../../reference/fiveShowApp.html">ewing::fiveShowApp()</a></code></td>
-</tr>
-<tr class="even">
-<td align="left"><strong><code>demos/tempApp.qmd</code></strong></td>
-<td align="left"><code><a href="../../reference/tempApp.html">tempApp()</a></code></td>
-<td align="left"><code><a href="../../reference/tempApp.html">ewing::tempApp()</a></code></td>
-</tr>
-<tr class="odd">
-<td align="left"><strong><code>demos/triangleApp.qmd</code></strong></td>
-<td align="left"><code><a href="../../reference/triangleApp.html">triangleApp()</a></code></td>
-<td align="left"><code><a href="../../reference/triangleApp.html">ewing::triangleApp()</a></code></td>
-</tr>
-<tr class="even">
-<td align="left"><strong><code>demos/hexmoveApp.qmd</code></strong></td>
-<td align="left"><code><a href="../../reference/hexmoveApp.html">hexmoveApp()</a></code></td>
-<td align="left"><code><a href="../../reference/hexmoveApp.html">ewing::hexmoveApp()</a></code></td>
-</tr>
-</tbody>
-</table>
-<p>This standard architecture eliminates build-time string concatenation
-hacks, prevents roxygen parsing conflicts, and guarantees 100% parity
-between the R package codebase and browser WebAssembly applications.</p>
+<ul>
+<li>Repeated clicks on <strong>Run Engine</strong> append history
+continuously (<code>append = TRUE</code>) so step numbers accumulate
+from step 0.</li>
+<li>
+<code><a href="../../reference/ewing_ageclass.html">ewing_ageclass()</a></code> preserves per-state time-series
+vectors during normalization (<code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code> scalar guard rather
+than <code><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse()</a></code>) and renders species with distinct open
+shapes (<code>scale_shape_manual</code>) and
+<code>na.rm = TRUE</code>.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="sidebar-decluttering-dynamic-tabs">Sidebar Decluttering &amp; Dynamic Tabs<a class="anchor" aria-label="anchor" href="#sidebar-decluttering-dynamic-tabs"></a>
+</h3>
+<ul>
+<li>
+<code><a href="https://rdrr.io/pkg/shiny/man/conditionalPanel.html" class="external-link">shiny::conditionalPanel</a></code> shows <strong>Steps per
+click</strong> only when <code>input.nsim == '1'</code>, and
+<strong>Total Simulation steps</strong> + <strong>Confidence Band
+Envelope</strong> only when <code>input.nsim != '1'</code>.</li>
+<li>
+<code>sysetholOutput</code> renders <strong>Dist Plots</strong>,
+<strong>Substrate Plots</strong>, and <strong>Input Data</strong> for
+<code>nsim == 1</code>, adding <strong>Envelope Plots</strong> only when
+<code>nsim &gt; 1</code>.</li>
+<li>
+<strong>Multi-Species Hex Substrate Layouts</strong>: Supports
+inline <strong>Species to Display</strong> checkboxes and
+<strong>Overlay (1 Map)</strong> vs. <strong>Separate (Adjacent
+Maps)</strong>
+(<code>cowplot::plot_grid(ncol = length(spp), align = "h")</code>).</li>
+</ul>
 <hr>
 </div>
 </div>
-</div>
 <div class="section level2">
-<h2 id="isleroyaleapp-ui-architecture-tab-aware-sidebar-decluttering">3. <code>IsleRoyaleApp</code> UI Architecture &amp; Tab-Aware
-Sidebar Decluttering<a class="anchor" aria-label="anchor" href="#isleroyaleapp-ui-architecture-tab-aware-sidebar-decluttering"></a>
+<h2 id="multi-landscape-platform-ecosystemapp-isleroyaleapp">3. Multi-Landscape Platform (<code>ecosystemApp</code> /
+<code>IsleRoyaleApp</code>)<a class="anchor" aria-label="anchor" href="#multi-landscape-platform-ecosystemapp-isleroyaleapp"></a>
 </h2>
 <div class="section level3">
-<h3 id="a--5-multi-view-output-panels-isleroyaleoutput">A. 5 Multi-View Output Panels (<code>IsleRoyaleOutput</code>)<a class="anchor" aria-label="anchor" href="#a--5-multi-view-output-panels-isleroyaleoutput"></a>
+<h3 id="output-panels-isleroyaleoutput">Output Panels (<code>IsleRoyaleOutput</code>)<a class="anchor" aria-label="anchor" href="#output-panels-isleroyaleoutput"></a>
 </h3>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Substrate Plot</strong>: Native <code>ggplot2</code> spatial
-GIS substrate map using local <code>sf</code> layers
-(<code>inst/extdata/isle_royale/</code>) displaying habitat features,
-landmark pins, hex grid, and active organism positions with <strong>0
-API calls</strong>.</li>
+<strong>Substrate Plot</strong>: Offline <code>ggplot2</code>
+spatial GIS map using local <code>sf</code> <code>.rds</code> layers
+(<code>inst/extdata/isle_royale/</code>) showing habitat features,
+landmarks, hex grid, and active organisms.</li>
 <li>
 <strong>Age Classes</strong>: Side-by-side <code>cowplot</code>
-multi-panel plot displaying step-by-step population age-class dynamics
-(<code>ewing_ageclass(sim)</code>). Each species (Moose vs. Wolf)
-features a dedicated panel with an adjacent legend listing only its
-specific age-class states.</li>
+multi-panel plot (<code>ewing_ageclass(sim)</code>) with per-species
+legends.</li>
 <li>
-<strong>Census Benchmarks</strong>: High-resolution dual-panel
-<code>cowplot</code> grid rendering spatial organism positions alongside
-40-year empirical census trajectory benchmarks
-(<code>wolf_moose.csv</code>).</li>
+<strong>Census Benchmarks</strong>: Dual-panel <code>cowplot</code>
+grid pairing spatial positions with 40-year historical census
+trajectories (<code>wolf_moose.csv</code>).</li>
 <li>
-<strong>Live Demographics</strong>: Tabular summary of active living
-organisms grouped by age class that updates dynamically as simulation
-steps execute.</li>
+<strong>Live Demographics</strong>: Dynamic tabular summary of
+living organisms grouped by age class.</li>
 <li>
-<strong>Input Data</strong>: Composes <code>inputAppInput</code> /
-<code>inputAppOutput</code> / <code>inputAppServer</code> leveraging
-<code><a href="../../reference/inputApp.html">discover_dataset_tables()</a></code> to dynamically discover and view
-input configuration tables with zero hardcoded table names.</li>
+<strong>Input Data</strong>: Composes <code>inputApp</code> with
+zero hardcoded table names.</li>
 </ol>
 </div>
 <div class="section level3">
-<h3 id="b--tab-aware-sidebar-decluttering">B. Tab-Aware Sidebar Decluttering<a class="anchor" aria-label="anchor" href="#b--tab-aware-sidebar-decluttering"></a>
-</h3>
-<p>Both <code>sysetholApp</code> and <code>IsleRoyaleApp</code> use
-<code>conditionalPanel</code> bound to <code>input.tabset</code> to
-display plot-specific controls strictly when their target panel is
-active: - <strong>Substrate Plot(s)</strong> active: Displays spatial
-map feature toggles (<code>show_habitat</code>,
-<code>show_landmarks</code>, species &amp; density sliders) and axis
-units selector (<code>axis_unit</code>). - <strong>Age Classes</strong>
-active: Displays <code>ageClassControlInput</code> (<em>Normalize
-Plot</em>, <em>Include Total in Plot</em>, <em>Display Units</em>). -
-<strong>Envelope Plots</strong> active: Displays <code>confidence</code>
-(<em>Confidence Band Envelope</em>). - <strong>Input Data</strong> /
-<strong>Live Demographics</strong> active: Hides all plot-specific
-options, leaving only primary simulation setup and step execution
-controls.</p>
-</div>
-<div class="section level3">
-<h3 id="c--logarithmic-stepping-custom-unit-labeling-step_controls-r">C. Logarithmic Stepping &amp; Custom Unit Labeling
-(<code>step_controls.R</code>)<a class="anchor" aria-label="anchor" href="#c--logarithmic-stepping-custom-unit-labeling-step_controls-r"></a>
+<h3 id="tab-aware-sidebar-compact-css">Tab-Aware Sidebar &amp; Compact CSS<a class="anchor" aria-label="anchor" href="#tab-aware-sidebar-compact-css"></a>
 </h3>
 <ul>
-<li>Logarithmic step slider choices:
-<code>1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000</code>.</li>
-<li>Dynamic unit labeling: <code>IsleRoyaleApp</code> displays
-<strong><code>Steps</code> vs <code>Days</code></strong> in the sidebar
-and plots the X-axis labeled <strong><code>"days"</code></strong>, while
-<code>sysetholApp</code> displays <strong><code>Steps</code> vs
+<li>
+<code>conditionalPanel</code> bound to <code>input.tabset</code>
+displays map toggles (<code>show_habitat</code>,
+<code>show_landmarks</code>) only on <strong>Substrate Plot</strong>,
+<code><a href="../../reference/step_controls.html">ageClassControlInput()</a></code> (<em>Normalize</em>, <em>Include
+Total</em>, <em>Display Units</em>) only on <strong>Age
+Classes</strong>, and hides plot controls on tabular tabs.</li>
+<li>
+<strong>Display Units (<code>R/step_controls.R</code>)</strong>:
+<code>IsleRoyaleApp</code> toggles <strong><code>Steps</code> vs
+<code>Days</code></strong> (X-axis <code>"days"</code>), while
+<code>sysetholApp</code> toggles <strong><code>Steps</code> vs
 <code>Time</code></strong>.</li>
+<li>
+<strong>Compact Sidebar</strong>: Single-row flex
+<strong>Run</strong> / <strong>Reset</strong> buttons
+(<code>display: flex; gap: 8px;</code>) and tightened
+<code>.form-group</code> / <code>.irs-with-grid</code> spacing keep the
+sidebar aligned with main output cards without vertical scrolling.</li>
 </ul>
 </div>
-<div class="section level3">
-<h3 id="d--streamlined-sidebar-ux-compact-css-layout">D. Streamlined Sidebar UX &amp; Compact CSS Layout<a class="anchor" aria-label="anchor" href="#d--streamlined-sidebar-ux-compact-css-layout"></a>
-</h3>
-<ul>
-<li>
-<strong>Single-Row Flex Action Buttons</strong>:
-<strong>Run</strong> and <strong>Reset</strong> buttons sit side-by-side
-on a single flex line
-(<code>display: flex; gap: 8px; margin: 4px 0 6px 0;</code>).</li>
-<li>
-<strong>Vertical Ordering</strong>: Top-aligned <strong>Steps per
-click</strong> slider, followed by population sliders, conditional map
-options, and bottom-positioned <strong>Baseline Year</strong> select
-input.</li>
-<li>
-<strong>CSS Whitespace Compression</strong>: Custom CSS rules
-(<code>.form-group { margin-bottom: 4px; }</code>,
-<code>.irs-with-grid { height: 34px; }</code>) compress vertical padding
-so sidebar height matches main output panel cards without
-scrolling.</li>
-</ul>
-<hr>
-</div>
-</div>
-<div class="section level2">
-<h2 id="engineering-prompt-history">4. Engineering Prompt History<a class="anchor" aria-label="anchor" href="#engineering-prompt-history"></a>
-</h2>
-</div>
-<div class="section level2">
-<h2 id="craft-prompt">
-<a href="https://tyson-swetnam.github.io/intro-gpt/prompts/#the-craft-framework" class="external-link">CRAFT
-Prompt</a><a class="anchor" aria-label="anchor" href="#craft-prompt"></a>
-</h2>
-<p>Context: I’m refactoring a package for predator-prey simulation
-modeling</p>
-<p>Role: Act as an experienced R package developer and simulation
-modeler</p>
-<p>Action: Review my draft code in this repo and suggest
-improvements</p>
-<p>Format: Provide feedback as tracked changes with explanations</p>
-<p>Tone: Professional, constructive, and encouraging</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
