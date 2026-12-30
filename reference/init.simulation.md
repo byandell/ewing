@@ -46,11 +46,11 @@ init.population.
 
 ## References
 
-[www.stat.wisc.edu/~yandell/ewing](https://byandell.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing)
+[www.stat.wisc.edu/~yandell/ewing](https://byandell-syseth.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing)
 
 ## See also
 
-[`init.population`](https://byandell.github.io/ewing/reference/init.population.md)
+[`init.population`](https://byandell-syseth.github.io/ewing/reference/init.population.md)
 
 ## Author
 

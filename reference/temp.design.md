@@ -64,11 +64,11 @@ temp.design(
 ## References
 
 See
-[www.stat.wisc.edu/~yandell/ewing](https://byandell.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing).
+[www.stat.wisc.edu/~yandell/ewing](https://byandell-syseth.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing).
 
 ## See also
 
-[`TemperatureBase`](https://rdrr.io/pkg/ewing/man/TemperatureBase.html)
+[`TemperatureBase`](https://byandell.github.io/ewing/reference/TemperatureBase.html)
 
 ## Author
 

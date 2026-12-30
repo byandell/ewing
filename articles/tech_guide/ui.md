@@ -13,7 +13,7 @@ parsing—are documented in [DocumentTools: Shiny Engineering
 Patterns](https://byandell.github.io/DocumentTools/shiny/patterns/). For
 serverless Quarto Shinylive bundling (`demos/*.qmd`), see [Publishing,
 CI/CD & Shinylive
-Demos](https://byandell.github.io/ewing/articles/devel_guide/publish.md).
+Demos](https://byandell-syseth.github.io/ewing/articles/devel_guide/publish.md).
 
 ------------------------------------------------------------------------
 
@@ -34,14 +34,14 @@ into composable `bslib` modules:
 - **Standalone `inputApp` Module (`R/inputApp.R`)**: Dynamically
   discovers and renders package parameter tables (`organism.features`,
   `future.*`, `substrate.*`, `temperature.*`) via
-  [`discover_dataset_tables()`](https://byandell.github.io/ewing/reference/inputApp.md),
+  [`discover_dataset_tables()`](https://byandell-syseth.github.io/ewing/reference/inputApp.md),
   excluding spatial `.rds` layers.
 - **Composable Wrapper (`R/ewingApp.R`)**: Composes
-  [`sysetholInput()`](https://byandell.github.io/ewing/reference/sysetholApp.md)
+  [`sysetholInput()`](https://byandell-syseth.github.io/ewing/reference/sysetholApp.md)
   /
-  [`sysetholOutput()`](https://byandell.github.io/ewing/reference/sysetholApp.md)
+  [`sysetholOutput()`](https://byandell-syseth.github.io/ewing/reference/sysetholApp.md)
   /
-  [`sysetholServer()`](https://byandell.github.io/ewing/reference/sysetholApp.md)
+  [`sysetholServer()`](https://byandell-syseth.github.io/ewing/reference/sysetholApp.md)
   directly and appends `downloadApp` CSV/PDF controls and package
   version metadata:
 
@@ -65,10 +65,10 @@ ewingServer <- function(id) {
 
 ### Geometric Log-Scale Step Size Slider (`R/step_controls.R`)
 
-- [`step_size_slider()`](https://byandell.github.io/ewing/reference/step_controls.md)
+- [`step_size_slider()`](https://byandell-syseth.github.io/ewing/reference/step_controls.md)
   attaches `data-values="1,2,5,10,20,50,100,200,500,1000,2000"` to
   [`shiny::sliderInput()`](https://rdrr.io/pkg/shiny/man/sliderInput.html).
-- [`parse_step_size()`](https://byandell.github.io/ewing/reference/step_controls.md)
+- [`parse_step_size()`](https://byandell-syseth.github.io/ewing/reference/step_controls.md)
   maps 0-based `ion.rangeSlider` indices to exact step increments; both
   startup and **Reset** read `parse_step_size(input$step_size)`.
 
@@ -76,7 +76,7 @@ ewingServer <- function(id) {
 
 - Repeated clicks on **Run Engine** append history continuously
   (`append = TRUE`) so step numbers accumulate from step 0.
-- [`ewing_ageclass()`](https://byandell.github.io/ewing/reference/ewing_ageclass.md)
+- [`ewing_ageclass()`](https://byandell-syseth.github.io/ewing/reference/ewing_ageclass.md)
   preserves per-state time-series vectors during normalization
   ([`max()`](https://rdrr.io/r/base/Extremes.html) scalar guard rather
   than [`ifelse()`](https://rdrr.io/r/base/ifelse.html)) and renders
@@ -118,7 +118,7 @@ ewingServer <- function(id) {
 
 - `conditionalPanel` bound to `input.tabset` displays map toggles
   (`show_habitat`, `show_landmarks`) only on **Substrate Plot**,
-  [`ageClassControlInput()`](https://byandell.github.io/ewing/reference/step_controls.md)
+  [`ageClassControlInput()`](https://byandell-syseth.github.io/ewing/reference/step_controls.md)
   (*Normalize*, *Include Total*, *Display Units*) only on **Age
   Classes**, and hides plot controls on tabular tabs.
 - **Display Units (`R/step_controls.R`)**: `IsleRoyaleApp` toggles

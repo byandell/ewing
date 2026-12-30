@@ -42,9 +42,9 @@ application layer.
 
 ## 2. Multi-Landscape Site Prototyping Architecture
 
-[`init_ecosystem_sim()`](https://byandell.github.io/ewing/reference/ecosystem_sim.md)
+[`init_ecosystem_sim()`](https://byandell-syseth.github.io/ewing/reference/ecosystem_sim.md)
 and
-[`ecosystemApp()`](https://byandell.github.io/ewing/reference/ecosystemApp.md)
+[`ecosystemApp()`](https://byandell-syseth.github.io/ewing/reference/ecosystemApp.md)
 provide a generalized framework for building GIS-based simulation sites.
 Isle Royale serves as the primary prototype template
 (`ecosystem = "isle_royale"`).
@@ -94,20 +94,20 @@ ecosystemApp(ecosystem = "yellowstone", title = "Yellowstone Simulation Platform
 
 1.  **`step_controls`
     ([R/step_controls.R](file:///Users/brianyandell/Documents/Research/ewing/ewing/R/step_controls.R))**:
-    - [`step_size_slider()`](https://byandell.github.io/ewing/reference/step_controls.md):
+    - [`step_size_slider()`](https://byandell-syseth.github.io/ewing/reference/step_controls.md):
       Logarithmic step slider (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000,
       2000).
-    - [`axisUnitInput()`](https://byandell.github.io/ewing/reference/step_controls.md)
+    - [`axisUnitInput()`](https://byandell-syseth.github.io/ewing/reference/step_controls.md)
       /
-      [`axisUnitServer()`](https://byandell.github.io/ewing/reference/step_controls.md):
+      [`axisUnitServer()`](https://byandell-syseth.github.io/ewing/reference/step_controls.md):
       Display units selector (`Steps` vs `Time` / `Days`).
-    - [`ageClassControlInput()`](https://byandell.github.io/ewing/reference/step_controls.md)
+    - [`ageClassControlInput()`](https://byandell-syseth.github.io/ewing/reference/step_controls.md)
       /
-      [`ageClassControlServer()`](https://byandell.github.io/ewing/reference/step_controls.md):
+      [`ageClassControlServer()`](https://byandell-syseth.github.io/ewing/reference/step_controls.md):
       Age class display controls (`x_var`, `norm`, `total`).
 2.  **`inputApp`
     ([R/inputApp.R](file:///Users/brianyandell/Documents/Research/ewing/ewing/R/inputApp.R))**:
-    - [`discover_dataset_tables()`](https://byandell.github.io/ewing/reference/inputApp.md):
+    - [`discover_dataset_tables()`](https://byandell-syseth.github.io/ewing/reference/inputApp.md):
       Dynamically scans input folders (`.txt`, `.csv`, `.tsv`),
       explicitly excluding spatial `.rds` layers so `inputApp` shows
       only clean data tables.

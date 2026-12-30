@@ -95,11 +95,11 @@ contains 0s and 1s, with positions directly connected (1) or not (0).
 
 ## References
 
-[www.stat.wisc.edu/~yandell/ewing](https://byandell.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing)
+[www.stat.wisc.edu/~yandell/ewing](https://byandell-syseth.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing)
 
 ## See also
 
-[`init.simulation`](https://byandell.github.io/ewing/reference/init.simulation.md),[`organism.features`](https://byandell.github.io/ewing/reference/organism.features.md)
+[`init.simulation`](https://byandell-syseth.github.io/ewing/reference/init.simulation.md),[`organism.features`](https://byandell-syseth.github.io/ewing/reference/organism.features.md)
 
 ## Examples
 

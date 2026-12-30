@@ -62,6 +62,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/byandell-syseth/ewing/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -74,8 +75,8 @@
 </h1></div>
 <p>This package was initiated in early 2000 and later transferred to GitHub in 2014. It is based on Bland Ewing’s work dating back to the early 1970s. The goal is to make his simulation code available as an R package and to provide a Shiny interface to the code. In 2026, I am using AI (<a href="https://gemini.google.com/" class="external-link">Google Gemini 3 Pro</a>) via <a href="https://antigravity.google/" class="external-link">Antigravity</a> to improve the code and interface.</p>
 <ul>
-<li><a href="https://byandell.github.io/ewing">Published Package</a></li>
-<li><a href="https://github.com/byandell/ewing" class="external-link">Development Repository</a></li>
+<li><a href="https://byandell-syseth.github.io/ewing">Published Package</a></li>
+<li><a href="https://github.com/byandell-syseth/ewing" class="external-link">Development Repository</a></li>
 </ul>
 <p>Before installing the package, you may want to examine the interactive Shiny app <a href="https://connect.doit.wisc.edu/SystemsEthology" class="external-link uri">https://connect.doit.wisc.edu/SystemsEthology</a>, which executes this package. See also</p>
 <ul>
@@ -90,15 +91,15 @@
 </li>
 <li>Tools and Data
 <ul>
-<li><a href="https://byandell.github.io/ewing/demos/">Demos</a></li>
+<li><a href="https://byandell-syseth.github.io/ewing/demos/">Demos</a></li>
 <li>
-<a href="https://byandell.github.io/ewing/articles/">Guides</a>
+<a href="https://byandell-syseth.github.io/ewing/articles/">Guides</a>
 <ul>
-<li><a href="https://byandell.github.io/ewing/articles/ewing.html">Get started</a></li>
-<li><a href="https://byandell.github.io/ewing/reference/">Reference</a></li>
-<li><a href="https://byandell.github.io/ewing/articles/datasets.html">Predator-Prey Datasets</a></li>
-<li><a href="https://byandell.github.io/ewing/articles/devel_guide/">Developer Guide</a></li>
-<li><a href="https://byandell.github.io/ewing/articles/tech_guide/">Technical Guide</a></li>
+<li><a href="https://byandell-syseth.github.io/ewing/articles/ewing.html">Get started</a></li>
+<li><a href="https://byandell-syseth.github.io/ewing/reference/">Reference</a></li>
+<li><a href="https://byandell-syseth.github.io/ewing/articles/datasets.html">Predator-Prey Datasets</a></li>
+<li><a href="https://byandell-syseth.github.io/ewing/articles/devel_guide/">Developer Guide</a></li>
+<li><a href="https://byandell-syseth.github.io/ewing/articles/tech_guide/">Technical Guide</a></li>
 </ul>
 </li>
 <li><a href="https://connect.doit.wisc.edu/SystemsEthology" class="external-link">Systems Ethology App</a></li>
@@ -115,10 +116,10 @@
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"pak"</span><span class="op">)</span></span></code></pre></div>
 <p>If on Windows, you will then need to install Rtools from <a href="http://cran.r-project.org/bin/windows/Rtools" class="external-link uri">http://cran.r-project.org/bin/windows/Rtools</a>. This is an executable that will install some applications in c:. You will also need pdflatex, which means you need a TeX distribution such as MikTeX or TeX Live.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"byandell/ewing"</span>, dependencies <span class="op">=</span> <span class="cn">TRUE</span>, upgrade <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p>See <a href="https://github.com/byandell/ewing/blob/master/vignettes/ewing.Rmd" class="external-link">vignettes/ewing.Rmd</a> for example use of code. A simple example is below:</p>
+<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"byandell-syseth/ewing"</span>, dependencies <span class="op">=</span> <span class="cn">TRUE</span>, upgrade <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>See <a href="https://github.com/byandell-syseth/ewing/blob/master/vignettes/ewing.Rmd" class="external-link">vignettes/ewing.Rmd</a> for example use of code. A simple example is below:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stat.wisc.edu/~yandell/ewing" class="external-link">ewing</a></span><span class="op">)</span> <span class="co"># attach package</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://byandell-syseth.github.io/ewing/">ewing</a></span><span class="op">)</span> <span class="co"># attach package</span></span>
 <span><span class="va">mysim</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/init.simulation.html">init.simulation</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># initialize simulation</span></span>
 <span><span class="va">simres</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/future.events.html">future.events</a></span><span class="op">(</span><span class="va">mysim</span>, plotit <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="co"># simulate future events</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">simres</span><span class="op">)</span> <span class="co"># plot populations by stage or substrate over time</span></span>
@@ -138,7 +139,15 @@
 <p>Reference: B Ewing, BS Yandell, JF Barbieri, and RF Luck (2002) “Event-driven competing risks,” <em>Ecological Modelling 158</em>: 35–50. <a href="http://doi.org/10.1016/S0304-3800(02)00218-1" class="external-link uri">http://doi.org/10.1016/S0304-3800(02)00218-1</a></p>
 </div>
 
-  </main><aside class="col-md-3"><div class="license">
+  </main><aside class="col-md-3"><div class="links">
+<h2 data-toc-skip>Links</h2>
+<ul class="list-unstyled">
+<li><a href="https://github.com/byandell-syseth/ewing/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/byandell-syseth/ewing/issues" class="external-link">Report a bug</a></li>
+</ul>
+</div>
+
+<div class="license">
 <h2 data-toc-skip>License</h2>
 <ul class="list-unstyled">
 <li><a href="LICENSE.html">Full license</a></li>

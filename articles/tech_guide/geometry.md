@@ -113,7 +113,7 @@ The coordinate engine interacts closely with initialization and organism
 event handling:
 
 - **`R/init.population.R`**: During baseline generation via
-  [`init.population()`](https://byandell.github.io/ewing/reference/init.population.md),
+  [`init.population()`](https://byandell-syseth.github.io/ewing/reference/init.population.md),
   an initial positional dispersion on the substrate space is computed
   utilizing `rtri(n, width = 100)`. Thus, individuals manifest randomly
   displaced throughout the substrate plane up to a radius of 100 units
@@ -198,7 +198,7 @@ structure into formal functional operations:
 
 The `inst/scripts/substrate_triangle.R` script now exclusively invokes
 these native package functions (via
-[`library(ewing)`](http://www.stat.wisc.edu/~yandell/ewing)) to render
+[`library(ewing)`](https://byandell-syseth.github.io/ewing/)) to render
 the reconstruction!
 
 ------------------------------------------------------------------------
@@ -261,17 +261,17 @@ simulation organism coordinates directly onto hexagonal substrate grid
 overlays:
 
 - **Substrate Patch Resolution
-  ([ewing_substrate](https://byandell.github.io/ewing/R/ewing_substrate.R#L44))**:
+  ([ewing_substrate](https://byandell-syseth.github.io/ewing/R/ewing_substrate.R#L44))**:
   Maps organism substrate stage indices `individual["sub.stage"]` to
   specific plant substrate elements (`fr1`, `fr2`, `fr3`, `fr4`,
   `twig`/`tw1`, `lftop`, `lfbot`).
 - **Hexagonal Overlay Generation
-  ([create_hex_overlay](https://byandell.github.io/ewing/R/substrate_triangle.R#L175))**:
+  ([create_hex_overlay](https://byandell-syseth.github.io/ewing/R/substrate_triangle.R#L175))**:
   Constructs 6-vertex polygon tiles for each lattice dot in a
   `substrate` object, rendering discrete hexagonal cells across all
   substrate components (`fr1..fr4`, `tw1..tw2`, `lftop..lfbot`).
 - **Per-Substrate Surface Coordinate Rescaling
-  ([ewing_substrate](https://byandell.github.io/ewing/R/ewing_substrate.R#L60))**:
+  ([ewing_substrate](https://byandell-syseth.github.io/ewing/R/ewing_substrate.R#L60))**:
   Rescales organism local coordinates $`(pos.a, pos.b, pos.c)`$ into the
   unit triangle $`[0, W_{sub}]`$ of each active substrate patch
   (supporting custom substrate sizes $`W_{sub}`$ per surface). Applies
@@ -280,16 +280,16 @@ overlays:
   `tri2car()` so all organisms are visualized strictly within their
   designated substrate surface bounds.
 - **Integrated Module Controls
-  ([substrateApp](https://byandell.github.io/ewing/R/substrateApp.R#L35))**:
+  ([substrateApp](https://byandell-syseth.github.io/ewing/R/substrateApp.R#L35))**:
   Supports switching between `"hex"` (global hexagonal grid overlay) and
   `"facet"` (panel view faceted by substrate element), alongside action
   buttons for stepping through simulation events (`+1`, `+10`, `+100`
   steps).
 - **Interactive Application
-  ([hexmoveApp](https://byandell.github.io/ewing/R/hexmoveApp.R#L16))**:
+  ([hexmoveApp](https://byandell-syseth.github.io/ewing/R/hexmoveApp.R#L16))**:
   Composes `initParInput`, `initServer`, and `substrateServer` into an
   interactive exploration tool. See
-  [hexmove.md](https://byandell.github.io/ewing/articles/tech_guide/hexmove.md)
+  [hexmove.md](https://byandell-syseth.github.io/ewing/articles/tech_guide/hexmove.md)
   for full documentation.
 
 ------------------------------------------------------------------------
@@ -327,13 +327,13 @@ with **`hexmapApp`**.
 ### 2. `hexmoveApp` Modularization (`R/hexmoveApp.R`)
 
 - **Exported Module Components**: Added and exported
-  [`hexmoveAppInput()`](https://byandell.github.io/ewing/reference/hexmoveApp.md),
-  [`hexmoveAppOutput()`](https://byandell.github.io/ewing/reference/hexmoveApp.md),
+  [`hexmoveAppInput()`](https://byandell-syseth.github.io/ewing/reference/hexmoveApp.md),
+  [`hexmoveAppOutput()`](https://byandell-syseth.github.io/ewing/reference/hexmoveApp.md),
   and
-  [`hexmoveAppServer()`](https://byandell.github.io/ewing/reference/hexmoveApp.md)
+  [`hexmoveAppServer()`](https://byandell-syseth.github.io/ewing/reference/hexmoveApp.md)
   in `R/hexmoveApp.R` and `NAMESPACE`.
 - **Composable App Launcher**: Re-architected
-  [`hexmoveApp()`](https://byandell.github.io/ewing/reference/hexmoveApp.md)
+  [`hexmoveApp()`](https://byandell-syseth.github.io/ewing/reference/hexmoveApp.md)
   to compose its sidebar and main panel directly from `hexmoveAppInput`,
   `hexmoveAppOutput`, and `hexmoveAppServer`, cleanly delegating spatial
   grid stepping and plotting to `substrateServer`.
@@ -402,12 +402,12 @@ one step at a time or multiple steps.
 The `hexmoveApp` application visualizes host and parasite spatial
 positions mapped directly onto a unified hexagonal substrate network
 topology
-([create_substrate](https://byandell.github.io/ewing/R/substrate_triangle.R#L66)).
+([create_substrate](https://byandell-syseth.github.io/ewing/R/substrate_triangle.R#L66)).
 
 Instead of rendering substrate components (`fr1..fr4`, `tw1..tw2`,
 `lftop`, `lfbot`) in isolated rectangular panel facets (as done in the
 original
-[`substrateApp()`](https://byandell.github.io/ewing/reference/substrateApp.md)),
+[`substrateApp()`](https://byandell-syseth.github.io/ewing/reference/substrateApp.md)),
 `hexmoveApp` places every organism on a continuous hexagonal substrate
 plane based on its native tridiagonal coordinates $`(a, b, c)`$ and its
 active substrate patch (`sub.stage`).
@@ -430,7 +430,7 @@ substrate elements defined in
 `fr4`: Fruit component facets - `twig` / `tw1`, `tw2`: Twig component
 facets - `lftop`, `lfbot`: Leaf top and bottom surface facets
 
-[substrate_topology](https://byandell.github.io/ewing/R/substrate_triangle.R#L37)
+[substrate_topology](https://byandell-syseth.github.io/ewing/R/substrate_triangle.R#L37)
 defines topological offsets $`\mathbf{o} = (o_a, o_b, o_c)`$ and
 component orientations (`dir = "up"` or `"down"`) for each substrate
 element. Substrate component names like `twig` are mapped to `tw1` to
@@ -514,7 +514,7 @@ and parasite):
 
 A discrete hexagonal grid overlay is generated over the substrate
 lattice points (`sub_obj$points`) using
-[create_hex_overlay()](https://byandell.github.io/ewing/R/substrate_triangle.R#L175).
+[create_hex_overlay()](https://byandell-syseth.github.io/ewing/R/substrate_triangle.R#L175).
 
 For each lattice center $`(x_0, y_0)`$, a 6-sided polygon cell is
 computed:
@@ -530,9 +530,9 @@ $`d = \sqrt{xmult^2 + ymult^2}`$.
 ## Interactive Simulation Stepping
 
 The interactive controls in
-[substrateInput](https://byandell.github.io/ewing/R/substrateApp.R#L35)
+[substrateInput](https://byandell-syseth.github.io/ewing/R/substrateApp.R#L35)
 and
-[substrateServer](https://byandell.github.io/ewing/R/substrateApp.R#L80)
+[substrateServer](https://byandell-syseth.github.io/ewing/R/substrateApp.R#L80)
 provide: - **Stepping Action Buttons**: `+1 Step`, `+10 Steps`,
 `+100 Steps`, and `Reset`. Clicking a step button executes
 `future.events(sim, nstep = n)` and reactively updates the substrate
@@ -566,4 +566,4 @@ hexmoveApp(mysim)
 ```
 
 The app launcher script is located at
-[inst/scripts/hexmoveApp.R](https://byandell.github.io/ewing/inst/scripts/hexmoveApp.R).
+[inst/scripts/hexmoveApp.R](https://byandell-syseth.github.io/ewing/inst/scripts/hexmoveApp.R).

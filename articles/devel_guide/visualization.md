@@ -16,13 +16,13 @@ individuals grouped by age classes over simulation steps).
 
 ### Components
 
-- [`distPlotInput()`](https://byandell.github.io/ewing/reference/distPlotApp.md):
+- [`distPlotInput()`](https://byandell-syseth.github.io/ewing/reference/distPlotApp.md):
   Displays configuration check-boxes:
   - **Normalize Plot**: Toggle relative frequencies per stage class.
   - **Include Total**: Overlay a total population size line.
-- [`distPlotOutput()`](https://byandell.github.io/ewing/reference/distPlotApp.md):
+- [`distPlotOutput()`](https://byandell-syseth.github.io/ewing/reference/distPlotApp.md):
   Allocates the plot frame widget on the dashboard.
-- [`distPlotServer()`](https://byandell.github.io/ewing/reference/distPlotApp.md):
+- [`distPlotServer()`](https://byandell-syseth.github.io/ewing/reference/distPlotApp.md):
   - Validates if the active simulation resides under class `ewing`
     (single run mode).
   - Triggers
@@ -43,10 +43,10 @@ this panel maps individual spatial tracking over continuous substrates
 
 ### Components
 
-- [`substrateOutput()`](https://byandell.github.io/ewing/reference/substrateApp.md):
+- [`substrateOutput()`](https://byandell-syseth.github.io/ewing/reference/substrateApp.md):
   Renders the dynamic layout sized proportionally to the active species
   count.
-- [`substrateServer()`](https://byandell.github.io/ewing/reference/substrateApp.md):
+- [`substrateServer()`](https://byandell-syseth.github.io/ewing/reference/substrateApp.md):
   - Resolves individual coordinates from `simres()$pop`.
   - For each tracked species, it maps tridiagonal coordinates
     $`(a, b, c)`$ into Cartesian coordinates $`(x, y)`$ using
@@ -66,11 +66,11 @@ multi-run iterations.
 
 ### Components
 
-- [`envPlotInput()`](https://byandell.github.io/ewing/reference/envPlotApp.md):
+- [`envPlotInput()`](https://byandell-syseth.github.io/ewing/reference/envPlotApp.md):
   Displays the **Confidence band** checkbox.
-- [`envPlotOutput()`](https://byandell.github.io/ewing/reference/envPlotApp.md):
+- [`envPlotOutput()`](https://byandell-syseth.github.io/ewing/reference/envPlotApp.md):
   Renders the multi-plot grid.
-- [`envPlotServer()`](https://byandell.github.io/ewing/reference/envPlotApp.md):
+- [`envPlotServer()`](https://byandell-syseth.github.io/ewing/reference/envPlotApp.md):
   - Expects a multi-simulation output structure of class
     `ewing_discrete`.
   - Builds envelopes using
@@ -89,5 +89,5 @@ classes:
 | Class Object | Creator Function | Visualizer Function | Description |
 |----|----|----|----|
 | `ewing_ageclass` | [ewing_ageclass()](file:///Users/brianyandell/Documents/Research/ewing/ewing/R/ewing_ageclass.R) | `autoplot.ewing_ageclass()` | Reshapes continuous logs into time-series buckets per stage. |
-| `ewing_substrate` | [ewing_substrate()](file:///Users/brianyandell/Documents/Research/ewing/ewing/R/ewing_substrate.R) | [`autoplot.ewing_substrate()`](https://byandell.github.io/ewing/reference/ewing_substrate.md) | Converts tridiagonal positions onto 2D Cartesian grids. |
+| `ewing_substrate` | [ewing_substrate()](file:///Users/brianyandell/Documents/Research/ewing/ewing/R/ewing_substrate.R) | [`autoplot.ewing_substrate()`](https://byandell-syseth.github.io/ewing/reference/ewing_substrate.md) | Converts tridiagonal positions onto 2D Cartesian grids. |
 | `ewing_envelopes` | [ewing_envelopes()](file:///Users/brianyandell/Documents/Research/ewing/ewing/R/ewing_envelope.R) | [ggplot_ewing_envelopes()](file:///Users/brianyandell/Documents/Research/ewing/ewing/R/ewing_envelope.R) | Performs quantile calculations across multiple runs. |

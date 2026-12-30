@@ -3,8 +3,8 @@
 This document details the routines in the **ewing** package for
 adjusting daily high/low temperatures and life stage transition splines,
 as well as the refactoring details for
-[`tempApp()`](https://byandell.github.io/ewing/reference/tempApp.md) and
-its Shinylive WebAssembly demo.
+[`tempApp()`](https://byandell-syseth.github.io/ewing/reference/tempApp.md)
+and its Shinylive WebAssembly demo.
 
 ------------------------------------------------------------------------
 
@@ -14,40 +14,42 @@ Interactive spline adjustment functions in `ewing`:
 
 ### Temperature-Time Spline Adjustment
 
-- **[temp.design()](https://byandell.github.io/ewing/R/temp.design.R#L34)**
+- **[temp.design()](https://byandell-syseth.github.io/ewing/R/temp.design.R#L34)**
   in
-  [R/temp.design.R](https://byandell.github.io/ewing/R/temp.design.R):
+  [R/temp.design.R](https://byandell-syseth.github.io/ewing/R/temp.design.R):
   Legacy interactive console routine using
   [`graphics::locator()`](https://rdrr.io/r/graphics/locator.html) to
   adjust daily high/low temperature knots.
 
 ### General & Mean-Value Spline Adjustment
 
-- **[spline.design()](https://byandell.github.io/ewing/R/spline.R#L264)**
-  in [R/spline.R](https://byandell.github.io/ewing/R/spline.R): General
-  prototype function for designing spline curves using the cursor,
-  delegating to
-  **[curve.plot()](https://byandell.github.io/ewing/R/spline.R#L86)**.
-- **[future.meanvalue()](https://byandell.github.io/ewing/R/future.meanvalue.R#L37)**
+- **[spline.design()](https://byandell-syseth.github.io/ewing/R/spline.R#L264)**
+  in [R/spline.R](https://byandell-syseth.github.io/ewing/R/spline.R):
+  General prototype function for designing spline curves using the
+  cursor, delegating to
+  **[curve.plot()](https://byandell-syseth.github.io/ewing/R/spline.R#L86)**.
+- **[future.meanvalue()](https://byandell-syseth.github.io/ewing/R/future.meanvalue.R#L37)**
   &
-  **[spline.meanvalue()](https://byandell.github.io/ewing/R/future.meanvalue.R#L55)**
+  **[spline.meanvalue()](https://byandell-syseth.github.io/ewing/R/future.meanvalue.R#L55)**
   in
-  [R/future.meanvalue.R](https://byandell.github.io/ewing/R/future.meanvalue.R):
+  [R/future.meanvalue.R](https://byandell-syseth.github.io/ewing/R/future.meanvalue.R):
   Interactively design mean value curves for life stage transition
   events.
-- **[five.plot()](https://byandell.github.io/ewing/R/five.R#L151)** &
-  **[five.show()](https://byandell.github.io/ewing/R/five.R#L97)** in
-  [R/five.R](https://byandell.github.io/ewing/R/five.R): Interactive
-  tools for studying 5-parameter relationships of time and mean value.
+- **[five.plot()](https://byandell-syseth.github.io/ewing/R/five.R#L151)**
+  &
+  **[five.show()](https://byandell-syseth.github.io/ewing/R/five.R#L97)**
+  in [R/five.R](https://byandell-syseth.github.io/ewing/R/five.R):
+  Interactive tools for studying 5-parameter relationships of time and
+  mean value.
 
 ### Shiny Applications & WebAssembly Demos
 
-- **[fivePlotApp()](https://byandell.github.io/ewing/R/fivePlotApp.R)**
+- **[fivePlotApp()](https://byandell-syseth.github.io/ewing/R/fivePlotApp.R)**
   &
-  **[fiveShowApp()](https://byandell.github.io/ewing/R/fiveShowApp.R)**:
+  **[fiveShowApp()](https://byandell-syseth.github.io/ewing/R/fiveShowApp.R)**:
   Modern reactive Shiny apps for parameter sensitivity and target
   search.
-- **[tempApp()](https://byandell.github.io/ewing/R/tempApp.R)**:
+- **[tempApp()](https://byandell-syseth.github.io/ewing/R/tempApp.R)**:
   Interactive daily temperature spline and degree-day design explorer.
 
 ------------------------------------------------------------------------
@@ -57,13 +59,13 @@ Interactive spline adjustment functions in `ewing`:
 ### Legacy Graphics Locator vs. Reactive Shiny UI
 
 - Legacy
-  [`temp.design()`](https://byandell.github.io/ewing/reference/temp.design.md)
+  [`temp.design()`](https://byandell-syseth.github.io/ewing/reference/temp.design.md)
   relied on
   [`graphics::locator()`](https://rdrr.io/r/graphics/locator.html) in a
   modal loop. While functional in desktop R console sessions,
   [`locator()`](https://rdrr.io/r/graphics/locator.html) blocks event
   dispatchers in web environments.
-- [`tempApp()`](https://byandell.github.io/ewing/reference/tempApp.md)
+- [`tempApp()`](https://byandell-syseth.github.io/ewing/reference/tempApp.md)
   replaces this with a reactive Shiny interface built on
   [`bslib::page_sidebar`](https://rstudio.github.io/bslib/reference/page_sidebar.html).
   Node moves are captured via `input$temp_click` and immediately updated
@@ -74,7 +76,7 @@ Interactive spline adjustment functions in `ewing`:
 
 - In **ewing**, daily thermal fluctuation is specified by daily high and
   low cubic splines (`High` and `Low` elements of `community$temp`).
-- [`tempApp()`](https://byandell.github.io/ewing/reference/tempApp.md)
+- [`tempApp()`](https://byandell-syseth.github.io/ewing/reference/tempApp.md)
   allows users to switch between editing High and Low temperature
   splines via radio buttons, maintaining separate node coordinate
   vectors.
@@ -85,7 +87,7 @@ Interactive spline adjustment functions in `ewing`:
   (DD). Any adjustment to high/low daily temperatures triggers
   `activeTemp(community)`, which integrates degree-days using
   `temp.repeat()` and `temp.spline()`.
-- [`tempApp()`](https://byandell.github.io/ewing/reference/tempApp.md)
+- [`tempApp()`](https://byandell-syseth.github.io/ewing/reference/tempApp.md)
   displays side-by-side plots:
   - **Left (`plot_temp`):** Interactive daily high (red) and low (blue)
     temperature splines with click-to-move node editing.
@@ -141,5 +143,5 @@ Interactive spline adjustment functions in `ewing`:
 3.  **Degree-Day Recalculation Test:** Verified that calling
     `activeTemp()` updates `DegreeDay` and `Hour` splines without error
     and
-    [`temp.plot()`](https://byandell.github.io/ewing/reference/temp.design.md)
+    [`temp.plot()`](https://byandell-syseth.github.io/ewing/reference/temp.design.md)
     renders cleanly.

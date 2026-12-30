@@ -175,7 +175,7 @@ Graphic outputs are natively aggregated via S3 method generics
 
 - `ewing_ageclass.R`: Reshapes continuous event counts from
   `readCount(community)` into age-class time-series.
-  [`ggplot_ewing_ageclass()`](https://rdrr.io/pkg/ewing/man/ewing_ageclass.html)
+  [`ggplot_ewing_ageclass()`](https://byandell.github.io/ewing/reference/ewing_ageclass.html)
   formats titles dynamically
   (e.g. `"Age Distribution over Time (<nstep> steps)"`), assigns open
   shape markers per species
@@ -521,14 +521,14 @@ inside the user’s session. The moment the user clicks `input$go_init`,
 the application generates the Day 0 community and stores it in
 `active_sim`. When the user clicks `input$go_step`, Shiny extracts the
 current `community` graph, pushes it back into
-[`future.events()`](https://byandell.github.io/ewing/reference/future.events.md)
+[`future.events()`](https://byandell-syseth.github.io/ewing/reference/future.events.md)
 to advance it forward by `input$step_size`, and actively overwrites the
 history!
 
 ### 2. Upgrading the UI Triggers
 
 You will need to break up the single execution button in
-[`ewingInput()`](https://byandell.github.io/ewing/reference/ewingApp.md)
+[`ewingInput()`](https://byandell-syseth.github.io/ewing/reference/ewingApp.md)
 to support independent initialization vs. step inputs.
 
 ``` diff
@@ -588,7 +588,7 @@ single simulations, allowing the user to instantiate the environment via
   generation is now actively tied to discrete trigger scopes
   ([`shiny::observeEvent`](https://rdrr.io/pkg/shiny/man/observeEvent.html)).
 - **Split UI Actions**: Overhauled
-  [`ewingInput()`](https://byandell.github.io/ewing/reference/ewingApp.md).
+  [`ewingInput()`](https://byandell-syseth.github.io/ewing/reference/ewingApp.md).
   The legacy generic `go` action button was replaced by two distinct
   functions: `go_init` targets state-rebuilding and applies to both
   single & multiple simulation blocks, while `go_step` provides
@@ -601,7 +601,7 @@ single simulations, allowing the user to instantiate the environment via
   requirements.
 - **Fixed `future.events.R` History**: Adjusted local list arrays
   pointing to `community$plot` inside
-  [`future.events()`](https://byandell.github.io/ewing/reference/future.events.md),
+  [`future.events()`](https://byandell-syseth.github.io/ewing/reference/future.events.md),
   meaning consecutive requests to step bounding variables properly
   concatenate onto existing arrays instead of dumping your simulated
   past.
@@ -692,12 +692,12 @@ single simulations, allowing the user to instantiate the environment via
   - Created discrete 6-sided polygon tile overlay (`create_hex_overlay`)
     across plant substrate elements.
   - Created `hexmoveApp` launcher script
-    ([`inst/scripts/hexmoveApp.R`](https://byandell.github.io/ewing/inst/scripts/hexmoveApp.R))
+    ([`inst/scripts/hexmoveApp.R`](https://byandell-syseth.github.io/ewing/inst/scripts/hexmoveApp.R))
     and Quarto demo
-    ([`demos/hexmoveApp.qmd`](https://byandell.github.io/ewing/demos/hexmoveApp.qmd)).
+    ([`demos/hexmoveApp.qmd`](https://byandell-syseth.github.io/ewing/demos/hexmoveApp.qmd)).
 - **Systems Ethology Platform Refactor (`sysetholApp` & `ewingApp`)**:
   - Exported
-    [`R/sysetholApp.R`](https://byandell.github.io/ewing/R/sysetholApp.R)
+    [`R/sysetholApp.R`](https://byandell-syseth.github.io/ewing/R/sysetholApp.R)
     (`sysetholApp`, `sysetholInput`, `sysetholOutput`,
     `sysetholServer`).
   - Added sidebar **`Run Engine`** and **`Reset`** action buttons to
@@ -708,11 +708,11 @@ single simulations, allowing the user to instantiate the environment via
   - Added dynamic tab visibility in `sysetholOutput` (displaying
     **`Envelope Plots`** tab ONLY when `nsim > 1`).
   - Simplified
-    [`R/ewingApp.R`](https://byandell.github.io/ewing/R/ewingApp.R) to
-    compose UI/server directly from `sysetholApp` components +
+    [`R/ewingApp.R`](https://byandell-syseth.github.io/ewing/R/ewingApp.R)
+    to compose UI/server directly from `sysetholApp` components +
     `downloadApp`.
   - Embedded serverless WebAssembly Shinylive block into
-    [`demos/sysetholApp.qmd`](https://byandell.github.io/ewing/demos/sysetholApp.qmd).
+    [`demos/sysetholApp.qmd`](https://byandell-syseth.github.io/ewing/demos/sysetholApp.qmd).
 - **Dist Plots Aesthetics & Continuous Stepping History**:
   - Renamed title to `"Age Distribution over Time"` with dynamic step
     formatting (`"Age Distribution over Time (<nstep> steps)"` or
@@ -726,8 +726,8 @@ single simulations, allowing the user to instantiate the environment via
     accumulating step indices (`start_step + istep`) so “Run Engine”
     stepping renders complete history starting from step 0.
   - Fixed `setEvents()` in
-    [`R/Events.R`](https://byandell.github.io/ewing/R/Events.R) so empty
-    life stage vectors do not truncate the `community` object.
+    [`R/Events.R`](https://byandell-syseth.github.io/ewing/R/Events.R)
+    so empty life stage vectors do not truncate the `community` object.
 
 ------------------------------------------------------------------------
 

@@ -69,13 +69,13 @@ figured out by examining the above routines.
 ## References
 
 See
-[www.stat.wisc.edu/~yandell/ewing](https://byandell.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing).
+[www.stat.wisc.edu/~yandell/ewing](https://byandell-syseth.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing).
 
 ## See also
 
-[`future.events`](https://byandell.github.io/ewing/reference/future.events.md),
-[`organism.features`](https://byandell.github.io/ewing/reference/organism.features.md),
-[`future.host`](https://byandell.github.io/ewing/reference/future.host.md)
+[`future.events`](https://byandell-syseth.github.io/ewing/reference/future.events.md),
+[`organism.features`](https://byandell-syseth.github.io/ewing/reference/organism.features.md),
+[`future.host`](https://byandell-syseth.github.io/ewing/reference/future.host.md)
 
 ## Author
 

@@ -15,7 +15,7 @@ tempApp(community = NULL, title = "Daily Temperature Design Explorer")
 - community:
 
   Simulation object of class `ewing` (default:
-  [`init.simulation()`](https://byandell.github.io/ewing/reference/init.simulation.md))
+  [`init.simulation()`](https://byandell-syseth.github.io/ewing/reference/init.simulation.md))
 
 - title:
 

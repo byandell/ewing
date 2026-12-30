@@ -60,6 +60,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../../search.json">
 </form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/byandell-syseth/ewing/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -79,19 +80,19 @@ Yandell</h4>
             
             <h4 data-toc-skip class="date">30 December 2026</h4>
       
-
+      <small class="dont-index">Source: <a href="https://github.com/byandell-syseth/ewing/blob/master/vignettes/devel_guide/index.Rmd" class="external-link"><code>vignettes/devel_guide/index.Rmd</code></a></small>
       <div class="d-none name"><code>index.Rmd</code></div>
     </div>
 
     
     
-<p>This document is the main Developer Guide for the <a href="https://github.com/byandell/ewing" class="external-link">ewing</a> package. It serves as
-a comprehensive developer onboarding resource detailing the package
-architecture, internal state structures, Shiny module systems, and
-mathematical coordinate mappings.</p>
+<p>This document is the main Developer Guide for the <a href="https://github.com/byandell-syseth/ewing" class="external-link">ewing</a> package. It
+serves as a comprehensive developer onboarding resource detailing the
+package architecture, internal state structures, Shiny module systems,
+and mathematical coordinate mappings.</p>
 <p>This developer guide follows the shared structure in <a href="https://github.com/byandell/DocumentSkills/blob/main/skills/devel-guide/SKILL.md" class="external-link">DocumentSkills:
 <code>devel-guide</code></a> (similar to the <a href="https://byandell-sysgen.github.io/qtl2shiny/articles/devel_guide/" class="external-link">qtl2shiny
-Developer Guide</a>). See <a href="https://github.com/byandell/ewing/blob/master/inst/doc/chats/devel_guide.md" class="external-link">devel_guide.md</a>
+Developer Guide</a>). See <a href="https://github.com/byandell-syseth/ewing/blob/master/inst/doc/chats/devel_guide.md" class="external-link">devel_guide.md</a>
 for the original design prompts.</p>
 <div class="section level2">
 <h2 id="table-of-contents">Table of Contents<a class="anchor" aria-label="anchor" href="#table-of-contents"></a>
@@ -137,7 +138,7 @@ metadata, configurations, and scripts).</p>
 <h3 id="the-state-object-community">The State Object (<code>community</code>)<a class="anchor" aria-label="anchor" href="#the-state-object-community"></a>
 </h3>
 <p>At the center of any simulation run is a S3 class object of type
-<code>community</code>, created by <a href="https://github.com/byandell/ewing/blob/master/R/init.simulation.R" class="external-link">init.simulation()</a>.
+<code>community</code>, created by <a href="https://github.com/byandell-syseth/ewing/blob/master/R/init.simulation.R" class="external-link">init.simulation()</a>.
 The community structure comprises: - <code>pop</code>: A matrix for each
 species storing individual attributes. Rows are feature attributes, and
 columns map to individuals O(n). - <code>org</code>: Organism feature
@@ -149,15 +150,15 @@ and logs.</p>
 <h3 id="input-configurations-excel-text-files">Input Configurations (Excel &amp; Text files)<a class="anchor" aria-label="anchor" href="#input-configurations-excel-text-files"></a>
 </h3>
 <p>The default parameters and connectivity tables are stored under
-<code>inst/extdata/</code> and <code>data/</code>: - <a href="https://github.com/byandell/ewing/tree/master/inst/extdata/default" class="external-link">inst/extdata/default/</a>:
+<code>inst/extdata/</code> and <code>data/</code>: - <a href="https://github.com/byandell-syseth/ewing/tree/master/inst/extdata/default" class="external-link">inst/extdata/default/</a>:
 Core default simulation organism tables
 (<code>organism.features.txt</code>, <code>future.host.txt</code>,
 <code>future.parasite.txt</code>, <code>host.parasite.txt</code>,
 <code>substrate.host.txt</code>, <code>substrate.parasite.txt</code>,
 <code>substrate.substrate.txt</code>, <code>temperature.base.txt</code>,
-<code>temperature.par.txt</code>). - <a href="https://github.com/byandell/ewing/blob/master/data/default.xlsx" class="external-link">default.xlsx</a>:
+<code>temperature.par.txt</code>). - <a href="https://github.com/byandell-syseth/ewing/blob/master/data/default.xlsx" class="external-link">default.xlsx</a>:
 Baseline Excel spreadsheet containing all configuration parameter
-sheets. - <a href="https://github.com/byandell/ewing/blob/master/data/simdata.rda" class="external-link">simdata.rda</a>:
+sheets. - <a href="https://github.com/byandell-syseth/ewing/blob/master/data/simdata.rda" class="external-link">simdata.rda</a>:
 Pre-computed discrete simulation runs used for envelope testing.</p>
 <hr>
 </div>

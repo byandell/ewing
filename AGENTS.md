@@ -24,7 +24,7 @@ Shiny/Shinylive systems architect.
   `devtools::test()`, and `devtools::check()`.
 - **Shinylive Verification**: When editing `demos/*.qmd`, verify with
   `quarto render demos/`. Ensure `{shinylive-r}` blocks strip roxygen
-  comments and load via `webr::install("byandell/ewing")`.
+  comments and load via `webr::install("byandell-syseth/ewing")`.
 - **Documentation**: Never edit `man/` directly; update roxygen tags in
   `R/` and reference guides in `vignettes/`.
 

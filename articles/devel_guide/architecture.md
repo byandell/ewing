@@ -120,11 +120,11 @@ output$dynamic_tabs <- shiny::renderUI({
 [TABLE]
 
 For deep dives into each section, see: - [Simulation
-Panels](https://byandell.github.io/ewing/articles/devel_guide/simulation.md) -
+Panels](https://byandell-syseth.github.io/ewing/articles/devel_guide/simulation.md) -
 [Visualization
-Panels](https://byandell.github.io/ewing/articles/devel_guide/visualization.md) -
+Panels](https://byandell-syseth.github.io/ewing/articles/devel_guide/visualization.md) -
 [Utilities & Download
-Controls](https://byandell.github.io/ewing/articles/devel_guide/utilities.md)
+Controls](https://byandell-syseth.github.io/ewing/articles/devel_guide/utilities.md)
 
 ------------------------------------------------------------------------
 

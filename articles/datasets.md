@@ -33,7 +33,7 @@ reintroduced in 1995.
 The longest-running continuous study of a predator-prey system in the
 world (over 60 years) on an isolated island in Lake Superior. This
 system serves as the prototype spatial case study in `ewing`
-([`IsleRoyaleApp()`](https://byandell.github.io/ewing/reference/IsleRoyaleApp.md)).
+([`IsleRoyaleApp()`](https://byandell-syseth.github.io/ewing/reference/IsleRoyaleApp.md)).
 
 - **The Data:** Modern iterations track individual radio-collared wolves
   (location, age, and lineage), while moose data come from winter aerial

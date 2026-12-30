@@ -23,9 +23,9 @@ landscapes (such as Isle Royale).
 - **`add_habitat_hex_overlay(hex_obj)`**: Intersects habitat features
   (lakes, waterways, bogs, forests) with hex cells, assigning habitat
   suitability scores and movement weights.
-- **[`autoplot.watershed_hex_overlay()`](https://byandell.github.io/ewing/reference/habitat.md)
+- **[`autoplot.watershed_hex_overlay()`](https://byandell-syseth.github.io/ewing/reference/habitat.md)
   &
-  [`autoplot.habitat_hex_overlay()`](https://byandell.github.io/ewing/reference/habitat.md)**:
+  [`autoplot.habitat_hex_overlay()`](https://byandell-syseth.github.io/ewing/reference/habitat.md)**:
   Generates static `ggplot2` autoplots of the hexagonal substrate mesh
   and habitat suitability overlays.
 

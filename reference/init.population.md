@@ -93,7 +93,7 @@ Does various initializations based in information in `future.xxx`, where
 
 ## See also
 
-[`init.simulation`](https://byandell.github.io/ewing/reference/init.simulation.md)
+[`init.simulation`](https://byandell-syseth.github.io/ewing/reference/init.simulation.md)
 
 ## Author
 

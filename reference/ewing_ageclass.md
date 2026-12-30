@@ -62,13 +62,13 @@ autoplot(object, x_var = c("step", "time"), ...)
 
 ## References
 
-[www.stat.wisc.edu/~yandell/ewing](https://byandell.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing)
+[www.stat.wisc.edu/~yandell/ewing](https://byandell-syseth.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing)
 
 ## See also
 
-[`init.simulation`](https://byandell.github.io/ewing/reference/init.simulation.md),
-[`future.events`](https://byandell.github.io/ewing/reference/future.events.md),
-[`summary.ewing`](https://byandell.github.io/ewing/reference/summary.ewing.md)
+[`init.simulation`](https://byandell-syseth.github.io/ewing/reference/init.simulation.md),
+[`future.events`](https://byandell-syseth.github.io/ewing/reference/future.events.md),
+[`summary.ewing`](https://byandell-syseth.github.io/ewing/reference/summary.ewing.md)
 
 ## Author
 

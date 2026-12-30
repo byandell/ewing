@@ -24,13 +24,13 @@ containing the required worksheets (e.g. `organism.features`,
 
 ### UI Inputs and Outputs
 
-- [`initParInput()`](https://byandell.github.io/ewing/reference/initParApp.md):
+- [`initParInput()`](https://byandell-syseth.github.io/ewing/reference/initParApp.md):
   Renders sliders dynamically for species starting sizes based on the
   organism spreadsheet (typically `host` and `parasite` sizes in the
   range 0–500).
-- [`initParUI()`](https://byandell.github.io/ewing/reference/initParApp.md):
+- [`initParUI()`](https://byandell-syseth.github.io/ewing/reference/initParApp.md):
   Outputs a list of active input selections.
-- [`initParOutput()`](https://byandell.github.io/ewing/reference/initParApp.md):
+- [`initParOutput()`](https://byandell-syseth.github.io/ewing/reference/initParApp.md):
   Displays the selected workbook sheet using a searchable, paginated
   [`DT::dataTableOutput`](https://rdrr.io/pkg/DT/man/dataTableOutput.html).
 
@@ -52,14 +52,14 @@ manages simulation runs and step-wise progression.
 
 ### User Interface Elements
 
-- [`simInput()`](https://byandell.github.io/ewing/reference/simApp.md):
+- [`simInput()`](https://byandell-syseth.github.io/ewing/reference/simApp.md):
   - **Simulation steps**: Total events count (1,000 to 10,000) for
     multi-simulations.
   - **Number of Simulations (`nsim`)**: Mode selector (1 for single
     interactive runs, 10–200 for confidence bounds).
   - **Steps per click**: The chunk size (10 to 500) to advance single
     runs.
-- [`simUI()`](https://byandell.github.io/ewing/reference/simApp.md):
+- [`simUI()`](https://byandell-syseth.github.io/ewing/reference/simApp.md):
   - **Init / Run Button (`go_init`)**: Spawns the initial community.
   - **Step Forward Button (`go_step`)**: Appears using
     [`shiny::conditionalPanel`](https://rdrr.io/pkg/shiny/man/conditionalPanel.html)

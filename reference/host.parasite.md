@@ -26,11 +26,11 @@ These tables are internalized via `init.simulation`.
 
 ## References
 
-[www.stat.wisc.edu/~yandell/ewing](https://byandell.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing)
+[www.stat.wisc.edu/~yandell/ewing](https://byandell-syseth.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing)
 
 ## See also
 
-[`init.simulation`](https://byandell.github.io/ewing/reference/init.simulation.md)
+[`init.simulation`](https://byandell-syseth.github.io/ewing/reference/init.simulation.md)
 
 ## Examples
 

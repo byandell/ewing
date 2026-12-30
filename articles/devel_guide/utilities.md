@@ -13,7 +13,7 @@ Interactive Leaflet/USGS watershed mapping previously in `leafletApp`
 has been extracted to the standalone
 [`hexmap`](https://github.com/byandell/hexmap) package (see [Technical
 Guide: GIS
-Watersheds](https://byandell.github.io/ewing/articles/tech_guide/gis.md)).
+Watersheds](https://byandell-syseth.github.io/ewing/articles/tech_guide/gis.md)).
 
 ------------------------------------------------------------------------
 
@@ -37,14 +37,14 @@ on error:
 ### A. Initialization Inspector (`initApp`)
 
 Defined in `R/initApp.R`: runs
-[`init.simulation()`](https://byandell.github.io/ewing/reference/init.simulation.md),
+[`init.simulation()`](https://byandell-syseth.github.io/ewing/reference/init.simulation.md),
 prints summary statistics via `summary_simobj()`, and renders the
 initial substrate layout to verify spatial placement.
 
 ### B. Event Horizon Inspector (`futureApp`)
 
 Defined in `R/futureApp.R`: runs
-[`future.events()`](https://byandell.github.io/ewing/reference/future.events.md)
+[`future.events()`](https://byandell-syseth.github.io/ewing/reference/future.events.md)
 directly on a single starting community to inspect continuous event
 horizons, age classes, and substrate coordinates.
 

@@ -33,11 +33,11 @@ Object of class \`ewing_discrete\`. Contains \`nsim\` runs each of
 
 ## References
 
-[www.stat.wisc.edu/~yandell/ewing](https://byandell.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing)
+[www.stat.wisc.edu/~yandell/ewing](https://byandell-syseth.github.io/ewing/reference/www.stat.wisc.edu/~yandell/ewing)
 
 ## See also
 
-[`ewing_discrete`](https://rdrr.io/pkg/ewing/man/ewing_discrete.html)
+[`ewing_discrete`](https://byandell.github.io/ewing/reference/ewing_discrete.html)
 
 ## Examples
 

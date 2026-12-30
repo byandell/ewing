@@ -39,10 +39,10 @@ links), `.nojekyll`, and GitHub Actions YAML—see:
 
 | Section | Published URL |
 |:---|:---|
-| **Main Site** | `https://byandell.github.io/ewing/` |
-| **Guides Index** | `https://byandell.github.io/ewing/articles/` (also `/guides/`) |
-| **Reference** | `https://byandell.github.io/ewing/reference/` |
-| **Demos Gallery** | `https://byandell.github.io/ewing/demos/index.html` |
+| **Main Site** | `https://byandell-syseth.github.io/ewing/` |
+| **Guides Index** | `https://byandell-syseth.github.io/ewing/articles/` (also `/guides/`) |
+| **Reference** | `https://byandell-syseth.github.io/ewing/reference/` |
+| **Demos Gallery** | `https://byandell-syseth.github.io/ewing/demos/index.html` |
 
 ------------------------------------------------------------------------
 
