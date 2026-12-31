@@ -87,9 +87,16 @@ writeCount <- function( community, species, time, future, countage, countsub)
   }
 }
 ###########################################################################################
+#' Read Simulation Count Matrices by Species
+#'
+#' Extracts species-level step, time, age-class, and substrate count matrices
+#' from an `ewing` simulation object or its associated output file.
+#'
+#' @param community An `ewing` simulation object.
+#' @param species Character vector of species names to extract.
+#' @return Named list of numeric matrices (one per species).
 #' @export
 #' @importFrom utils read.table
-#' 
 readCount <- function( community, species = unique(counts$species) )
 {
   file <- getCount( community,, "file" )

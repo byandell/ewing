@@ -41,17 +41,17 @@
 
 ## 3. Software Engineering Critique (P1 / P2)
 
-### P1-1. `step_simulation()` Loop Overhead & Snapshot Bloat
+### P1-1. `step_simulation()` Loop Overhead & Snapshot Bloat *(**Resolved Dec 31, 2026**)*
 - **Where**: [R/step_simulation.R](../../../R/step_simulation.R#L131-L144).
 - **Issue**: When `trace = TRUE`, `step_simulation()` calls `future.events(..., nstep = 1L, refresh = 1L)` inside an R `for` loop. Each step re-runs `initCount()`, `init.timing()`, `fini.timing()`, `setEvents("final")`, and appends a full `ewing_snapshot()` to `community$plot`. That is fine for `n = 1..20`, but scales poorly for larger traces and inflates `community$plot` memory.
 - **Recommendation**: Extract a lightweight internal `step_one_event(community, species)` kernel called by both `future.events()` and `step_simulation()`, recording trace rows in-memory without re-initializing counters/timings per step.
 
-### P1-2. Dual Documentation Source of Truth (`vignettes/` vs. Quarto Root)
+### P1-2. Dual Documentation Source of Truth (`vignettes/` vs. Quarto Root) *(**Resolved Dec 31, 2026**)*
 - **Where**: `vignettes/{ewing.Rmd, datasets.Rmd, devel_guide/*, tech_guide/*}` vs. `concepts/`, `guides/`, `devel/`.
 - **Issue**: Phases 2 and 4A created crisp, concise Quarto pages, but left 14 legacy `.Rmd` files in `vignettes/` (including `vignettes/devel_guide/` and `vignettes/tech_guide/`). Any future edit must now be made in two places or the two trees will diverge.
 - **Recommendation**: Keep only 1–2 lean CRAN-facing vignettes in `vignettes/` (e.g., a trimmed `ewing.Rmd` quickstart that points to the Quarto website) and retire/archive `vignettes/devel_guide/` and `vignettes/tech_guide/` once `devel/` covers any remaining technical details.
 
-### P1-3. Unresolved `R CMD check` Warnings & Packaging Rough Edges
+### P1-3. Unresolved `R CMD check` Warnings & Packaging Rough Edges *(**Resolved Dec 31, 2026**)*
 - `data/` still contains 4 Excel workbooks (`default.xlsx`, `small.xlsx`, `smaller.xlsx`, `smallerb.xlsx`), triggering an `R CMD check` WARNING (`Files not of a type allowed in a 'data' directory`). These belong in `inst/extdata/`.
 - 7 exported functions still lack `.Rd` entries (`tricoord`, `sierpinski`, `five.plot`, `five.show`, `ggplot_current`, `readCount`, `print.summary.ewing`), and `R/ewing_discrete.R` / `R/ewing_envelope.R` still carry duplicated aliases.
 - `demos/shinylive_helpers.R` bundles 48+ raw `R/*.R` files via text concatenation into every `{shinylive-r}` block—fragile against function ordering or missing helper files (as seen when `utils_deps.R` and `scale_mode_module.R` had to be manually appended). A small automated test verifying that every `render_standalone_app()` output parses and evaluates cleanly in a fresh R environment would prevent silent WebR regressions.
@@ -65,7 +65,7 @@
 
 ## 4. Population Ecology Critique (P1 / P2)
 
-### P1-4. Mathematical Specification of Competing Risks & Thermal Clocks Is Too High-Level
+### P1-4. Mathematical Specification of Competing Risks & Thermal Clocks Is Too High-Level *(**Resolved Dec 31, 2026**)*
 - **Where**: [concepts/competing-risks.qmd](../../../concepts/competing-risks.qmd) and [concepts/geometry-thermal.qmd](../../../concepts/geometry-thermal.qmd).
 - **Issue**: An ecologist reading the new `Concepts` section gets a clear narrative overview, but cannot see the actual **mathematical model**:
   - What probability distribution generates stage waiting times? (How do the 5-parameter spline quantiles in `five.plot`/`five.show` map uniform draws to waiting times, and how do competing hazards combine?)
@@ -97,5 +97,5 @@
 
 1. **~~Fix P0-1 (`R/step_simulation.R`)~~ *(Done)***: Normalized times via scalar `getTime()` in `peek_event_queue()`, moved event tracing inline inside `future.events(..., trace = FALSE)`, and fixed `initCount()` so `append = TRUE` preserves the active thermal spline (`step(3) + step(2) == step(5)`).
 2. **~~Resolve P0-2 (`R/ecosystem_sim.R` & `R/ecosystemApp.R`)~~ *(Done)***: Completed `inst/extdata/isle_royale/` tables and refactored `run_ecosystem_sim()` to run natively on `future.events(..., trace = TRUE)` with local hex-neighbor dispersal (`hex_neighbors`) and live Event Inspector updates (135/135 `testthat` checks passing; see [reorg.md](reorg.md#8-implementation-summary-phases-04a-completed-dec-31-2026)).
-3. **Finish `R CMD check` Hygiene**: Move `data/*.xlsx` → `inst/extdata/`, document the 7 remaining exported functions, and add a `testthat` syntax/parse check for `demos/shinylive_helpers.R`.
-4. **Retire Duplicate Vignettes & Enrich Math Docs**: Consolidate `vignettes/devel_guide/` and `vignettes/tech_guide/` into the Quarto site, add competing-risks hazard/spline equations to `concepts/competing-risks.qmd`, and overlay the Microscope Last-Event banner + active substrate highlight onto the Substrate Plot.
+3. **~~Finish `R CMD check` Hygiene~~ *(Done)***: Relocated `data/*.xlsx` → `inst/extdata/workbooks/` (filtered from `available_ecosystems()`), documented all 7 remaining exported functions (`tricoord`, `sierpinski`, `five.plot`, `five.show`, `ggplot_current`, `readCount`, `print.summary.ewing`), cleaned `ewing_discrete.Rd` aliases, and added `tests/testthat/test-shinylive-helpers.R` parsing all 7 demos (150/150 `testthat` checks passing).
+4. **~~Retire Duplicate Vignettes & Enrich Math Docs~~ *(Done)***: Retired `vignettes/devel_guide/`, `vignettes/tech_guide/`, and `vignettes/datasets.Rmd`, streamlined `vignettes/ewing.Rmd`, and enriched `concepts/competing-risks.qmd` and `concepts/geometry-thermal.qmd` with competing-risks hazard/spline and degree-day equations. *(Remaining P2 follow-ups: Microscope Spatial Spotlight overlay, cross-RNG statistical/uniform-replay parity tests, and extinction/phase-plane diagnostics.)*

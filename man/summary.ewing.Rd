@@ -2,14 +2,19 @@
 % Please edit documentation in R/summary.ewing.R
 \name{summary.ewing}
 \alias{summary.ewing}
+\alias{print.summary.ewing}
 \title{summary of Ewing simulation models}
 \usage{
 \method{summary}{ewing}(object, ...)
+
+\method{print}{summary.ewing}(x, ...)
 }
 \arguments{
 \item{object}{object of class \code{ewing} with population data by species}
 
 \item{...}{other summary parameters}
+
+\item{x}{Object of class `summary.ewing`.}
 }
 \description{
 Summary of various aspects of simulation.

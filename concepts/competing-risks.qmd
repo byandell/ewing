@@ -2,34 +2,50 @@
 title: "Competing Risks & Event Queue"
 ---
 
-## The Leftist-Tree Priority Queue
+## Events Drive Future Times
 
-Each species maintains its living individuals in a **triply-linked leftist tree** (`R/leftist.R`) ordered by scheduled next-event time $t$. Because the minimum-time individual sits at the root of each species tree, popping the next global event and re-inserting or removing an individual takes $O(\log N)$ time.
+In Bland Ewing's **Quantitative Population Ethology** (Ewing et al., 2002), **events drive future times** rather than fixed time ticks driving events. Each living individual $i$ of species $s$ carries a scheduled next-event time $T_i$ in its species' physiological clock (`DD` degree-days or `hr` hours). Across species, physiological times are mapped onto a common calendar timeline $t_i = g_s(T_i)$ via `getTime()`.
 
-## Competing Risks per Life Stage
+At every iteration of `future.events()`, the engine selects the single global minimum-time individual across all species' **triply-linked leftist-tree priority queues** (`R/leftist.R`):
 
-An organism's life history is defined by a transition table (such as `future.host.txt` or `future.parasite.txt`). When a `current` stage has multiple outgoing rows, those rows represent **competing risks**:
+$$(s^*, i^*) = \arg\min_{s, \, i \in \mathcal{A}_s} g_s(T_i)$$
 
-- A `host` at stage `second.3` competes between developing into `female` or `male`.
-- An `adult` `parasite` competes between `feed` (prolonging life) and `ovip` (producing offspring while depleting reserves).
+Because each species tree keeps its minimum-time individual at the root, extracting $(s^*, i^*)$ and re-inserting or removing an individual after its event executes takes $O(\log N_s)$ time.
 
-When an individual enters a stage, the engine draws waiting times for its candidate transitions (modulated by thermal splines) and schedules the earliest winning risk onto the leftist tree.
+## Mathematical Formulation of Competing Risks
+
+When individual $i$ enters life stage $c$, its transition table (`future.<species>.txt`) lists $K_c \ge 1$ candidate outgoing transitions $(c \to f_k)$ with nominal mean waiting times $\mu_k$ (`time` column).
+
+For each candidate transition $k \in \{1, \dots, K_c\}$, the engine draws a waiting time $\Delta T_k$ from a spline-transformed quantile curve $Q_k(U_k)$ with $U_k \sim \text{Uniform}(0, 1)$ (where the baseline curve corresponds to an exponential hazard $\Delta T_k = -\mu_k \ln(1 - U_k)$, modifiable via five shape parameters: *dispersion*, *location*, *intensity*, *truncation*, and *rejection* in `five.plot()` / `five.show()`). The winning competing risk is the earliest scheduled transition:
+
+$$k^* = \arg\min_{k \in \{1, \dots, K_c\}} \Delta T_k, \qquad T_i^{\text{new}} = T_i + \Delta T_{k^*}$$
+
+### Worked Example (`future.host.txt` & `future.parasite.txt`)
+
+| Species | `current` | `future` | `time` ($\mu_k$) | `event` | Ecological Interpretation |
+| :--- | :--- | :--- | ---: | :--- | :--- |
+| `host` | `second.3` | `female` | 52 DD | `future` | Competing risk: develop into female |
+| `host` | `second.3` | `male` | 52 DD | `future` | Competing risk: develop into male |
+| `host` | `gravid` | `gravid` | 10 DD | `birth` | Repeated reproduction until `starved` |
+| `parasite` | `adult` | `feed` | 12 hr | `future` | Competing risk: host-feeding bout |
+| `parasite` | `adult` | `ovip` | 12 hr | `future` | Competing risk: oviposition bout |
+| `parasite` | `ovip` | `adult` | 12 hr | `attack` | Dyadic host encounter & parasitism |
 
 ## Event Types
 
-1. **Monadic events (`event.future`, `event.birth`, `event.death`)**: Affect one individual (stage progression, movement, reproduction, or removal on death).
-2. **Dyadic events (`event.attack`)**: Involve two species (e.g., a parasite locating a host in the same or neighboring substrate; ectoparasites trigger host death while endoparasites alter host state).
+1. **Monadic events (`event.future`, `event.birth`, `event.death`)**: Affect one individual—progressing stages, moving on the substrate, spawning offspring (depleting parent reserves toward `starved`), or removing a dead individual from the leftist tree.
+2. **Dyadic events (`event.attack`)**: Involve two species—a parasite/predator searches for a host/prey weighted by substrate co-occurrence and stage vulnerability (`host.parasite.txt` or `moose.wolf.txt`). Ectoparasites/predators trigger host death; endoparasites alter host state.
 
 ## Inspecting Events Step by Step
 
-Use `peek_event_queue()` and `step_simulation()` to inspect the exact competing-risks sequence:
+Use `peek_event_queue()` (normalized to common calendar time) and `step_simulation()` to inspect the exact competing-risks sequence:
 
 ```r
 library(ewing)
 set.seed(42)
 sim0 <- init.simulation(count = c(20, 10), messages = FALSE)
 
-# View the top 5 upcoming events without mutating state
+# View the top 5 upcoming events in common calendar time
 peek_event_queue(sim0, k = 5)
 
 # Advance 5 events and inspect the structured event trace

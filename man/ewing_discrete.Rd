@@ -2,11 +2,18 @@
 % Please edit documentation in R/ewing_discrete.R, R/make_ewing_discrete.R
 \name{ewing_discrete}
 \alias{ewing_discrete}
+\alias{ewing_discrete1}
 \alias{summary.ewing_discrete}
 \alias{make_ewing_discrete}
 \title{Envelope for Ewing simulations}
 \usage{
 ewing_discrete(nsim, verbose = FALSE, ...)
+
+ewing_discrete1(
+  siminit = init.simulation(interact = FALSE, messages = FALSE, ...),
+  increment = 0.5,
+  ...
+)
 
 \method{summary}{ewing_discrete}(object, ...)
 
@@ -18,6 +25,10 @@ make_ewing_discrete(object)
 \item{verbose}{show `.` for each simulation if `TRUE`}
 
 \item{...}{additional parameters}
+
+\item{siminit}{initialize simulation}
+
+\item{increment}{increment for discrete simulation time}
 
 \item{object}{list of objects from `ewing_discrete`}
 }

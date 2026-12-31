@@ -93,6 +93,26 @@ five.find <- function( fit = gencurve$fit, pick, vals, goal = .9,
   vals[2]
 }
 ###########################################################################################
+#' Five-Parameter Waiting-Time Spline Sensitivity Plots
+#'
+#' Evaluates and plots how the five waiting-time curve parameters
+#' (`dispersion`, `location`, `intensity`, `truncation`, `rejection`) shift
+#' expected event times relative to a baseline spline curve.
+#'
+#' @param fit Baseline spline mean-value object from `spline.meanvalue()`.
+#' @param goal Target relative mean time (e.g. `0.9` for 10% reduction).
+#' @param tol Numerical convergence tolerance.
+#' @param legend.flag Legend placement flag (`0` or `1`).
+#' @param cex Legend character expansion.
+#' @param ylim Vertical axis limits.
+#' @param prefix Optional plot title prefix.
+#' @param gencurve Generated spline curve object.
+#' @param pick Parameter name to vary (`"dispersion"`, `"location"`,
+#'   `"intensity"`, `"truncation"`, or `"rejection"`).
+#' @param vals Numeric vector of parameter values to plot.
+#' @return Invisibly returns a list of reference and shifted spline curves.
+#' @name five.plot
+#' @rdname five.plot
 #' @export
 five.show <- function( fit = spline.meanvalue(), goal = .9,
                        tol = 1e-5, legend.flag = 1, cex = 0.5, ylim = ylims, prefix = "" )
@@ -147,6 +167,7 @@ five.show <- function( fit = spline.meanvalue(), goal = .9,
   invisible( list( ref = ref, lines = five.lines ))
 }
 ###########################################################################################
+#' @rdname five.plot
 #' @export
 five.plot <- function(gencurve = spline.meanvalue(), fit = gencurve$fit,
                       pick, vals, ylim = ylims)

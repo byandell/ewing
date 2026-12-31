@@ -86,7 +86,7 @@ available_ecosystems <- function(extra_dirs = character(0)) {
     }
   }
   
-  dirs <- unique(dirs[nzchar(dirs)])
+  dirs <- unique(setdiff(dirs[nzchar(dirs)], "workbooks"))
   if (length(dirs) == 0) {
     dirs <- c("default", "isle_royale")
   }

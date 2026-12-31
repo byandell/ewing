@@ -27,28 +27,6 @@ navbar:
       text: Developer
       href: devel/index.html
 
-articles:
-  - title: "User Documentation"
-    contents:
-      - ewing
-      - datasets
-  - title: "Developer Guide"
-    contents:
-      - "devel_guide/index"
-      - "devel_guide/architecture"
-      - "devel_guide/simulation"
-      - "devel_guide/visualization"
-      - "devel_guide/utilities"
-      - "devel_guide/publish"
-  - title: "Technical Guide"
-    contents:
-      - "tech_guide/index"
-      - "tech_guide/engine"
-      - "tech_guide/geometry"
-      - "tech_guide/thermal"
-      - "tech_guide/gis"
-      - "tech_guide/ui"
-
 reference:
   - title: "Simulation Engine & Event Queue"
     desc: "Core event-driven competing-risks engine, leftist-tree queue inspection, and site loaders."
@@ -60,10 +38,13 @@ reference:
       - peek_event_queue
       - event.future
       - future.meanvalue
+      - readCount
       - get_site_cache_file
   - title: "Spatial Geometry & Substrates"
     desc: "Triangular/hexagonal substrates, topology builders, and offline spatial habitat overlays."
     contents:
+      - tricoord
+      - sierpinski
       - substrate_topology
       - create_substrate
       - autoplot.substrate
@@ -76,6 +57,7 @@ reference:
     contents:
       - initTemp
       - temp.design
+      - five.plot
       - TemperatureBase
       - organism.features
       - future.host
@@ -89,12 +71,12 @@ reference:
       - ecosystem_sim
       - isle_royale_sim
       - ewing_discrete
-      - ewing_discrete1
       - ewing_ageclass
       - ewing_envelope
       - ewing_snapshot
       - summary.ewing
       - ggplot_ewing
+      - ggplot_current
       - ggplot_ewing_envelope
       - ggplot_ewing_envelopes
   - title: "Flagship Shiny Platforms & Concept Explorers"

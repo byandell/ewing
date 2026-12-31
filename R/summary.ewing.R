@@ -51,6 +51,8 @@ summary.ewing <- function(object, ...) {
   class(out) <- c("summary.ewing", class(out))
   out
 }
+#' @param x Object of class `summary.ewing`.
+#' @rdname summary.ewing
 #' @export print.summary.ewing
 #' @method print summary.ewing
 print.summary.ewing <- function(x, ...) {

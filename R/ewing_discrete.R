@@ -19,20 +19,10 @@ ewing_discrete <- function(nsim, verbose = FALSE, ...) {
   }
   make_ewing_discrete(object)
 }
-#' Discrete time simulation for Ewing Envelope
-#' 
-#' Do one simulation and save only by discrete `time` and `increment`
-#' 
-#' Wrapper to set up class and attributes of `ewing_envelope` object.
-#' 
-#' 
-#' @aliases ewing_discrete1 ewing_discrete make_ewing_discrete summary.ewing_discrete
-#' 
+#' @rdname ewing_discrete
 #' @param siminit initialize simulation
 #' @param increment increment for discrete simulation time
-#' @param ... additional parameters
-#' @param nsim number of simulations to run
-#' @param verbose show `.` for each simulation if `TRUE`
+#' @param object An `ewing_discrete` object.
 #' @param object object of class `ewing_envelope` or `ewing_envelopes`
 #' @export ewing_discrete1
 ewing_discrete1 <- function(siminit = init.simulation(interact = FALSE,

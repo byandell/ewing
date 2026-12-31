@@ -1,3 +1,25 @@
+#' Plot Current Spatial Distribution of Individuals
+#'
+#' Renders the current spatial positions and life stages of living individuals
+#' for a given species using `ggplot2`.
+#'
+#' @param x An `ewing` simulation object.
+#' @param species Character name of species to plot.
+#' @param col Color vector mapped to organism stages.
+#' @param headstuff Header metadata vector.
+#' @param units Time units for the species.
+#' @param right Right-hand label (default: `species`).
+#' @param adj Text alignment adjustments.
+#' @param position Character vector of tridiagonal coordinate column names.
+#' @param pch Plotting character labels by stage.
+#' @param cex Character expansion factor.
+#' @param stage Numeric vector of current stage indices.
+#' @param xlab Horizontal axis label.
+#' @param ylab Vertical axis label.
+#' @param future Data frame of stage colors and symbols.
+#' @param facet Logical; facet by substrate if `TRUE`.
+#' @param ... Additional plotting arguments.
+#' @return A `ggplot` object (or `NULL` if no individuals exist).
 #' @export
 #' @importFrom graphics lines mtext par text
 #' @importFrom ggplot2 aes facet_wrap geom_text ggplot ggtitle scale_color_manual theme xlab ylab

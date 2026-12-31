@@ -1,3 +1,11 @@
+#' Plot Sierpinski Gasket on Tridiagonal Coordinates
+#'
+#' Renders iterative Sierpinski gaskets using `ewing`'s tridiagonal-to-Cartesian
+#' coordinate transformation.
+#'
+#' @param stage Integer number of fractal subdivision stages (default: `5`).
+#' @param reset Logical; restore graphics parameters on exit (default: `TRUE`).
+#' @return Invisibly returns the final transformed coordinate list.
 #' @export
 #' @importFrom graphics axis lines mtext par text
 #' @importFrom stats runif

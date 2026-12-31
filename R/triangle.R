@@ -28,6 +28,19 @@
 ###########################################################################################
 ### Tridiagonal Coordinate System S3 Classes & Algebra
 ###########################################################################################
+#' Tridiagonal (Isometric) Coordinate System
+#'
+#' Constructs a `tricoord` S3 object representing 3-axis triangular coordinates
+#' `(a, b, c)` satisfying `a + b + c = 0`, with S3 `+` and `-` vector arithmetic.
+#'
+#' @param a Numeric vector, 3-column matrix, data frame with columns `a, b, c`,
+#'   or length-3 numeric vector.
+#' @param b Optional numeric vector for the `b` axis.
+#' @param c Optional numeric vector for the `c` axis.
+#' @param e1,e2 `tricoord` objects or length-3 numeric offset vectors.
+#' @return An object of class `c("tricoord", "data.frame")`.
+#' @name tricoord
+#' @rdname tricoord
 #' @export
 tricoord <- function(a, b = NULL, c = NULL) {
   if (is.data.frame(a) && all(c("a", "b", "c") %in% names(a))) {
@@ -46,6 +59,7 @@ tricoord <- function(a, b = NULL, c = NULL) {
   res
 }
 
+#' @rdname tricoord
 #' @export
 `+.tricoord` <- function(e1, e2) {
   # Handle vector offsets cleanly
@@ -58,6 +72,7 @@ tricoord <- function(a, b = NULL, c = NULL) {
   }
 }
 
+#' @rdname tricoord
 #' @export
 `-.tricoord` <- function(e1, e2) {
   if (is.numeric(e2) && length(e2) == 3) {
