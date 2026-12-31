@@ -48,12 +48,15 @@ Appends `step` (`int`, 1-based monotonic step index) and `alive` (`int`, post-st
 
 ## 4. Golden-Seed Parity Fixtures (`tests/testthat/fixtures/`)
 
-Reproducible CSV/JSON fixtures are checked into `tests/testthat/fixtures/` and verified by `tests/testthat/test-parity-fixtures.R`:
+Reproducible CSV/JSON fixtures are checked into `tests/testthat/fixtures/` and verified by `tests/testthat/test-parity-fixtures.R`, covering **both deterministic (RNG-free) and stochastic (distributional)** cross-language parity:
 
-- **`parity_tricoord.csv`**: Exact algebraic test vectors for `tricoord` addition and subtraction ($a + b + c = 0$, zero RNG dependence — must match bit-for-bit in R and Python).
-- **`parity_queue_seed42.csv`**: Top-5 initial event queue from `set.seed(42); init.simulation(count = c(20, 10))`.
-- **`parity_trace_seed42.csv`**: 10-step event trace from `step_simulation(sim0, n = 10, trace = TRUE)`.
-- **`parity_manifest.json`**: Machine-readable manifest of schema versions, seed, initial counts, and expected row counts.
+### Deterministic Fixtures (Bit-for-Bit Across R & Python)
+- **`parity_tricoord.csv`**: Exact algebraic test vectors for `tricoord` addition and subtraction ($a + b + c = 0$, zero RNG dependence).
+- **`parity_competing_risks_deterministic.csv`**: Pre-drawn uniform pairs $(u_1, u_2)$ and nominal means $(\mu_1, \mu_2)$ verifying exact exponential competing-risk waiting times $\Delta T_k = -\mu_k \ln(1 - u_k)$, winning risk $k^*$, and $\min(\Delta T_1, \Delta T_2)$ to `1e-12`.
+- **`parity_thermal_spline.csv`**: Default `Hour` and `DegreeDay` grids mapped onto common calendar time via `getTime()` to `1e-8`.
+- **`parity_queue_seed42.csv` & `parity_trace_seed42.csv`**: R seed-42 top-5 initial event queue and 10-step event trace locking R determinism and exact column schemas.
 
-> [!NOTE]
-> Because R's Mersenne-Twister and Python/NumPy's PCG64 produce different pseudorandom streams from the same integer seed, `parity_tricoord.csv` validates bit-for-bit arithmetic parity, while `parity_queue_seed42.csv` and `parity_trace_seed42.csv` lock R determinism and provide the exact column schema, monotonic-clock, and stage-transition invariants that Python `pytest` suites should assert (or match bit-for-bit if replaying pre-drawn uniforms).
+### Stochastic Ensemble Fixture (RNG-Independent Distributional Parity)
+- **`parity_ensemble_stats.csv`**: Summary statistics (`mean`, `sd`, `se`, `q10`, `q50`, `q90`) across 40 independent simulations (`count = c(80, 40)`, `nstep = 150`) for `final_time`, `final_host_alive`, `final_parasite_alive`, and event-type shares (`frac_future`, `frac_birth`, `frac_attack`, `frac_death`).
+- Because R's Mersenne-Twister and Python/NumPy's PCG64 produce different pseudorandom streams, Python `pytest` suites (and R tests under independent seeds) validate stochastic equivalence by checking that an independent ensemble mean agrees within $\pm 4\,\text{SE}_{\text{combined}}$.
+- **`parity_manifest.json`**: Machine-readable manifest (`schema_version: 1.1.0`) indexing all deterministic and stochastic fixtures.

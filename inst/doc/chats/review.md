@@ -56,7 +56,7 @@
 - 7 exported functions still lack `.Rd` entries (`tricoord`, `sierpinski`, `five.plot`, `five.show`, `ggplot_current`, `readCount`, `print.summary.ewing`), and `R/ewing_discrete.R` / `R/ewing_envelope.R` still carry duplicated aliases.
 - `demos/shinylive_helpers.R` bundles 48+ raw `R/*.R` files via text concatenation into every `{shinylive-r}` block—fragile against function ordering or missing helper files (as seen when `utils_deps.R` and `scale_mode_module.R` had to be manually appended). A small automated test verifying that every `render_standalone_app()` output parses and evaluates cleanly in a fresh R environment would prevent silent WebR regressions.
 
-### P2-1. Cross-Language Parity Fixtures Are R-RNG-Bound
+### P2-1. Cross-Language Parity Fixtures Are R-RNG-Bound *(**Resolved Dec 31, 2026** — added RNG-free deterministic competing-risks & thermal-spline fixtures plus a 40-run RNG-independent stochastic ensemble fixture `parity_ensemble_stats.csv` verified within $\pm 4\,\text{SE}$)*
 - **Where**: [tests/testthat/fixtures/parity_trace_seed42.csv](../../../tests/testthat/fixtures/parity_trace_seed42.csv) and [devel/parity-contract.qmd](../../../devel/parity-contract.qmd).
 - **Issue**: `parity_tricoord.csv` is genuinely cross-language, but `parity_queue_seed42.csv` and `parity_trace_seed42.csv` depend on R's Mersenne-Twister stream. A Python port using NumPy PCG64 cannot match them row-for-row.
 - **Recommendation**: Add a **deterministic uniform-replay** fixture (or a small **statistical ensemble parity test**, e.g., verifying mean/SD stage trajectories over 100 runs agree within Monte Carlo error) alongside the schema check.

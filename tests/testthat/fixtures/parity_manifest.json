@@ -1,13 +1,16 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "ewing_version": "2.0.4",
   "r_version": "4.6.0",
-  "seed": 42,
-  "initial_count": {"host": 20, "parasite": 10},
-  "fixtures": {
+  "deterministic_fixtures": {
     "tricoord": {"file": "parity_tricoord.csv", "rows": 4},
-    "queue": {"file": "parity_queue_seed42.csv", "rows": 5},
-    "trace": {"file": "parity_trace_seed42.csv", "rows": 10}
+    "competing_risks": {"file": "parity_competing_risks_deterministic.csv", "rows": 6},
+    "thermal_spline": {"file": "parity_thermal_spline.csv", "rows": 14},
+    "queue_seed42": {"file": "parity_queue_seed42.csv", "rows": 5},
+    "trace_seed42": {"file": "parity_trace_seed42.csv", "rows": 10}
+  },
+  "stochastic_fixtures": {
+    "ensemble_stats": {"file": "parity_ensemble_stats.csv", "nsim": 40, "nstep": 150, "count": {"host": 80, "parasite": 40}, "rows": 7}
   }
 }
 

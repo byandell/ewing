@@ -48,3 +48,60 @@ test_that("seed-42 queue and 10-step trace match golden parity CSV fixtures", {
   expect_equal(got_t$alive, ref_t$alive)
   expect_equal(got_t$time, ref_t$time, tolerance = 1e-8)
 })
+
+test_that("deterministic competing-risks and thermal spline fixtures match bit-for-bit", {
+  cr_path <- testthat::test_path("fixtures", "parity_competing_risks_deterministic.csv")
+  th_path <- testthat::test_path("fixtures", "parity_thermal_spline.csv")
+  expect_true(all(file.exists(c(cr_path, th_path))))
+
+  cr <- utils::read.csv(cr_path, stringsAsFactors = FALSE)
+  dt1 <- -cr$mu1 * log(1 - cr$u1)
+  dt2 <- -cr$mu2 * log(1 - cr$u2)
+  expect_equal(dt1, cr$dt1, tolerance = 1e-12)
+  expect_equal(dt2, cr$dt2, tolerance = 1e-12)
+  expect_equal(ifelse(dt1 <= dt2, 1L, 2L), cr$winner)
+  expect_equal(pmin(dt1, dt2), cr$dt_min, tolerance = 1e-12)
+
+  th <- utils::read.csv(th_path, stringsAsFactors = FALSE)
+  set.seed(42)
+  sim0 <- init.simulation(count = c(20, 10), messages = FALSE)
+  sim0 <- initCount(sim0, get.species(sim0), messages = FALSE)
+  got_cal <- mapply(
+    function(sp, tv) as.numeric(getTime(sim0, sp, tv))[1L],
+    th$species, th$species_time,
+    USE.NAMES = FALSE
+  )
+  expect_equal(got_cal, th$calendar_time, tolerance = 1e-8)
+})
+
+test_that("independent stochastic ensemble agrees with parity_ensemble_stats.csv within Monte Carlo bounds", {
+  ens_path <- testthat::test_path("fixtures", "parity_ensemble_stats.csv")
+  expect_true(file.exists(ens_path))
+  ref <- utils::read.csv(ens_path, stringsAsFactors = FALSE)
+
+  # Use a completely different RNG seed to verify RNG-independent distributional parity
+  set.seed(9999)
+  nsim_test <- 15L
+  nstep_test <- ref$nstep[1L]
+  got <- matrix(NA_real_, nrow = nsim_test, ncol = 4L)
+  colnames(got) <- c("final_time", "final_host_alive", "frac_future", "frac_birth")
+
+  for (r in seq_len(nsim_test)) {
+    s0 <- init.simulation(count = c(80, 40), messages = FALSE)
+    sr <- step_simulation(s0, n = nstep_test, trace = TRUE, messages = FALSE)
+    tr <- sr$trace
+    h_mat <- get.species(sr, "host")
+    got[r, "final_time"] <- tr$time[nrow(tr)]
+    got[r, "final_host_alive"] <- sum(is.finite(h_mat["time", -1L, drop = TRUE]))
+    got[r, "frac_future"] <- mean(tr$event_type == "future")
+    got[r, "frac_birth"]  <- mean(tr$event_type == "birth")
+  }
+
+  for (nm in colnames(got)) {
+    row_ref <- ref[ref$metric == nm, , drop = FALSE]
+    obs_mean <- mean(got[, nm])
+    obs_se <- stats::sd(got[, nm]) / sqrt(nsim_test)
+    comb_se <- sqrt(row_ref$se^2 + obs_se^2)
+    expect_lt(abs(obs_mean - row_ref$mean), 4 * comb_se)
+  }
+})

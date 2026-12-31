@@ -1,0 +1,15 @@
+"species","units","species_time","calendar_time"
+"parasite","hr",0,6.67874905094504
+"parasite","hr",6,8.93231568785289
+"parasite","hr",12,11.2358152414706
+"parasite","hr",18,15.53484814503
+"parasite","hr",24,20.4536415063905
+"parasite","hr",36,25.7097690650148
+"parasite","hr",48,30.6493566210965
+"host","DD",0,0
+"host","DD",2,2
+"host","DD",5,5
+"host","DD",10,10
+"host","DD",15,15
+"host","DD",20,20
+"host","DD",25,25
