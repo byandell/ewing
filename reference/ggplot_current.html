@@ -17,15 +17,13 @@ for a given species using `ggplot2`."></head><body>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-<li class="nav-item"><a class="nav-link" href="../concepts/index.html">Concepts</a></li>
-<li class="nav-item"><a class="nav-link" href="../guides/index.html">Guides</a></li>
-<li class="nav-item"><a class="nav-link" href="../demos/index.html">Demos</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="external-link nav-link" href="https://byandell-syseth.github.io/syseth_code/">Software Portal</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item"><a class="nav-link" href="../devel/index.html">Developer</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/ewing.html">Get Started</a></li>
+<li class="nav-item"><a class="nav-link" href="https://byandell-syseth.github.io/ewingApp/demos/">Demos</a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/byandell-syseth/ewing/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/byandell-syseth/ewing/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -51,7 +49,7 @@ for a given species using `ggplot2`.</p>
 <span>  <span class="va">species</span>,</span>
 <span>  col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">future</span><span class="op">$</span><span class="va">color</span><span class="op">[</span><span class="va">stage</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>  headstuff <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="st">"start"</span><span class="op">)</span>,</span>
-<span>  units <span class="op">=</span> <span class="fu">get_org_feature</span><span class="op">(</span><span class="va">x</span>, <span class="va">species</span>, <span class="st">"units"</span><span class="op">)</span>,</span>
+<span>  units <span class="op">=</span> <span class="fu"><a href="ewing_internal.html">get_org_feature</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">species</span>, <span class="st">"units"</span><span class="op">)</span>,</span>
 <span>  right <span class="op">=</span> <span class="va">species</span>,</span>
 <span>  adj <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.5</span>, <span class="fl">1</span><span class="op">)</span>,</span>
 <span>  position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"pos"</span>, <span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>, sep <span class="op">=</span> <span class="st">"."</span><span class="op">)</span>,</span>
@@ -60,7 +58,7 @@ for a given species using `ggplot2`.</p>
 <span>  stage <span class="op">=</span> <span class="va">organism</span><span class="op">[</span><span class="st">"stage"</span>, <span class="op">]</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="st">"horizontal"</span>,</span>
 <span>  ylab <span class="op">=</span> <span class="st">"vertical"</span>,</span>
-<span>  future <span class="op">=</span> <span class="fu">get_org_future</span><span class="op">(</span><span class="va">x</span>, <span class="va">species</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"color"</span>, <span class="st">"pch"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  future <span class="op">=</span> <span class="fu"><a href="ewing_internal.html">get_org_future</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">species</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"color"</span>, <span class="st">"pch"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  facet <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>

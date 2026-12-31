@@ -17,15 +17,13 @@ track of counts by age classes and substrates."></head><body>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-<li class="nav-item"><a class="nav-link" href="../concepts/index.html">Concepts</a></li>
-<li class="nav-item"><a class="nav-link" href="../guides/index.html">Guides</a></li>
-<li class="nav-item"><a class="nav-link" href="../demos/index.html">Demos</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="external-link nav-link" href="https://byandell-syseth.github.io/syseth_code/">Software Portal</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item"><a class="nav-link" href="../devel/index.html">Developer</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/ewing.html">Get Started</a></li>
+<li class="nav-item"><a class="nav-link" href="https://byandell-syseth.github.io/ewingApp/demos/">Demos</a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/byandell-syseth/ewing/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/byandell-syseth/ewing/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -49,7 +47,7 @@ track of counts by age classes and substrates.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">future_events</span><span class="op">(</span></span>
 <span>  <span class="va">community</span>,</span>
 <span>  nstep <span class="op">=</span> <span class="fl">4000</span>,</span>
-<span>  species <span class="op">=</span> <span class="fu">get_species</span><span class="op">(</span><span class="va">community</span><span class="op">)</span>,</span>
+<span>  species <span class="op">=</span> <span class="fu"><a href="ewing_internal.html">get_species</a></span><span class="op">(</span><span class="va">community</span><span class="op">)</span>,</span>
 <span>  refresh <span class="op">=</span> <span class="va">nstep</span><span class="op">/</span><span class="fl">20</span>,</span>
 <span>  cex <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>  substrate.plot <span class="op">=</span> <span class="cn">TRUE</span>,</span>

@@ -17,15 +17,13 @@ for simulation."></head><body>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-<li class="nav-item"><a class="nav-link" href="../concepts/index.html">Concepts</a></li>
-<li class="nav-item"><a class="nav-link" href="../guides/index.html">Guides</a></li>
-<li class="nav-item"><a class="nav-link" href="../demos/index.html">Demos</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="external-link nav-link" href="https://byandell-syseth.github.io/syseth_code/">Software Portal</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item"><a class="nav-link" href="../devel/index.html">Developer</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/ewing.html">Get Started</a></li>
+<li class="nav-item"><a class="nav-link" href="https://byandell-syseth.github.io/ewingApp/demos/">Demos</a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/byandell-syseth/ewing/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/byandell-syseth/ewing/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -49,7 +47,7 @@ for simulation.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">init_temp</span><span class="op">(</span></span>
 <span>  <span class="va">community</span>,</span>
 <span>  lo.hour <span class="op">=</span> <span class="fl">0</span>,</span>
-<span>  hi.hour <span class="op">=</span> <span class="fu">get_temp</span><span class="op">(</span><span class="va">community</span>, <span class="st">"Unit"</span><span class="op">)</span>,</span>
+<span>  hi.hour <span class="op">=</span> <span class="fu"><a href="ewing_internal.html">get_temp</a></span><span class="op">(</span><span class="va">community</span>, <span class="st">"Unit"</span><span class="op">)</span>,</span>
 <span>  days <span class="op">=</span> <span class="va">TemperaturePar</span><span class="op">[</span><span class="st">"Days"</span><span class="op">]</span>,</span>
 <span>  messages <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  datafile <span class="op">=</span> <span class="st">""</span>,</span>
