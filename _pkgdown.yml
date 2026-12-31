@@ -113,6 +113,7 @@ reference:
     desc: "Reusable Shiny modules for step controls, age-class/envelope/substrate plots, data tables, and downloads."
     contents:
       - step_size_slider
+      - scaleModeInput
       - distPlotApp
       - envPlotApp
       - substrateApp

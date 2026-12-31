@@ -60,12 +60,34 @@ ecosystemInput <- function(id, ecosystem = "isle_royale") {
       #%s div.shiny-options-group { margin-top: -2px; }
     ", id, id, id, id, id, id, id, id))),
 
-    # 1. Top Section: Step size & Action Buttons (Run / Reset on same line)
-    step_size_slider(ns("step_size"), "Steps per click:", selected = 200),
-    shiny::div(
-      style = "display: flex; gap: 8px; margin: 4px 0 6px 0;",
-      shiny::actionButton(ns("step_sim"), "Run", class = "btn-primary", style = "flex: 1; font-weight: 600; padding: 3px 6px; font-size: 0.85rem;"),
-      shiny::actionButton(ns("reset_sim"), "Reset", class = "btn-warning", style = "flex: 1; font-weight: 600; padding: 3px 6px; font-size: 0.85rem;")
+    # 1. Scale Mode Toggle (Microscope vs Telescope)
+    scaleModeInput(ns("scale_mode"), selected = "telescope"),
+
+    # 1A. Microscope Controls: Step +1 / +5 / +20 / Back & Reset
+    shiny::conditionalPanel(
+      condition = sprintf("input['%s'] == 'microscope'", ns("scale_mode-mode")),
+      shiny::div(
+        style = "display: flex; gap: 4px; margin: 4px 0;",
+        shiny::actionButton(ns("step_1"), "+1", class = "btn-primary", style = "flex: 1; font-weight: 600; padding: 3px 4px; font-size: 0.82rem;"),
+        shiny::actionButton(ns("step_5"), "+5", class = "btn-primary", style = "flex: 1; font-weight: 600; padding: 3px 4px; font-size: 0.82rem;"),
+        shiny::actionButton(ns("step_20"), "+20", class = "btn-primary", style = "flex: 1; font-weight: 600; padding: 3px 4px; font-size: 0.82rem;"),
+        shiny::actionButton(ns("step_back"), "Back", class = "btn-outline-secondary", style = "flex: 1; font-weight: 600; padding: 3px 4px; font-size: 0.82rem;")
+      ),
+      shiny::div(
+        style = "display: flex; gap: 8px; margin: 2px 0 6px 0;",
+        shiny::actionButton(ns("reset_micro"), "Reset", class = "btn-warning", style = "flex: 1; font-weight: 600; padding: 3px 6px; font-size: 0.85rem;")
+      )
+    ),
+
+    # 1B. Telescope Controls: Logarithmic Step Slider & Action Buttons
+    shiny::conditionalPanel(
+      condition = sprintf("input['%s'] == 'telescope'", ns("scale_mode-mode")),
+      step_size_slider(ns("step_size"), "Steps per click:", selected = 200),
+      shiny::div(
+        style = "display: flex; gap: 8px; margin: 4px 0 6px 0;",
+        shiny::actionButton(ns("step_sim"), "Run", class = "btn-primary", style = "flex: 1; font-weight: 600; padding: 3px 6px; font-size: 0.85rem;"),
+        shiny::actionButton(ns("reset_sim"), "Reset", class = "btn-warning", style = "flex: 1; font-weight: 600; padding: 3px 6px; font-size: 0.85rem;")
+      )
     ),
 
     # 2. Population & Hexagon Extent Sliders
@@ -136,6 +158,11 @@ ecosystemOutput <- function(id, ecosystem = "isle_royale") {
         shiny::tableOutput(ns("summary_table"))
       ),
       shiny::tabPanel(
+        "Event Inspector",
+        shiny::br(),
+        eventInspectorOutput(ns("event_insp"))
+      ),
+      shiny::tabPanel(
         "Input Data",
         shiny::br(),
         inputAppInput(ns("input_data"), ecosystem = ecosystem),
@@ -156,8 +183,10 @@ ecosystemServer <- function(id, ecosystem = "isle_royale") {
 
     status_msg <- shiny::reactiveVal("")
     sim_state <- shiny::reactiveVal(NULL)
+    sim_history <- shiny::reactiveVal(list())
     sub_ctrls <- substrateControlServer("sub_ctrls")
     age_ctrls <- ageClassControlServer("age_ctrls")
+    eventInspectorServer("event_insp", simres = sim_state)
 
     shiny::observeEvent(input$start_year, {
       yr <- as.numeric(input$start_year)
@@ -176,7 +205,7 @@ ecosystemServer <- function(id, ecosystem = "isle_royale") {
       }
     })
 
-    shiny::observeEvent(list(input$reset_sim, input$start_year),
+    shiny::observeEvent(list(input$reset_sim, input$reset_micro, input$start_year),
       {
         yr <- as.numeric(input$start_year)
         nh <- input$n_hosts
@@ -197,21 +226,39 @@ ecosystemServer <- function(id, ecosystem = "isle_royale") {
         if (is.null(steps) || steps <= 0) steps <- 200
         sim <- run_ecosystem_sim(sim, nstep = steps)
 
+        sim_history(list())
         sim_state(sim)
         status_msg(paste0("<div style='color:green;'><b>Simulation Initialized:</b> Year ", yr, " with ", nh, " Hosts and ", np, " Predators (Executed ", steps, " initial steps).</div>"))
       },
       ignoreNULL = FALSE
     )
 
-    shiny::observeEvent(input$step_sim, {
+    do_eco_step <- function(steps) {
       sim <- sim_state()
       shiny::req(sim)
-      steps <- parse_step_size(input$step_size)
-      if (is.null(steps) || steps <= 0) steps <- 200
-
+      sim_history(push_sim_history(sim_history(), sim, max_len = 25L))
       updated_sim <- run_ecosystem_sim(sim, nstep = steps)
       sim_state(updated_sim)
-      status_msg(paste0("<div style='color:blue;'><b>Executed ", steps, " steps:</b> Total Steps = ", updated_sim$nstep, "</div>"))
+      status_msg(paste0("<div style='color:blue;'><b>Executed ", steps, " step(s):</b> Total Steps = ", updated_sim$nstep, "</div>"))
+    }
+
+    shiny::observeEvent(input$step_1, { do_eco_step(1L) })
+    shiny::observeEvent(input$step_5, { do_eco_step(5L) })
+    shiny::observeEvent(input$step_20, { do_eco_step(20L) })
+
+    shiny::observeEvent(input$step_back, {
+      popped <- pop_sim_history(sim_history())
+      if (!is.null(popped$state)) {
+        sim_history(popped$history)
+        sim_state(popped$state)
+        status_msg(paste0("<div style='color:#6c757d;'><b>Stepped Back:</b> Total Steps = ", popped$state$nstep, "</div>"))
+      }
+    })
+
+    shiny::observeEvent(input$step_sim, {
+      steps <- parse_step_size(input$step_size)
+      if (is.null(steps) || steps <= 0) steps <- 200
+      do_eco_step(steps)
     })
 
     output$substrate_plot <- shiny::renderPlot({

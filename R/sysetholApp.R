@@ -62,29 +62,48 @@ sysetholInput <- function(id) {
 
     shiny::div(
       style = "font-size: 0.85rem;",
-      
-      # 1. Top Section: Step size slider (single-run) & Action buttons (Run / Reset on same line)
+
+      # 1. Scale Mode Toggle (Microscope vs Telescope)
+      scaleModeInput(ns("scale_mode"), selected = "microscope"),
+
+      # 1A. Microscope Controls: Step +1 / +5 / +20 / Back & Reset
       shiny::conditionalPanel(
-        condition = sprintf("input['%s'] == '1'", ns("nsim")),
-        step_size_slider(ns("step_size"), "Steps per click:", selected = 50)
+        condition = sprintf("input['%s'] == 'microscope'", ns("scale_mode-mode")),
+        shiny::div(
+          style = "display: flex; gap: 4px; margin: 4px 0;",
+          shiny::actionButton(ns("step_1"), "+1", class = "btn-primary", style = "flex: 1; font-weight: 600; padding: 3px 4px; font-size: 0.82rem;"),
+          shiny::actionButton(ns("step_5"), "+5", class = "btn-primary", style = "flex: 1; font-weight: 600; padding: 3px 4px; font-size: 0.82rem;"),
+          shiny::actionButton(ns("step_20"), "+20", class = "btn-primary", style = "flex: 1; font-weight: 600; padding: 3px 4px; font-size: 0.82rem;"),
+          shiny::actionButton(ns("step_back"), "Back", class = "btn-outline-secondary", style = "flex: 1; font-weight: 600; padding: 3px 4px; font-size: 0.82rem;")
+        ),
+        shiny::div(
+          style = "display: flex; gap: 8px; margin: 2px 0 6px 0;",
+          shiny::actionButton(ns("reset_micro"), "Reset", class = "btn-warning", style = "flex: 1; font-weight: 600; padding: 3px 6px; font-size: 0.85rem;")
+        )
       ),
-      
-      shiny::div(
-        style = "display: flex; gap: 8px; margin: 4px 0 6px 0;",
-        shiny::actionButton(ns("run_engine"), "Run", class = "btn-primary", style = "flex: 1; font-weight: 600; padding: 3px 6px; font-size: 0.85rem;"),
-        shiny::actionButton(ns("reset_engine"), "Reset", class = "btn-warning", style = "flex: 1; font-weight: 600; padding: 3px 6px; font-size: 0.85rem;")
+
+      # 1B. Telescope Controls: Batch / Ensemble Runner
+      shiny::conditionalPanel(
+        condition = sprintf("input['%s'] == 'telescope'", ns("scale_mode-mode")),
+        shiny::conditionalPanel(
+          condition = sprintf("input['%s'] == '1'", ns("nsim")),
+          step_size_slider(ns("step_size"), "Steps per click:", selected = 50)
+        ),
+        shiny::div(
+          style = "display: flex; gap: 8px; margin: 4px 0 6px 0;",
+          shiny::actionButton(ns("run_engine"), "Run", class = "btn-primary", style = "flex: 1; font-weight: 600; padding: 3px 6px; font-size: 0.85rem;"),
+          shiny::actionButton(ns("reset_engine"), "Reset", class = "btn-warning", style = "flex: 1; font-weight: 600; padding: 3px 6px; font-size: 0.85rem;")
+        ),
+        shiny::radioButtons(ns("nsim"), "Simulations:", choices = c(1, 10, 20, 50, 100, 200), selected = 1, inline = TRUE),
+        shiny::conditionalPanel(
+          condition = sprintf("input['%s'] != '1'", ns("nsim")),
+          shiny::sliderInput(ns("steps"), "Total Steps:", min = 500, max = 5000, value = 1000, step = 500)
+        )
       ),
-      
-      # 2. Population & Simulation Counts
+
+      # 2. Population Initial Counts
       shiny::sliderInput(ns("n_host"), "Hosts:", min = 0, max = 500, value = 200, step = 20),
       shiny::sliderInput(ns("n_parasite"), "Parasites:", min = 0, max = 500, value = 100, step = 20),
-      shiny::radioButtons(ns("nsim"), "Simulations:", choices = c(1, 10, 20, 50, 100, 200), selected = 1, inline = TRUE),
-      
-      # Total steps slider shown ONLY when nsim > 1
-      shiny::conditionalPanel(
-        condition = sprintf("input['%s'] != '1'", ns("nsim")),
-        shiny::sliderInput(ns("steps"), "Total Steps:", min = 500, max = 5000, value = 1000, step = 500)
-      ),
       
       # 3. Conditional Substrate Plots Display Options
       shiny::conditionalPanel(
@@ -129,6 +148,8 @@ sysetholServer <- function(id, ecosystem = "default") {
     ns <- session$ns
     
     current_sim <- shiny::reactiveVal(NULL)
+    sim_history <- shiny::reactiveVal(list())
+    scale_mode <- scaleModeServer("scale_mode")
     sub_x_var <- axisUnitServer("substrate_axis")
     age_ctrls <- ageClassControlServer("age_ctrls")
     
@@ -137,14 +158,38 @@ sysetholServer <- function(id, ecosystem = "default") {
       if (is.null(current_sim())) {
         nh <- input$n_host %||% 200
         np <- input$n_parasite %||% 100
-        sim <- init.simulation(count = c(nh, np))
-        sz <- parse_step_size(input$step_size %||% 5)
-        sim <- future.events(sim, nstep = sz, plotit = FALSE)
+        sim <- init.simulation(count = c(nh, np), messages = FALSE)
+        sim <- step_simulation(sim, n = 5L, trace = TRUE, messages = FALSE)
         current_sim(sim)
       }
     })
+
+    # Helper for Microscope stepping with undo history
+    do_micro_step <- function(n_steps) {
+      nh <- input$n_host %||% 200
+      np <- input$n_parasite %||% 100
+      sim <- current_sim()
+      if (is.null(sim) || inherits(sim, "ewing_discrete")) {
+        sim <- init.simulation(count = c(nh, np), messages = FALSE)
+      }
+      sim_history(push_sim_history(sim_history(), sim, max_len = 25L))
+      sim <- step_simulation(sim, n = n_steps, trace = TRUE, messages = FALSE)
+      current_sim(sim)
+    }
+
+    shiny::observeEvent(input$step_1, { do_micro_step(1L) })
+    shiny::observeEvent(input$step_5, { do_micro_step(5L) })
+    shiny::observeEvent(input$step_20, { do_micro_step(20L) })
+
+    shiny::observeEvent(input$step_back, {
+      popped <- pop_sim_history(sim_history())
+      if (!is.null(popped$state)) {
+        sim_history(popped$history)
+        current_sim(popped$state)
+      }
+    })
     
-    # Run Engine button
+    # Run Engine button (Telescope mode)
     shiny::observeEvent(input$run_engine, {
       nsim_val <- as.numeric(input$nsim %||% 1)
       nh <- input$n_host %||% 200
@@ -152,14 +197,15 @@ sysetholServer <- function(id, ecosystem = "default") {
       
       shiny::withProgress(message = "Executing Simulation Engine...", value = 0.2, {
         if (nsim_val == 1) {
-          # Single run mode
           sz <- parse_step_size(input$step_size %||% 50)
           sim <- current_sim()
-          if (is.null(sim)) sim <- init.simulation(count = c(nh, np))
-          sim <- future.events(sim, nstep = sz, plotit = FALSE)
+          if (is.null(sim) || inherits(sim, "ewing_discrete")) {
+            sim <- init.simulation(count = c(nh, np), messages = FALSE)
+          }
+          sim_history(push_sim_history(sim_history(), sim, max_len = 25L))
+          sim <- future.events(sim, nstep = sz, plotit = FALSE, messages = FALSE)
           current_sim(sim)
         } else {
-          # Multi-run discrete envelope mode
           tot_steps <- as.numeric(input$steps %||% 1000)
           sims <- ewing_discrete(nsim = nsim_val, nstep = tot_steps, count = c(nh, np), verbose = FALSE)
           current_sim(sims)
@@ -168,28 +214,49 @@ sysetholServer <- function(id, ecosystem = "default") {
       })
     })
     
-    # Reset Engine button
-    shiny::observeEvent(input$reset_engine, {
+    # Reset Engine buttons
+    do_reset <- function() {
       nh <- input$n_host %||% 200
       np <- input$n_parasite %||% 100
-      sim <- init.simulation(count = c(nh, np))
+      sim <- init.simulation(count = c(nh, np), messages = FALSE)
+      sim_history(list())
       current_sim(sim)
-    })
+    }
+    shiny::observeEvent(input$reset_engine, { do_reset() })
+    shiny::observeEvent(input$reset_micro, { do_reset() })
     
     # Input Data App Server
     inputAppServer("input_app", simres = current_sim, ecosystem = ecosystem)
     
     # Compose Dist Plot Module for Age Classes
     distPlotServer("dist_plot", simres = current_sim, x_var = age_ctrls$x_var, total = age_ctrls$total, norm = age_ctrls$norm)
+
+    # Microscope Event Inspector & Telescope Snapshot Scrubber
+    eventInspectorServer("event_insp", simres = current_sim)
+    snapshotScrubberServer("scrubber", simres = current_sim)
     
-    # Dynamic Tabs (Envelope Plots shown ONLY when nsim > 1)
+    # Dynamic Tabs tailored to Scale Mode & nsim
     output$sysethol_tabs <- shiny::renderUI({
+      mode <- scale_mode()
       nsim_val <- as.numeric(input$nsim %||% 1)
-      if (nsim_val == 1) {
+      if (identical(mode, "microscope")) {
+        bslib::navset_tab(
+          id = ns("tabset"),
+          bslib::nav_panel("Event Inspector", bslib::card(eventInspectorOutput(ns("event_insp")))),
+          bslib::nav_panel("Substrate Plots", bslib::card(substrateOutput(ns("substrate")))),
+          bslib::nav_panel("Age Classes", bslib::card(distPlotOutput(ns("dist_plot")))),
+          bslib::nav_panel("Input Data", bslib::card(
+            inputAppInput(ns("input_app"), ecosystem = ecosystem),
+            inputAppOutput(ns("input_app"))
+          ))
+        )
+      } else if (nsim_val == 1) {
         bslib::navset_tab(
           id = ns("tabset"),
           bslib::nav_panel("Substrate Plots", bslib::card(substrateOutput(ns("substrate")))),
           bslib::nav_panel("Age Classes", bslib::card(distPlotOutput(ns("dist_plot")))),
+          bslib::nav_panel("Time Scrubber", bslib::card(snapshotScrubberOutput(ns("scrubber")))),
+          bslib::nav_panel("Event Inspector", bslib::card(eventInspectorOutput(ns("event_insp")))),
           bslib::nav_panel("Input Data", bslib::card(
             inputAppInput(ns("input_app"), ecosystem = ecosystem),
             inputAppOutput(ns("input_app"))
