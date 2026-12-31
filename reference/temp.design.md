@@ -68,7 +68,7 @@ See
 
 ## See also
 
-[`TemperatureBase`](https://byandell.github.io/ewing/reference/TemperatureBase.html)
+[`TemperatureBase`](https://byandell-syseth.github.io/ewing/reference/TemperatureBase.html)
 
 ## Author
 

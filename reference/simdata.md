@@ -37,7 +37,7 @@ Object of class \`ewing_discrete\`. Contains \`nsim\` runs each of
 
 ## See also
 
-[`ewing_discrete`](https://byandell.github.io/ewing/reference/ewing_discrete.html)
+[`ewing_discrete`](https://byandell-syseth.github.io/ewing/reference/ewing_discrete.html)
 
 ## Examples
 

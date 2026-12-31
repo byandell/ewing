@@ -175,7 +175,7 @@ Graphic outputs are natively aggregated via S3 method generics
 
 - `ewing_ageclass.R`: Reshapes continuous event counts from
   `readCount(community)` into age-class time-series.
-  [`ggplot_ewing_ageclass()`](https://byandell.github.io/ewing/reference/ewing_ageclass.html)
+  [`ggplot_ewing_ageclass()`](https://byandell-syseth.github.io/ewing/reference/ewing_ageclass.html)
   formats titles dynamically
   (e.g. `"Age Distribution over Time (<nstep> steps)"`), assigns open
   shape markers per species
