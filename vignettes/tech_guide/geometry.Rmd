@@ -17,15 +17,7 @@ This document details the tridiagonal triangular coordinate system $(a, b, c)$, 
 
 
 
-This document outlines the triangular coordinate system used in the `ewing` simulation package for modeling substrates and organism movement, as described in the `vignettes/ewing.Rmd` and implemented via the `substrate.*.txt` files.
-
-## Prompts
-
-Start a new document inst/doc/refactor/triangle.md.
-This will be used to document the triangular coordinate system described in `vignettes/ewing.Rmd` subsection "Substrates and movement around triangular grid".
-Refer also to `data/substrate.*.txt` files.
-Add to this discussion of `R/triangle.R` routines and their use
-(notably `rtri()`) in other R routines.
+This document outlines the triangular coordinate system used in the `ewing` simulation package for modeling substrates and organism movement, as described in `vignettes/ewing.Rmd` and implemented via the `substrate.*.txt` files.
 
 ## Overview
 
@@ -75,11 +67,7 @@ The coordinate engine interacts closely with initialization and organism event h
 
 ## Substrate Triangle Reconstruction
 
-### Prompts
-
-Develop an R script under `inst/scripts/substrate_triangle.R` to programmatically reconstruct the tridiagonal grid image from `Documents/plant_triangle.jpg`. The image depicts a network composed of 8 connected triangles: `lftop`, `lfbot`, `tw1`, `tw2`, `fr1`, `fr2`, `fr3`, and `fr4`.
-
-Instead of using random noise generation via `rtri()`, we will generate a regular geometric lattice using native triangular coordinates $(a, b, c)$, and apply topology offsets to map the interconnected substrate shapes.
+Instead of using random noise generation via `rtri()`, the substrate network is reconstructed as a regular geometric lattice of 8 connected triangles (`lftop`, `lfbot`, `tw1`, `tw2`, `fr1`, `fr2`, `fr3`, `fr4`) using native triangular coordinates $(a, b, c)$ with topology offsets.
 
 ### Walkthrough
 
@@ -103,13 +91,6 @@ The `inst/scripts/substrate_triangle.R` script now exclusively invokes these nat
 ---
 
 ## Interactive Substrate Network Explorer (`triangleApp`)
-
-### Prompts
-
-```text
-Use `inst/scripts/substrate_triangle.R` to create `R/triangleApp.R`. Create a `demos/triangleApp.qmd` for deployment. First create an Implementation Plan for approval.
-Document in `inst/doc/refactor/triangle.md`.
-```
 
 ### Architectural Rationale & Features
 
@@ -162,7 +143,7 @@ The tridiagonal substrate network engine has been expanded to map live simulatio
 
 ## Overview
 
-The primary goal of this refactoring pipeline is to utilize **`substrateApp`** (`substrateInput`, `substrateOutput`, `substrateServer`) to track and simulate organism movement across substrate grid networks, establishing a foundation to project host and parasite spatial positions onto real-world geographic maps identified with **`hexmapApp`**.
+The primary goal of this refactoring pipeline is to utilize **`substrateApp`** (`substrateInput`, `substrateOutput`, `substrateServer`) to track and simulate organism movement across substrate grid networks, establishing a foundation to project host and parasite spatial positions onto real-world geographic maps built with **`byandell-envsys/watershed`**.
 
 ---
 

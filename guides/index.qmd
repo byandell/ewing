@@ -1,0 +1,10 @@
+---
+title: "User Guides"
+---
+
+Task-oriented guides for installing `ewing`, running simulations, configuring landscapes, and evaluating multi-run ensembles.
+
+- [Quickstart](quickstart.qmd) — Install `ewing`, initialize a community, step or run simulations, and plot results.
+- [Ecosystems & Custom Landscapes](ecosystems.qmd) — Configure organism/substrate tables, run the Isle Royale spatial platform, and add new sites.
+- [Ensembles & Envelopes](ensembles.qmd) — Run replicated simulations (`ewing_discrete`) and visualize global rank envelopes (`GET`).
+- [Predator-Prey Datasets](datasets.qmd) — Curated open ecological datasets with individual-level age and location data.

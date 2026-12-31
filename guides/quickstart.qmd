@@ -1,0 +1,57 @@
+---
+title: "Quickstart"
+---
+
+## Installation
+
+Install the core simulation package from GitHub:
+
+```r
+# install.packages("pak")
+pak::pak("byandell-syseth/ewing")
+```
+
+To also install optional interactive Shiny, GIS (`sf`), and multi-run envelope (`GET`) packages:
+
+```r
+pak::pak("byandell-syseth/ewing", dependencies = TRUE)
+```
+
+## Run Your First Simulation
+
+```r
+library(ewing)
+
+set.seed(42)
+mysim <- init.simulation(count = c(200, 100), messages = FALSE)
+
+# Advance 1,000 events without intermediate console/plot output
+simres <- future.events(mysim, nstep = 1000, plotit = FALSE, messages = FALSE)
+
+# Plot population trajectories and final spatial distribution
+ggplot_ewing(simres)
+ggplot_current(simres, "host")
+```
+
+## Inspect Events Step by Step
+
+Use `peek_event_queue()` and `step_simulation()` to examine individual competing-risks transitions:
+
+```r
+set.seed(42)
+sim0 <- init.simulation(count = c(20, 10), messages = FALSE)
+peek_event_queue(sim0, k = 5)
+
+sim5 <- step_simulation(sim0, n = 5, trace = TRUE)
+sim5$trace
+```
+
+## Launch Interactive Apps Locally
+
+```r
+# Host-parasite Systems Ethology platform
+sysetholApp()
+
+# Isle Royale spatial predator-prey platform (requires `sf`, `shiny`, `bslib`)
+IsleRoyaleApp()
+```

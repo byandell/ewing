@@ -90,13 +90,13 @@ render_standalone_app <- function(app_name, height = 800) {
   
   # Standard core simulation engine source files (excluding sf/leaflet GIS files)
   sim_core_files <- c(
-    "spline.R", "triangle.R", "substrate_triangle.R", "ewing_substrate.R",
+    "utils_deps.R", "spline.R", "triangle.R", "substrate_triangle.R", "ewing_substrate.R",
     "ewing_ageclass.R", "ewing_envelope.R", "ewing_snapshot.R", "temp.R",
     "initTemp.R", "temp.design.R", "temp.plot.R", "my.R", "Org.R",
     "organism.features.R", "future.R", "future.host.R", "future.meanvalue.R",
     "substrate.host.R", "host.parasite.R", "simdata.R", "redscale.R",
     "init.simulation.R", "init.population.R", "init.timing.R", "initCount.R",
-    "future.events.R", "event.R", "event.future.R", "Events.R", "leftist.R",
+    "future.events.R", "step_simulation.R", "event.R", "event.future.R", "Events.R", "leftist.R",
     "community.R", "c.ewing.R", "move.R", "offspring.R", "sim.R", "simple.R",
     "ring.R", "sierpinski.R", "fileCount.R", "count.join.R", "summary.ewing.R",
     "summary_simobj.R", "ewing_discrete.R", "make_ewing_discrete.R",

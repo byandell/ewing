@@ -1,48 +1,31 @@
 url: https://byandell-syseth.github.io/ewing/
 template:
   bootstrap: 5
-  includes:
-    in_header: |
-      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-      <style>
-        pre.mermaid {
-          background: transparent !important;
-          border: none !important;
-          box-shadow: none !important;
-          text-align: center;
-        }
-      </style>
-      <script>
-        document.addEventListener("DOMContentLoaded", function() {
-          mermaid.initialize({ startOnLoad: true });
-        });
-      </script>
+  bootswatch: cosmo
 
 navbar:
   structure:
-    left:  [demos, guides, news]
+    left:  [home_site, concepts, guides, demos, reference, devel]
     right: [search, github]
   components:
+    home_site:
+      text: Home
+      href: index.html
+    concepts:
+      text: Concepts
+      href: concepts/index.html
+    guides:
+      text: Guides
+      href: guides/index.html
     demos:
       text: Demos
       href: demos/index.html
-    guides:
-      text: Guides
-      menu:
-        - text: "Get started"
-          href: articles/ewing.html
-        - text: "Reference"
-          href: reference/index.html
-        - text: "Predator-Prey Datasets"
-          href: articles/datasets.html
-        - text: "-------"
-        - text: "Developer Guide"
-          href: articles/devel_guide/index.html
-        - text: "Technical Guide"
-          href: articles/tech_guide/index.html
-        - text: "-------"
-        - text: "All Guides"
-          href: articles/index.html
+    reference:
+      text: Reference
+      href: reference/index.html
+    devel:
+      text: Developer
+      href: devel/index.html
 
 articles:
   - title: "User Documentation"

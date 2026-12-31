@@ -1,0 +1,38 @@
+---
+title: "Competing Risks & Event Queue"
+---
+
+## The Leftist-Tree Priority Queue
+
+Each species maintains its living individuals in a **triply-linked leftist tree** (`R/leftist.R`) ordered by scheduled next-event time $t$. Because the minimum-time individual sits at the root of each species tree, popping the next global event and re-inserting or removing an individual takes $O(\log N)$ time.
+
+## Competing Risks per Life Stage
+
+An organism's life history is defined by a transition table (such as `future.host.txt` or `future.parasite.txt`). When a `current` stage has multiple outgoing rows, those rows represent **competing risks**:
+
+- A `host` at stage `second.3` competes between developing into `female` or `male`.
+- An `adult` `parasite` competes between `feed` (prolonging life) and `ovip` (producing offspring while depleting reserves).
+
+When an individual enters a stage, the engine draws waiting times for its candidate transitions (modulated by thermal splines) and schedules the earliest winning risk onto the leftist tree.
+
+## Event Types
+
+1. **Monadic events (`event.future`, `event.birth`, `event.death`)**: Affect one individual (stage progression, movement, reproduction, or removal on death).
+2. **Dyadic events (`event.attack`)**: Involve two species (e.g., a parasite locating a host in the same or neighboring substrate; ectoparasites trigger host death while endoparasites alter host state).
+
+## Inspecting Events Step by Step
+
+Use `peek_event_queue()` and `step_simulation()` to inspect the exact competing-risks sequence:
+
+```r
+library(ewing)
+set.seed(42)
+sim0 <- init.simulation(count = c(20, 10), messages = FALSE)
+
+# View the top 5 upcoming events without mutating state
+peek_event_queue(sim0, k = 5)
+
+# Advance 5 events and inspect the structured event trace
+sim5 <- step_simulation(sim0, n = 5, trace = TRUE)
+sim5$trace
+```

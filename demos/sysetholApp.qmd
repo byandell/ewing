@@ -5,6 +5,7 @@ author: "Brian S. Yandell"
 engine: knitr
 toc: false
 image: "images/sysethol.png"
+categories: ["Simulation Platforms"]
 format:
   html:
     embed-resources: false

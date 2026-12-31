@@ -5,6 +5,7 @@ author: "Brian S. Yandell"
 engine: knitr
 toc: true
 image: "images/isle_royale.png"
+categories: ["Simulation Platforms"]
 format:
   html:
     embed-resources: false

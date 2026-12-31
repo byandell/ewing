@@ -58,5 +58,8 @@ demos/site_libs/
 site_libs/
 
 .quarto/
+_extensions/
 inst/scripts/*.png
 
+
+/.quarto/

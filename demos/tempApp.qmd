@@ -5,6 +5,7 @@ author: "Brian S. Yandell"
 engine: knitr
 toc: false
 image: "images/temp.png"
+categories: ["Thermal & Timing Mechanics"]
 format:
   html:
     embed-resources: false

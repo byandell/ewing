@@ -1,0 +1,19 @@
+---
+title: "Spatial Geometry & Thermal Clocks"
+---
+
+## Tridiagonal Coordinates & Hexagonal Substrates
+
+Organisms move across a triangular/hexagonal substrate grid represented in **tridiagonal (isometric) coordinates** $(a, b, c)$ satisfying $a + b + c = 0$ (implemented via the `tricoord` S3 class in `R/triangle.R`).
+
+- Each cell has 6 symmetric nearest neighbors reachable by unit offsets in $(a, b, c)$.
+- Substrate connectivity tables (`substrate.substrate.txt`) map abstract plant modules (twigs, leaves, fruit) or geographic landscape patches onto the triangular mesh.
+- Explore interactively in [triangleApp](../demos/triangleApp.qmd) and [hexmoveApp](../demos/hexmoveApp.qmd).
+
+## Thermal Clocks & Splines
+
+Ectothermic development rates depend on temperature rather than calendar hours alone. `ewing` converts between calendar time (`Hour`) and physiological time (`DegreeDay`) using smooth monotone splines (`initTemp()`, `R/spline.R`, `R/temp.R`):
+
+- Daily minimum and maximum temperature profiles define a continuous temperature curve.
+- `DegreeDay` accumulation maps event waiting times onto calendar time for each species' thermal base (`TemperatureBase`).
+- Explore interactively in [tempApp](../demos/tempApp.qmd), [fivePlotApp](../demos/fivePlotApp.qmd), and [fiveShowApp](../demos/fiveShowApp.qmd).

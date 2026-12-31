@@ -1,0 +1,73 @@
+---
+title: "ewing: Bland Ewing's Systems Ethology"
+subtitle: "Event-driven individual-based simulation for competing-risks population dynamics"
+toc: false
+---
+
+`ewing` implements **Quantitative Population Ethology (QPE)**—an individual-based, event-driven competing-risks simulation framework pioneered by Bland Ewing in the 1970s. Instead of stepping an entire population forward in fixed discrete time ticks or averaged differential equations, every individual schedules its own next life-history event on a shared **leftist-tree priority queue**, moving across **triangular/hexagonal substrates** driven by **degree-day thermal clocks**.
+
+```{mermaid}
+flowchart LR
+    A[Initialize Population & Thermal Clock] --> B[Leftist-Tree Event Queue]
+    B --> C[Pop Next Minimum-Time Individual]
+    C --> D{Event Type}
+    D -->|Stage / Move| E[event.future + Substrate Move]
+    D -->|Birth| F[event.birth + Offspring]
+    D -->|Attack| G[event.attack Dyadic Interaction]
+    D -->|Death| H[event.death Remove]
+    E & F & G --> I[Resample Competing Risks]
+    I --> B
+```
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+### Try in Browser
+Launch interactive host-parasite, Isle Royale wolf-moose, thermal spline, and hexagonal movement apps directly in WebAssembly—no local install required.
+
+[Explore Themed Demos →](demos/index.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Learn the Model
+Understand why event-driven competing risks, tridiagonal substrate geometry, and thermal degree-day splines work together in Systems Ethology.
+
+[Read Concepts →](concepts/index.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Install & Run
+Install the R package, run reproducible simulations or ensembles, and browse the grouped R function reference.
+
+[Quickstart Guide →](guides/quickstart.qmd){.btn .btn-outline-primary .btn-sm}
+[R Reference →](reference/index.html){.btn .btn-outline-secondary .btn-sm}
+:::
+
+:::
+
+## Quickstart in R
+
+```r
+# install.packages("pak")
+pak::pak("byandell-syseth/ewing")
+
+library(ewing)
+
+set.seed(42)
+sim0 <- init.simulation(count = c(200, 100), messages = FALSE)
+
+# Inspect the next 5 scheduled events or step through with an event trace
+peek_event_queue(sim0, k = 5)
+sim_trace <- step_simulation(sim0, n = 5, trace = TRUE)
+sim_trace$trace
+
+# Or run a longer horizon and visualize
+sim_run <- future.events(sim0, nstep = 1000, plotit = FALSE, messages = FALSE)
+ggplot_ewing(sim_run)
+```
+
+## Related Writings & Reference
+
+- **Reference**: B. Ewing, B. S. Yandell, J. F. Barbieri, and R. F. Luck (2002), *"Event-driven competing risks,"* Ecological Modelling 158: 35–50. <https://doi.org/10.1016/S0304-3800(02)00218-1>
+- **Writings**: [BlandEwing](https://byandell.github.io/BlandEwing) (draft life story) · [SystemsEthology](https://byandell.github.io/SystemsEthology) (draft book) · [Systems Ethology — The Life and Work of Bland Ewing](https://byandell.github.io/pages/ewing/)
+- **Hosted Shiny Server**: [Systems Ethology App (UW-Madison Connect)](https://connect.doit.wisc.edu/SystemsEthology)

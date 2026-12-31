@@ -5,6 +5,7 @@ author: "Brian S. Yandell"
 engine: knitr
 toc: false
 image: "images/triangle.png"
+categories: ["Spatial Geometry & Movement"]
 format:
   html:
     embed-resources: false

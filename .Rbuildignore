@@ -21,4 +21,10 @@ inst/examples
 ^docs$
 ^demos$
 ^\.quarto$
+^_quarto\.yml$
+^_extensions$
+^index\.qmd$
+^concepts$
+^guides$
+^devel$
 
