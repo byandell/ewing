@@ -1,8 +1,37 @@
 ###########################################################################################
 ### Organism Features
 ###########################################################################################
+#' Internal Engine Accessors (Exported for Companion Packages)
+#'
+#' Low-level community, organism metadata, temperature, and coordinate helpers
+#' exported with `@keywords internal` for use by companion packages (`ewingGIS`,
+#' `ewingApp`) without `:::` calls.
+#'
 #' @importFrom stringr str_remove
 #' @importFrom readxl excel_sheets read_excel
+#'
+#' @param community A `ewing` simulation community object.
+#' @param species Character species name.
+#' @param feature Character feature column name(s).
+#' @param current Optional current stage index or name.
+#' @param future Optional future-events data frame.
+#' @param org1name,org2name Character organism/substrate names for interaction lookup.
+#' @param event Optional event column name.
+#' @param datafile Optional character path to data directory or workbook.
+#' @param dataname Character dataset table name.
+#' @param tri Matrix or `tricoord` object of triangular coordinates.
+#' @param xmult,ymult,sq3 Numeric coordinate projection constants.
+#' @param lo.hour,hi.hour Numeric hour bounds for active temperature window.
+#' @param degreeday Numeric starting degree-day offset.
+#' @param messages Logical; print diagnostic messages if `TRUE`.
+#' @param element Character temperature list element name.
+#' @param sub Optional sub-element name/index.
+#' @param value Value to assign to temperature element.
+#' @return Requested metadata, species matrix, coordinate data frame, or updated community object.
+#' @name ewing_internal
+#' @rdname ewing_internal
+#' @keywords internal
+#' @export
 get_org_feature <- function( community, species, feature = names( OrgFeature ))
 {
   OrgFeature <- get_org_info( community, "Feature" )
@@ -49,6 +78,8 @@ get_org_hosts <- function( community, species,
   o[ match( f, o, nomatch = 0 ) ]
 }
 ###########################################################################################
+#' @rdname ewing_internal
+#' @export
 get_org_future <- function( community, species, feature, current,
                           future = OrgFuture[[species]] )
 {
@@ -95,6 +126,8 @@ get_host_interact <- function( community, species, host, avail, event )
   interact
 }
 ###########################################################################################
+#' @rdname ewing_internal
+#' @export
 get_org_interact <- function( community,
                             org1name = get_org_feature( community, org2name, "substrate" ),
                             org2name, event = NULL )
@@ -335,6 +368,8 @@ get_org_data <- function(community, left, right,
   }
 }
 ###########################################################################################
+#' @rdname ewing_internal
+#' @export
 get_org_names <- function(datafile = "") {
   if(datafile == "") {
     c("organism.features", "future.host", "future.parasite",
@@ -345,6 +380,8 @@ get_org_names <- function(datafile = "") {
   }
 }
 ###########################################################################################
+#' @rdname ewing_internal
+#' @export
 get_org_data_simple <- function(community, dataname, datafile = ""){
   out <- get_org_data(
     community,

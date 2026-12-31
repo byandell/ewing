@@ -1,0 +1,95 @@
+---
+title: "Metarepo Coordination Plan (Code & Writing)"
+date: "2026-12-31"
+description: "Plan for a thin code metarepo (ewing_meta) coordinating ewing, ewingGIS, ewingApp, and future Python ports, alongside a separate writing metarepo for BlandEwing and SystemsEthology."
+categories: ["Architecture", "Metarepo"]
+---
+
+::: {.callout-note}
+## Point-in-Time Record
+This is a planning document recorded on **2026-12-31** (Phase 4B, Step 4 and organization-level coordination). Execution is **pending approval**—no metarepos have been created yet.
+:::
+
+## 1. Context & Goals
+
+With Phase 4B Steps 1–3 splitting the R codebase into three focused packages under `byandell-syseth`:
+
+- `ewing` — headless event-driven competing-risks core engine
+- `ewingGIS` — ecological spatial layer (`sf`, offline landscape bundles, Isle Royale predator-prey)
+- `ewingApp` — interactive Shiny platforms, concept explorers, and Shinylive WebAssembly demos
+
+we need a lightweight coordination layer that:
+
+1. Tracks compatible versions, CI status, and the R ↔ Python parity contract across software repos without duplicating code or relying on fragile `git submodules`.
+2. Keeps software engineering workflows cleanly separated from long-form scholarly writing (`BlandEwing`, `SystemsEthology`, and future manuscripts/presentations).
+
+---
+
+## 2. Thin Code Metarepo (`ewing_meta`) — Phase 4B, Step 4
+
+### Architecture
+
+```mermaid
+flowchart TB
+    meta["ewing_meta (Thin Code Metarepo)"]
+    meta -. "repos.yml + reusable CI + parity contract" .-> core["ewing (R Core)"]
+    meta -.-> gis["ewingGIS (R Spatial)"]
+    meta -.-> app["ewingApp (R Shiny/Shinylive)"]
+    meta -.-> py["ewing-py (Future Python Port)"]
+    ws["byandell-envsys/watershed (External Producer)"] -. "offline site bundles" .-> gis
+    gis --> core
+    app --> core
+    app -. optional .-> gis
+```
+
+### What Lives in `ewing_meta` (Keep It Thin)
+
+1. **`repos.yml` Manifest**: Canonical registry of all code repos, dependency order (`ewing` → `ewingGIS` → `ewingApp`; `ewing-py`), current release tags, and compatibility matrix.
+2. **Cross-Language Parity Contract & Golden Fixtures (`parity/`)**:
+   - Canonical copy of `parity-contract.qmd` and portable CSV/JSON fixtures (`parity_tricoord.csv`, `parity_competing_risks_deterministic.csv`, `parity_thermal_spline.csv`, `parity_ensemble_stats.csv`, `parity_manifest.json`) so both R (`ewing`) and Python (`ewing-py`) CI pull the exact same reference contract.
+3. **Reusable GitHub Actions Workflows (`.github/workflows/`)**:
+   - `r-cmd-check.yml`, `pkgdown-quarto.yml`, `parity-check.yml` invoked via `workflow_call` from each sibling repo.
+   - Optional `repository_dispatch` trigger so a new tag on `ewing` automatically runs downstream compatibility checks on `ewingGIS` and `ewingApp`.
+4. **Unified Software Portal (`_quarto.yml` → GitHub Pages)**:
+   - Top-level landing page, conceptual documentation (`concepts/`), cross-package guides (`guides/`), and links to each package's `reference/` (`ewing`, `ewingGIS`, `ewingApp`, and future `quartodoc` Python API) plus live Shinylive demos.
+
+### What Does *Not* Live in `ewing_meta`
+
+- No duplicated R or Python source code.
+- No `git submodules` (coordination happens via `repos.yml`, tagged releases, and `Remotes:` / `pyproject.toml`).
+
+---
+
+## 3. Separate Writing Metarepo (`syseth_writing` / `syseth_docs`)
+
+### Why Separate Code and Writing Metarepos?
+
+Separating `ewing_meta` (code) from a writing metarepo (`syseth_writing` or `syseth_docs`) is strongly recommended:
+
+| Dimension | Code Metarepo (`ewing_meta`) | Writing Metarepo (`syseth_writing` / `syseth_docs`) |
+| :--- | :--- | :--- |
+| **Repos Coordinated** | `ewing`, `ewingGIS`, `ewingApp`, future `ewing-py` | `BlandEwing`, `SystemsEthology`, Peterson (1977) notes, future manuscripts & slide decks |
+| **Toolchain & CI** | R (`R CMD check`, `testthat`, `pkgdown`), Python (`pytest`, `quartodoc`), WebAssembly/Shinylive | Quarto Books/Manuscripts, LaTeX/PDF, RevealJS slides, BibTeX/CSL, link checks |
+| **Collaborators & Cadence** | Software engineers, modelers, frequent PRs/CI runs | Co-authors, ecologists, historians, slower editorial milestones |
+| **Cross-Linkage** | Publishes tagged releases, DOIs, and stable Shinylive demo URLs | Cites pinned software releases/DOIs and embeds/links stable demo URLs without coupling builds to unreleased code commits |
+
+### What Lives in the Writing Metarepo
+
+1. **Shared Bibliography & Citation Styles**: Canonical `references.bib` (Ewing et al., Peterson 1977, ecological competing-risks literature) and `.csl` files.
+2. **Shared Quarto/RevealJS Styling**: Common `custom.scss`, cover templates, and authoring conventions across `BlandEwing`, `SystemsEthology`, and future works.
+3. **Reading Roadmap & Cross-Work Index**: A lightweight Quarto hub connecting biography (`BlandEwing`), monograph (`SystemsEthology`), case studies, and interactive software demos (`ewing_meta`).
+
+### Optional Organization Hub (`byandell-syseth.github.io`)
+
+A minimal GitHub organization landing page at `https://byandell-syseth.github.io/` can serve as the two-track front door:
+
+- **Software & Interactive Models** → `ewing_meta` (`ewing`, `ewingGIS`, `ewingApp`, future Python port)
+- **Scholarship & Historical Archive** → `syseth_writing` (`BlandEwing`, `SystemsEthology`, case studies)
+
+---
+
+## 4. Open Questions Before Executing
+
+1. **Code metarepo name**: Confirm `ewing_meta` (or prefer `syseth_code`).
+2. **Writing metarepo name**: Confirm whether to create a separate writing metarepo now and choose a name (`syseth_writing`, `syseth_docs`, or `byandell-syseth.github.io` org hub).
+3. **Portal home**: Should the unified Quarto site (`concepts/`, `guides/`, `demos/`) move into `ewing_meta` once created, or stay hosted from `ewing` with `ewing_meta` linking to each repo's own Pages site?

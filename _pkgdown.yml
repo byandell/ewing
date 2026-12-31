@@ -29,7 +29,7 @@ navbar:
 
 reference:
   - title: "Simulation Engine & Event Queue"
-    desc: "Core event-driven competing-risks engine, leftist-tree queue inspection, and site loaders."
+    desc: "Core event-driven competing-risks engine, leftist-tree queue inspection, and dataset discovery."
     contents:
       - init_simulation
       - init_population
@@ -39,9 +39,11 @@ reference:
       - event_future
       - future_meanvalue
       - read_count
+      - default_choices
+      - discover_dataset_tables
       - get_site_cache_file
   - title: "Spatial Geometry & Substrates"
-    desc: "Triangular/hexagonal substrates, topology builders, and offline spatial habitat overlays."
+    desc: "Triangular/hexagonal substrates, coordinate algebra, and topology builders."
     contents:
       - tricoord
       - sierpinski
@@ -51,7 +53,6 @@ reference:
       - get_substrate_grid
       - ewing_substrate
       - create_hex_overlay
-      - habitat
   - title: "Thermal Regimes & Datasets"
     desc: "Degree-day thermal splines and bundled organism/substrate configuration tables."
     contents:
@@ -65,11 +66,9 @@ reference:
       - substrate.host
       - redscale
       - simdata
-  - title: "Ecosystem Simulations & Analysis"
-    desc: "Multi-landscape spatial simulations, discrete summaries, age-class tallies, envelopes, and ggplot2 visualizers."
+  - title: "Analysis, Diagnostics & Static Plots"
+    desc: "Discrete summaries, age-class tallies, global rank envelopes, extinction diagnostics, and ggplot2 visualizers."
     contents:
-      - ecosystem_sim
-      - isle_royale_sim
       - ewing_discrete
       - ewing_ageclass
       - ewing_envelope
@@ -80,36 +79,10 @@ reference:
       - ggplot_current
       - ggplot_ewing_envelope
       - ggplot_ewing_envelopes
-  - title: "Flagship Shiny Platforms & Concept Explorers"
-    desc: "Primary interactive simulation platforms and focused concept explorer apps."
+  - title: "Internal Companion-Package Accessors"
+    desc: "Low-level helpers exported for companion packages (ewingGIS and ewingApp)."
     contents:
-      - sysethol_app
-      - ecosystem_app
-      - isle_royale_app
-      - triangle_app
-      - hexmove_app
-      - temp_app
-      - five_plot_app
-      - five_show_app
-      - fivetime_app
-  - title: "Shared Shiny Modules & Controls"
-    desc: "Reusable Shiny modules for step controls, age-class/envelope/substrate plots, data tables, and downloads."
-    contents:
-      - step_size_slider
-      - scale_mode_input
-      - dist_plot_app
-      - env_plot_app
-      - substrate_app
-      - input_app
-      - download_app
-      - sim_app
-      - init_app
-      - init_par_app
-      - future_app
-  - title: "Legacy & Archived Apps (Developer Reference)"
-    desc: "Deprecated earlier app prototypes retained for developer reference and historical UI patterns."
-    contents:
-      - origEwingApp
-      - ewingApp
-      - multApp
-      - simpleServer
+      - ewing_internal
+      - check_suggested
+      - plot_null
+      - summary_simobj

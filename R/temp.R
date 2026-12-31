@@ -205,6 +205,8 @@ show_temp <- function( community )
   cat( "Run temp.design() to adjust temperature range\n" )
 }
 ##########################################################################################
+#' @rdname ewing_internal
+#' @export
 active_temp <- function( community,
                        lo.hour = min( get_temp( community, "DegreeDay", "knots" ) ),
                        hi.hour = max( get_temp( community, "DegreeDay", "knots" ) ),

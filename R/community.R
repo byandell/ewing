@@ -1,6 +1,8 @@
 #' @importFrom stringr str_detect str_remove
 #' @importFrom readxl excel_sheets
 #' @importFrom tools file_ext
+#' @rdname ewing_internal
+#' @export
 get_organisms <- function(datafile = "") {
   org <- list(species = c("host", "parasite"), substrates = "substrate")
   if(datafile != "") {
@@ -19,6 +21,8 @@ get_organisms <- function(datafile = "") {
   org
 }
 ###########################################################################################
+#' @rdname ewing_internal
+#' @export
 get_species <- function( community, species ) {
   if (inherits(community, "ecosystem_sim") || inherits(community, "isle_royale_sim")) {
     spp_names <- if (!is.null(community$pop) && length(community$pop) > 0) {

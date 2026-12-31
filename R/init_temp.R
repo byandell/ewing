@@ -93,6 +93,8 @@ init_temp <- function( community, lo.hour = 0, hi.hour = get_temp( community, "U
               messages = messages)
 }
 ###########################################################################################
+#' @rdname ewing_internal
+#' @export
 get_temp <- function( community, element, sub )
 {
   tempelem <- community$temp[[element]]
@@ -101,6 +103,8 @@ get_temp <- function( community, element, sub )
   tempelem
 }
 ###########################################################################################
+#' @rdname ewing_internal
+#' @export
 set_temp <- function( community, element, value )
 {
   community$temp[[element]] <- value

@@ -14,17 +14,11 @@ URL: https://byandell-syseth.github.io/ewing/,
 BugReports: https://github.com/byandell-syseth/ewing/issues
 Encoding: UTF-8
 Suggests: 
-    bslib,
-    DT,
     GET,
     knitr,
     rmarkdown,
     sf,
-    shiny,
-    testthat (>= 3.0.0),
-    watershed
-Remotes:
-    byandell-envsys/watershed
+    testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Depends: 
     R (>= 4.1.0)

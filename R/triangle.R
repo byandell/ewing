@@ -138,6 +138,8 @@ car2tri <- function( xy, xmult = ( 2 + sq3 ) / 4, ymult = ( 3 + 2 * sq3 ) / 12,
 ###########################################################################################
 tri2car_abc <- function(aa, bb, cc = -(aa + bb))
   tri2car(rbind(aa, bb, cc))
+#' @rdname ewing_internal
+#' @export
 tri2car <- function(tri, xmult = 2 / ( 2 + sq3 ), ymult = 6 / ( 3 + 2 * sq3 ),
   sq3 = sqrt( 3 ))
 {

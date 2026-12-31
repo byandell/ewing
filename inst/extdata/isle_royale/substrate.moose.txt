@@ -1,2 +1,0 @@
-	substrate	side	init	find	move	substrate
-substrate	substrate	NA	1	1	1	1

@@ -61,6 +61,7 @@ website:
           href: devel/logs/index.qmd
           collapsed: true
           contents:
+            - devel/logs/metarepo.qmd
             - devel/logs/case.qmd
             - devel/logs/review.qmd
             - devel/logs/reorg.qmd

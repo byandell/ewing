@@ -7,7 +7,8 @@
 #'   or an explicit folder path. Defaults to `"default"`.
 #' @return Character vector of dataset table names with `"organism.features"` as the first element if present.
 #' @export
-#' @rdname input_app
+#' @name default_choices
+#' @rdname default_choices
 default_choices <- function(ecosystem = "default") {
   pkg_dir <- ""
   
@@ -15,7 +16,13 @@ default_choices <- function(ecosystem = "default") {
     if (dir.exists(ecosystem)) {
       pkg_dir <- ecosystem
     } else {
-      pkg_dir <- system.file(file.path("extdata", ecosystem), package = "ewing")
+      for (pkg in c("ewing", "ewingGIS")) {
+        cand <- system.file(file.path("extdata", ecosystem), package = pkg)
+        if (cand != "" && dir.exists(cand)) {
+          pkg_dir <- cand
+          break
+        }
+      }
       if (pkg_dir == "" || !dir.exists(pkg_dir)) {
         pkg_dir <- file.path("inst", "extdata", ecosystem)
       }
@@ -53,28 +60,30 @@ default_choices <- function(ecosystem = "default") {
 }
 
 #' @export
-#' @rdname input_app
+#' @rdname default_choices
 default_choice <- function(ecosystem = "default") {
   default_choices(ecosystem = ecosystem)
 }
 
 #' Discover Available Ecosystems
 #'
-#' Scans the package `extdata/` directory and optional extra directories for available ecosystem folders.
+#' Scans the package `extdata/` directories (`ewing` and optional `ewingGIS`)
+#' and optional extra directories for available ecosystem folders.
 #'
 #' @param extra_dirs Optional character vector of extra directory paths to scan.
 #' @return Character vector of available ecosystem directory names.
 #' @export
-#' @rdname input_app
+#' @rdname default_choices
 available_ecosystems <- function(extra_dirs = character(0)) {
-  pkg_dir <- system.file("extdata", package = "ewing")
-  if (pkg_dir == "" || !dir.exists(pkg_dir)) {
-    pkg_dir <- file.path("inst", "extdata")
-  }
-  
   dirs <- character(0)
-  if (dir.exists(pkg_dir)) {
-    dirs <- list.dirs(pkg_dir, full.names = FALSE, recursive = FALSE)
+  for (pkg in c("ewing", "ewingGIS")) {
+    pkg_dir <- system.file("extdata", package = pkg)
+    if (pkg_dir != "" && dir.exists(pkg_dir)) {
+      dirs <- c(dirs, list.dirs(pkg_dir, full.names = FALSE, recursive = FALSE))
+    }
+  }
+  if (dir.exists(file.path("inst", "extdata"))) {
+    dirs <- c(dirs, list.dirs(file.path("inst", "extdata"), full.names = FALSE, recursive = FALSE))
   }
   
   if (length(extra_dirs) > 0) {
@@ -97,4 +106,29 @@ available_ecosystems <- function(extra_dirs = character(0)) {
   }
   
   dirs
+}
+
+#' Resolve Cached Site Datasets
+#'
+#' Resolves file paths for pre-computed site datasets under `extdata/[site]`,
+#' checking installed packages (`ewingGIS`, `ewing`) and local `inst/extdata/[site]`.
+#'
+#' @param filename File name string (e.g. `"isle_royale_layer.rds"`).
+#' @param site Target site/landscape directory name under `extdata/` (default: `"isle_royale"`).
+#' @param packages Character vector of package names to search (default: `c("ewingGIS", "ewing")`).
+#' @return Path to target cached dataset file.
+#' @export
+#' @name get_site_cache_file
+#' @rdname get_site_cache_file
+get_site_cache_file <- function(filename, site = "isle_royale", packages = c("ewingGIS", "ewing")) {
+  for (pkg in packages) {
+    pkg_dir <- system.file(file.path("extdata", site), package = pkg)
+    if (pkg_dir != "") {
+      fp <- if (filename == "") pkg_dir else file.path(pkg_dir, filename)
+      if (file.exists(fp) || dir.exists(fp)) return(fp)
+    }
+  }
+  dev_fp <- if (filename == "") file.path("inst", "extdata", site) else file.path("inst", "extdata", site, filename)
+  if (file.exists(dev_fp) || dir.exists(dev_fp)) return(dev_fp)
+  dev_fp
 }

@@ -27,9 +27,9 @@ render_standalone_app <- function(app_name, height = 800) {
   cat('.ewing_pkg <- "ewing"\n\n')
   
   # Locate R and data directories robustly regardless of current working directory
-  r_dir <- if (dir.exists("R")) "R" else if (dir.exists("../R")) "../R" else file.path("..", "..", "R")
+  r_dirs <- Filter(dir.exists, c("R", "../R", "../../R", "../ewingApp/R", "../../ewingApp/R", "../ewingGIS/R", "../../ewingGIS/R"))
   default_dir <- if (dir.exists("inst/extdata/default")) "inst/extdata/default" else if (dir.exists("../inst/extdata/default")) "../inst/extdata/default" else file.path("..", "..", "inst", "extdata", "default")
-  ir_dir <- if (dir.exists("inst/extdata/isle_royale")) "inst/extdata/isle_royale" else if (dir.exists("../inst/extdata/isle_royale")) "../inst/extdata/isle_royale" else file.path("..", "..", "inst", "extdata", "isle_royale")
+  ir_dir <- { cands <- c(system.file("extdata/isle_royale", package = "ewingGIS"), "../ewingGIS/inst/extdata/isle_royale", "../../ewingGIS/inst/extdata/isle_royale", "inst/extdata/isle_royale"); cands <- cands[nzchar(cands) & dir.exists(cands)]; if (length(cands)) cands[1] else "" }
   
   # Auto-include default data tables for apps that require simulation datasets
   if (app_name %in% c("sysethol_app", "hexmove_app", "temp_app")) {
@@ -123,7 +123,7 @@ render_standalone_app <- function(app_name, height = 800) {
   
   # Read and output each required R source file (stripping roxygen lines)
   for (f in app_files) {
-    fp <- file.path(r_dir, f)
+    fp <- { cands <- file.path(r_dirs, f); cands <- cands[file.exists(cands)]; if (length(cands)) cands[1] else "" }
     if (file.exists(fp)) {
       lines <- readLines(fp, warn = FALSE)
       lines <- lines[!grepl("^\\s*#'", lines)]

@@ -8,6 +8,7 @@
 #' @return Invisibly returns `TRUE` if all packages are installed; otherwise
 #'   throws an informative error.
 #' @keywords internal
+#' @export
 check_suggested <- function(pkgs, caller = NULL) {
   missing_pkgs <- pkgs[!vapply(pkgs, requireNamespace, logical(1L), quietly = TRUE)]
   if (length(missing_pkgs) > 0L) {
