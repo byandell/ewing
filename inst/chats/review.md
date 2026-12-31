@@ -22,7 +22,7 @@
 ## 2. Critical Findings (P0 / P1 — Fix Before Shipping or Splitting)
 
 ### P0-1. Clock-Unit Bug in `peek_event_queue()` & `step_simulation()` *(Engineering + Ecology — **Resolved Dec 31, 2026**)*
-- **Where**: [R/step_simulation.R](../../../R/step_simulation.R) vs. [R/future.events.R](../../../R/future.events.R) & [R/initCount.R](../../../R/initCount.R#L53).
+- **Where**: [R/step_simulation.R](../../R/step_simulation.R) vs. [R/future.events.R](../../R/future.events.R) & [R/initCount.R](../../R/initCount.R#L53).
 - **The Defect**: In `future.events()`, species with different physiological clocks (e.g., `host` in degree-days `DD` vs. `parasite` in clock hours `hr`) are converted to a **common calendar timeline** via `getTime(community, species, species.time)` before computing `mintime` and choosing `species.now`. However, `peek_event_queue()` sorts raw `mat["time", ]` directly across species without calling `getTime()`.
 - **Impact**:
   1. `peek_event_queue()` can display the wrong species/individual at the top of the queue whenever species use different thermal units.
@@ -30,7 +30,7 @@
 - **Fix**: Convert per-species times using `getTime(community, sp, times)` (returning both `species_time` and common `calendar_time`, sorted by `calendar_time`), and capture the *actual* executed event directly from an internal single-step kernel shared with `future.events()`.
 
 ### P0-2. `run_ecosystem_sim()` Bypasses the Competing-Risks Engine & Teleports Individuals *(Ecology + Engineering — **Resolved Dec 31, 2026**)*
-- **Where**: [R/ecosystem_sim.R](../../../R/ecosystem_sim.R#L167-L260) and [R/ecosystemApp.R](../../../R/ecosystemApp.R).
+- **Where**: [R/ecosystem_sim.R](../../R/ecosystem_sim.R#L167-L260) and [R/ecosystemApp.R](../../R/ecosystemApp.R).
 - **The Defect**:
   1. `init_ecosystem_sim()` loads `future.moose.txt`, `future.wolf.txt`, and `moose.wolf.txt` into `community`, **and then `run_ecosystem_sim()` never calls `future.events()` on `community`**. Instead, it runs a separate hardcoded discrete-time loop (`runif < 0.002`, `runif < 0.0003`, `runif < 0.0012`) that ignores the input tables displayed in the app's own **Input Data** tab.
   2. **Ecological flaw**: `move_pop()` relocates moving individuals via `sample(seq_len(n_hex), prob = habitat_score)`, causing moose and wolves to **teleport globally** across Isle Royale in a single step rather than dispersing to adjacent hex neighbors (violating local movement, home-range, and predator-prey encounter ecology).
@@ -42,7 +42,7 @@
 ## 3. Software Engineering Critique (P1 / P2)
 
 ### P1-1. `step_simulation()` Loop Overhead & Snapshot Bloat *(**Resolved Dec 31, 2026**)*
-- **Where**: [R/step_simulation.R](../../../R/step_simulation.R#L131-L144).
+- **Where**: [R/step_simulation.R](../../R/step_simulation.R#L131-L144).
 - **Issue**: When `trace = TRUE`, `step_simulation()` calls `future.events(..., nstep = 1L, refresh = 1L)` inside an R `for` loop. Each step re-runs `initCount()`, `init.timing()`, `fini.timing()`, `setEvents("final")`, and appends a full `ewing_snapshot()` to `community$plot`. That is fine for `n = 1..20`, but scales poorly for larger traces and inflates `community$plot` memory.
 - **Recommendation**: Extract a lightweight internal `step_one_event(community, species)` kernel called by both `future.events()` and `step_simulation()`, recording trace rows in-memory without re-initializing counters/timings per step.
 
@@ -57,7 +57,7 @@
 - `demos/shinylive_helpers.R` bundles 48+ raw `R/*.R` files via text concatenation into every `{shinylive-r}` block—fragile against function ordering or missing helper files (as seen when `utils_deps.R` and `scale_mode_module.R` had to be manually appended). A small automated test verifying that every `render_standalone_app()` output parses and evaluates cleanly in a fresh R environment would prevent silent WebR regressions.
 
 ### P2-1. Cross-Language Parity Fixtures Are R-RNG-Bound *(**Resolved Dec 31, 2026** — added RNG-free deterministic competing-risks & thermal-spline fixtures plus a 40-run RNG-independent stochastic ensemble fixture `parity_ensemble_stats.csv` verified within $\pm 4\,\text{SE}$)*
-- **Where**: [tests/testthat/fixtures/parity_trace_seed42.csv](../../../tests/testthat/fixtures/parity_trace_seed42.csv) and [devel/parity-contract.qmd](../../../devel/parity-contract.qmd).
+- **Where**: [tests/testthat/fixtures/parity_trace_seed42.csv](../../tests/testthat/fixtures/parity_trace_seed42.csv) and [devel/parity-contract.qmd](../../devel/parity-contract.qmd).
 - **Issue**: `parity_tricoord.csv` is genuinely cross-language, but `parity_queue_seed42.csv` and `parity_trace_seed42.csv` depend on R's Mersenne-Twister stream. A Python port using NumPy PCG64 cannot match them row-for-row.
 - **Recommendation**: Add a **deterministic uniform-replay** fixture (or a small **statistical ensemble parity test**, e.g., verifying mean/SD stage trajectories over 100 runs agree within Monte Carlo error) alongside the schema check.
 
@@ -66,7 +66,7 @@
 ## 4. Population Ecology Critique (P1 / P2)
 
 ### P1-4. Mathematical Specification of Competing Risks & Thermal Clocks Is Too High-Level *(**Resolved Dec 31, 2026**)*
-- **Where**: [concepts/competing-risks.qmd](../../../concepts/competing-risks.qmd) and [concepts/geometry-thermal.qmd](../../../concepts/geometry-thermal.qmd).
+- **Where**: [concepts/competing-risks.qmd](../../concepts/competing-risks.qmd) and [concepts/geometry-thermal.qmd](../../concepts/geometry-thermal.qmd).
 - **Issue**: An ecologist reading the new `Concepts` section gets a clear narrative overview, but cannot see the actual **mathematical model**:
   - What probability distribution generates stage waiting times? (How do the 5-parameter spline quantiles in `five.plot`/`five.show` map uniform draws to waiting times, and how do competing hazards combine?)
   - How does `event.attack` model functional response (Holling Type I/II/III? Local substrate density vs. global search?), host-stage susceptibility, and sex allocation?
@@ -74,7 +74,7 @@
 - **Recommendation**: Add concise mathematical equations (2–3 display blocks) and a concrete worked table excerpt from `future.host.txt` / `future.parasite.txt` to `concepts/competing-risks.qmd`.
 
 ### P2-2. Microscope Mode Lacks Visual Spatial Spotlight *(**Resolved Dec 31, 2026** — added `spotlightBannerOutput/Server` directly above the Substrate Plot tab in `sysetholApp` and `ecosystemApp`)*
-- **Where**: [R/scale_mode_module.R](../../../R/scale_mode_module.R) and [R/sysetholApp.R](../../../R/sysetholApp.R).
+- **Where**: [R/scale_mode_module.R](../../R/scale_mode_module.R) and [R/sysetholApp.R](../../R/sysetholApp.R).
 - **Issue**: The plan promised a **Spatial Spotlight** (dimming background individuals and highlighting the acting individual and its movement vector on the substrate plot). Currently, Microscope Mode shows the event in a separate **Event Inspector** tab rather than alongside/overlaid on the **Substrate Plots** tab—forcing the ecologist to flip tabs to connect *which event fired* with *where it happened in space*.
 - **Recommendation**: Show the 1-line **Last Event** banner above the Substrate Plot in Microscope Mode and highlight the active substrate patch (e.g., bold border or accent color) directly on the spatial plot.
 

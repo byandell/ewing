@@ -7,7 +7,7 @@
 
 ## 1. Empirical Inventory of Current Naming Styles (Pre-Rename)
 
-An automated AST audit of all 80 files in `R/` identified **290 top-level objects** (**286 functions** + **4 exported non-function objects**), with **156 `export(...)`** and **16 `S3method(...)`** entries in [NAMESPACE](../../../NAMESPACE):
+An automated AST audit of all 80 files in `R/` identified **290 top-level objects** (**286 functions** + **4 exported non-function objects**), with **156 `export(...)`** and **16 `S3method(...)`** entries in [NAMESPACE](../../NAMESPACE):
 
 | Naming Style | Exported Functions | Internal Functions | Registered S3 Methods | Total | Notes |
 | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -29,7 +29,7 @@ An automated AST audit of all 80 files in `R/` identified **290 top-level object
 
 ### A. True S3 Methods — Keep `generic.class` (18 total)
 
-All 16 registered `S3method()` entries in [NAMESPACE](../../../NAMESPACE) **must retain their dots** so R's `UseMethod()` dispatch continues to work:
+All 16 registered `S3method()` entries in [NAMESPACE](../../NAMESPACE) **must retain their dots** so R's `UseMethod()` dispatch continues to work:
 
 - **Arithmetic & combine**: `` `+.tricoord` ``, `` `-.tricoord` ``, `c.ewing`
 - **Base `plot` / `print` / `summary`**: `plot.ewing`, `plot.ecosystem_sim`, `plot.isle_royale_sim`, `print.ewing_envelopes`, `summary.ewing_discrete`, `summary.ewing_envelopes`
@@ -37,15 +37,15 @@ All 16 registered `S3method()` entries in [NAMESPACE](../../../NAMESPACE) **must
 
 ### B. Mis-Exported S3 Methods — Keep Names, Fix `NAMESPACE` (2 functions)
 
-In [R/summary_ewing.R](../../../R/summary_ewing.R), `summary.ewing` and `print.summary.ewing` previously used `@export summary.ewing` and `@export print.summary.ewing`, causing `roxygen2` to emit `export(...)` instead of `S3method(...)`.
+In [R/summary_ewing.R](../../R/summary_ewing.R), `summary.ewing` and `print.summary.ewing` previously used `@export summary.ewing` and `@export print.summary.ewing`, causing `roxygen2` to emit `export(...)` instead of `S3method(...)`.
 
 - **Action**: Keep `summary.ewing` and `print.summary.ewing`, change tags to plain `@export` with `@method summary ewing` / `@method print summary.ewing`, and regenerate `NAMESPACE`.
 
 ### C. Misleading `.default` Non-S3 Functions — Rename (2 functions)
 
-In [R/triangle.R](../../../R/triangle.R), `car2tri.default(x, y)` and `tri2car.default(aa, bb, cc)` looked like S3 `.default` methods, but neither `car2tri()` nor `tri2car()` calls `UseMethod()`.
+In [R/triangle.R](../../R/triangle.R), `car2tri.default(x, y)` and `tri2car.default(aa, bb, cc)` looked like S3 `.default` methods, but neither `car2tri()` nor `tri2car()` calls `UseMethod()`.
 
-- **Action**: Renamed to `car2tri_xy()` and `tri2car_abc()` (updating [R/sierpinski.R](../../../R/sierpinski.R)).
+- **Action**: Renamed to `car2tri_xy()` and `tri2car_abc()` (updating [R/sierpinski.R](../../R/sierpinski.R)).
 
 ---
 
@@ -55,16 +55,16 @@ In [R/triangle.R](../../../R/triangle.R), `car2tri.default(x, y)` and `tri2car.d
 
 | Conflicting Pair | Source File | Naive `snake_case` | Resolution |
 | :--- | :--- | :--- | :--- |
-| `IsleRoyaleApp` (PascalCase) vs. `isleRoyaleApp` (camelCase), plus `Input`/`Output`/`Server` | [R/isle_royale_app.R](../../../R/isle_royale_app.R) | `isle_royale_app` (and `_input`, `_output`, `_server`) | Canonicalized on `isle_royale_app()` / `isle_royale_{input,output,server}()`; removed duplicate `isleRoyale*` aliases. |
-| `getOffspring` (camelCase) vs. `get.offspring` (dot.case) | [R/offspring.R](../../../R/offspring.R) | `get_offspring` | Different semantics: renamed `getOffspring` → **`get_org_offspring()`** (species-level lookup) and `get.offspring` → **`has_individual_offspring()`** (individual `> 0` check). |
+| `IsleRoyaleApp` (PascalCase) vs. `isleRoyaleApp` (camelCase), plus `Input`/`Output`/`Server` | [R/isle_royale_app.R](../../R/isle_royale_app.R) | `isle_royale_app` (and `_input`, `_output`, `_server`) | Canonicalized on `isle_royale_app()` / `isle_royale_{input,output,server}()`; removed duplicate `isleRoyale*` aliases. |
+| `getOffspring` (camelCase) vs. `get.offspring` (dot.case) | [R/offspring.R](../../R/offspring.R) | `get_offspring` | Different semantics: renamed `getOffspring` → **`get_org_offspring()`** (species-level lookup) and `get.offspring` → **`has_individual_offspring()`** (individual `> 0` check). |
 
 ### B. Semantic Near-Collisions Clarified (Internal Helpers)
 
 | Legacy Pair | New Clear Names | Reason |
 | :--- | :--- | :--- |
-| `getOrgAlive` vs. `get.alive` ([R/org.R](../../../R/org.R)) | `get_org_alive` vs. `get_alive_on_substrate` | `get.alive` filters alive individuals on a specific substrate. |
-| `getOrgInteract` vs. `get.interact` ([R/org.R](../../../R/org.R)) | `get_org_interact` vs. `get_host_interact` | `get.interact` looks up interaction weights for specific available host IDs. |
-| `getOrgFuture` ([R/org.R](../../../R/org.R)) vs. `get.future` ([R/future.R](../../../R/future.R)) | `get_org_future` vs. `sample_future_events` | `getOrgFuture` reads the static `Future` table; `get.future` samples competing-risk waiting times. |
+| `getOrgAlive` vs. `get.alive` ([R/org.R](../../R/org.R)) | `get_org_alive` vs. `get_alive_on_substrate` | `get.alive` filters alive individuals on a specific substrate. |
+| `getOrgInteract` vs. `get.interact` ([R/org.R](../../R/org.R)) | `get_org_interact` vs. `get_host_interact` | `get.interact` looks up interaction weights for specific available host IDs. |
+| `getOrgFuture` ([R/org.R](../../R/org.R)) vs. `get.future` ([R/future.R](../../R/future.R)) | `get_org_future` vs. `sample_future_events` | `getOrgFuture` reads the static `Future` table; `get.future` samples competing-risk waiting times. |
 
 ### C. External Package Collisions
 
@@ -74,7 +74,7 @@ Checked against `base`, `stats`, `utils`, `graphics`, `grDevices`, `methods`, an
 
 ## 4. Dynamic Dispatch & Parity Traps
 
-- Replaced runtime `get(paste("event", ..., sep = "."))` and `get(paste("host", ..., sep = "."))` in [R/future_events.R](../../../R/future_events.R) and [R/event.R](../../../R/event.R) with explicit `dispatch_event_handler()` and `dispatch_host_handler()` `switch()` helpers.
+- Replaced runtime `get(paste("event", ..., sep = "."))` and `get(paste("host", ..., sep = "."))` in [R/future_events.R](../../R/future_events.R) and [R/event.R](../../R/event.R) with explicit `dispatch_event_handler()` and `dispatch_host_handler()` `switch()` helpers.
 - Preserved all R ↔ Python parity data contracts (`inst/extdata/*/*.txt` filenames, event/parasite tokens `"attack"`, `"birth"`, `"ecto"`, `"endo"`, `data/` datasets `redscale`/`simdata`, and S3 class names).
 
 ---
@@ -123,7 +123,7 @@ Renamed across `community.R`, `sim.R`, `org.R`, `event.R`, `future.R`, `move.R`,
 
 All 5 phases executed cleanly:
 
-- **Phase 1 (S3 & Dispatch Hygiene)**: Fixed `summary.ewing` and `print.summary.ewing` to proper `S3method()` exports in [NAMESPACE](../../../NAMESPACE); renamed `car2tri.default`/`tri2car.default` → `car2tri_xy`/`tri2car_abc` ([R/triangle.R](../../../R/triangle.R), [R/sierpinski.R](../../../R/sierpinski.R)); replaced runtime `get(paste(..., sep = "."))` lookups in [R/future_events.R](../../../R/future_events.R) and [R/event.R](../../../R/event.R) with explicit `dispatch_event_handler()` and `dispatch_host_handler()` `switch()` helpers.
+- **Phase 1 (S3 & Dispatch Hygiene)**: Fixed `summary.ewing` and `print.summary.ewing` to proper `S3method()` exports in [NAMESPACE](../../NAMESPACE); renamed `car2tri.default`/`tri2car.default` → `car2tri_xy`/`tri2car_abc` ([R/triangle.R](../../R/triangle.R), [R/sierpinski.R](../../R/sierpinski.R)); replaced runtime `get(paste(..., sep = "."))` lookups in [R/future_events.R](../../R/future_events.R) and [R/event.R](../../R/event.R) with explicit `dispatch_event_handler()` and `dispatch_host_handler()` `switch()` helpers.
 - **Phase 2 (Internal Functions)**: Renamed all 102 remaining internal `dot.case`, `camelCase`, and `mixed` functions across `R/` and `tests/` (549 AST-exact replacements), resolving the `getOffspring`/`get.offspring` collision → `get_org_offspring()` / `has_individual_offspring()` and applying semantic clarifications (`get_alive_on_substrate`, `get_host_interact`, `sample_future_events`).
 - **Phases 3–4 (Exported Core & Active Shiny API)**: Renamed all 10 exported core/thermal/analysis functions and 75 active Shiny app/module functions to `snake_case` (273 AST replacements + 118 roxygen lines + 92 doc/demo/`_pkgdown.yml` lines), removed duplicate `isleRoyale*` aliases in favor of `isle_royale_*`, and preserved the 16 retired legacy developer-reference apps.
 - **Phase 5 (`R/*.R` Filenames)**: Normalized all 42 non-`snake_case` `.R` filenames in `R/` to lowercase `snake_case` in lockstep with `demos/shinylive_helpers.R`.
@@ -133,4 +133,4 @@ All 5 phases executed cleanly:
   - **`devtools::check(args = "--no-manual")`**: **0 errors | 0 warnings | 2 notes** (also resolved pre-existing `.Rd` warnings in `five_plot.Rd`, `temp_design.Rd`, and `ggplot_ewing_envelopes.Rd`).
   - **`pkgdown::check_pkgdown()`**: **No problems found**.
   - **`quarto render`**: **21/21 pages** rendered cleanly (including all 7 Shinylive WebAssembly demos).
-  - *(Note: `devtools::check()` cleans `inst/doc/` during vignette building because R reserves `inst/doc/` for built vignettes; restored `inst/doc/` from git and rewrote `inst/doc/chats/case.md` afterward.)*
+  - *(Note: Moved `inst/doc/chats/` → `inst/chats/` because `devtools::check()` cleans `inst/doc/` during vignette building.)*
