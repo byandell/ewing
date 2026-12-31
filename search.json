@@ -103,7 +103,7 @@
     "href": "devel/index.html#verification-checklist",
     "title": "Developer & Architecture Guide",
     "section": "Verification Checklist",
-    "text": "Verification Checklist\ndevtools::document()\ndevtools::test()\npkgdown::check_pkgdown()\n\nR Vector Subsetting Safety: Always use !grepl(\"^\\\\s*#'\", lines) (never !grep(...)) when stripping roxygen comments for WebAssembly/Shinylive bundles.\nHistorical Session Logs: Keep raw design/refactor transcripts in inst/doc/chats/ rather than published documentation pages.",
+    "text": "Verification Checklist\ndevtools::document()\ndevtools::test()\npkgdown::check_pkgdown()\n\nR Vector Subsetting Safety: Always use !grepl(\"^\\\\s*#'\", lines) (never !grep(...)) when stripping roxygen comments for WebAssembly/Shinylive bundles.\nHistorical Session Logs: Keep raw design/refactor transcripts in inst/chats/ rather than published documentation pages.",
     "crumbs": [
       "Developer",
       "Developer & Architecture Guide"
