@@ -13,7 +13,7 @@ This directory houses repository-only case studies, slide decks, and historical 
 - **[Peterson (1977) Summary Deck](peterson/peterson-1977.qmd)**: Concise Quarto RevealJS summary of Peterson (1977), *Wolf Ecology and Prey Relationships on Isle Royale*.
 
 ## Historical Chat & Refactor Logs (`inst/chats/`)
-Topic-scoped prompt and decision logs kept outside `inst/doc/` (so `devtools::check()` does not clean them) and outside the published site:
+Topic-scoped prompt and decision logs kept outside `inst/doc/` (so `devtools::check()` does not clean them) and outside the published site. *(Note: Earlier logs below preserve pre-rename `dot.case`/`camelCase` names as historical record; see [case.md](../chats/case.md) for the Dec 2026 `snake_case` standardization mapping.)*
 - **[case.md](../chats/case.md)**: Tidyverse `snake_case` naming standardization plan and implementation record (Dec 2026).
 - **[reorg.md](../chats/reorg.md)**: Repository reorganization plan and Phases 0–4A implementation summary (Dec 2026).
 - **[review.md](../chats/review.md)**: Independent software-engineering and population-ecology audit of Phases 0–4A (Dec 2026).
