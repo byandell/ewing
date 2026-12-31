@@ -1,0 +1,12 @@
+name: R-CMD-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    uses: byandell-syseth/syseth_code/.github/workflows/reusable-r-check.yml@main
