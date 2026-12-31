@@ -231,8 +231,9 @@ sysetholServer <- function(id, ecosystem = "default") {
     # Compose Dist Plot Module for Age Classes
     distPlotServer("dist_plot", simres = current_sim, x_var = age_ctrls$x_var, total = age_ctrls$total, norm = age_ctrls$norm)
 
-    # Microscope Event Inspector & Telescope Snapshot Scrubber
+    # Microscope Event Inspector, Spatial Spotlight & Telescope Snapshot Scrubber
     eventInspectorServer("event_insp", simres = current_sim)
+    spotlightBannerServer("sub_spotlight", simres = current_sim)
     snapshotScrubberServer("scrubber", simres = current_sim)
     
     # Dynamic Tabs tailored to Scale Mode & nsim
@@ -243,7 +244,10 @@ sysetholServer <- function(id, ecosystem = "default") {
         bslib::navset_tab(
           id = ns("tabset"),
           bslib::nav_panel("Event Inspector", bslib::card(eventInspectorOutput(ns("event_insp")))),
-          bslib::nav_panel("Substrate Plots", bslib::card(substrateOutput(ns("substrate")))),
+          bslib::nav_panel("Substrate Plots", bslib::card(
+            spotlightBannerOutput(ns("sub_spotlight")),
+            substrateOutput(ns("substrate"))
+          )),
           bslib::nav_panel("Age Classes", bslib::card(distPlotOutput(ns("dist_plot")))),
           bslib::nav_panel("Input Data", bslib::card(
             inputAppInput(ns("input_app"), ecosystem = ecosystem),

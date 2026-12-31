@@ -11,6 +11,8 @@
 \alias{get_snapshot}
 \alias{eventInspectorOutput}
 \alias{eventInspectorServer}
+\alias{spotlightBannerOutput}
+\alias{spotlightBannerServer}
 \alias{snapshotScrubberOutput}
 \alias{snapshotScrubberServer}
 \title{Microscope vs. Telescope Simulation Scale Controls & Inspectors}
@@ -32,6 +34,10 @@ get_snapshot(sim, index = 1L)
 eventInspectorOutput(id)
 
 eventInspectorServer(id, simres)
+
+spotlightBannerOutput(id)
+
+spotlightBannerServer(id, simres)
 
 snapshotScrubberOutput(id)
 

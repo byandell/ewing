@@ -23,6 +23,15 @@ envs <- ewing_envelopes(sims)
 ggplot_ewing_envelopes(envs)
 ```
 
+## Extinction & Phase-Plane Diagnostics
+
+Summarize per-species extinction probability and time-to-extinction across an ensemble, or plot host-vs-parasite phase-plane trajectories:
+
+```r
+ewing_extinction(sims)
+ggplot_phase_plane(sims)
+```
+
 ## Interactive Multi-Run Exploration
 
 In [sysetholApp](../demos/sysetholApp.qmd), set **Simulations** to `10`, `20`, `50`, `100`, or `200` to run an ensemble and view the **Envelope Plots** tab alongside age-class distributions.

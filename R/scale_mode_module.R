@@ -188,6 +188,39 @@ eventInspectorServer <- function(id, simres) {
 
 #' @rdname scale_mode_module
 #' @export
+spotlightBannerOutput <- function(id) {
+  ns <- shiny::NS(id)
+  shiny::uiOutput(ns("banner"))
+}
+
+#' @rdname scale_mode_module
+#' @export
+spotlightBannerServer <- function(id, simres) {
+  shiny::moduleServer(id, function(input, output, session) {
+    output$banner <- shiny::renderUI({
+      sim <- if (shiny::is.reactive(simres)) simres() else simres
+      comm <- if (!is.null(sim) && !is.null(sim$pop)) {
+        sim
+      } else if (!is.null(sim) && !is.null(sim$community) && !is.null(sim$community$pop)) {
+        sim$community
+      } else {
+        NULL
+      }
+      if (is.null(comm) || is.null(comm$trace) || nrow(comm$trace) == 0L) {
+        return(NULL)
+      }
+      msg <- format_event_explainer(comm$trace)
+      shiny::div(
+        style = "padding: 6px 10px; margin-bottom: 8px; border-left: 4px solid #0d6efd; background: #f0f6ff; font-size: 0.86rem; border-radius: 3px;",
+        shiny::tags$strong("Spatial Spotlight: "),
+        msg
+      )
+    })
+  })
+}
+
+#' @rdname scale_mode_module
+#' @export
 snapshotScrubberOutput <- function(id) {
   ns <- shiny::NS(id)
   shiny::tagList(

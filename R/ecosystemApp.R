@@ -141,6 +141,7 @@ ecosystemOutput <- function(id, ecosystem = "isle_royale") {
       type = "tabs",
       shiny::tabPanel(
         "Substrate Plot",
+        spotlightBannerOutput(ns("eco_spotlight")),
         shiny::plotOutput(ns("substrate_plot"), height = "650px")
       ),
       shiny::tabPanel(
@@ -187,6 +188,7 @@ ecosystemServer <- function(id, ecosystem = "isle_royale") {
     sub_ctrls <- substrateControlServer("sub_ctrls")
     age_ctrls <- ageClassControlServer("age_ctrls")
     eventInspectorServer("event_insp", simres = sim_state)
+    spotlightBannerServer("eco_spotlight", simres = sim_state)
 
     shiny::observeEvent(input$start_year, {
       yr <- as.numeric(input$start_year)

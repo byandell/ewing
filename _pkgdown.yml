@@ -74,6 +74,7 @@ reference:
       - ewing_ageclass
       - ewing_envelope
       - ewing_snapshot
+      - ewing_extinction
       - summary.ewing
       - ggplot_ewing
       - ggplot_current

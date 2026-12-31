@@ -60,6 +60,7 @@ export(ewing_discrete)
 export(ewing_discrete1)
 export(ewing_envelope)
 export(ewing_envelopes)
+export(ewing_extinction)
 export(ewing_snapshot)
 export(ewing_substrate)
 export(five.plot)
@@ -89,6 +90,7 @@ export(ggplot_ewing_envelope)
 export(ggplot_ewing_envelopes)
 export(ggplot_ewing_substrate)
 export(ggplot_isle_royale_sim)
+export(ggplot_phase_plane)
 export(hexmoveApp)
 export(hexmoveAppInput)
 export(hexmoveAppOutput)
@@ -147,6 +149,8 @@ export(simpleServer)
 export(snapshotScrubberOutput)
 export(snapshotScrubberServer)
 export(snapshot_count)
+export(spotlightBannerOutput)
+export(spotlightBannerServer)
 export(step_simulation)
 export(step_size_choices)
 export(step_size_slider)
@@ -192,6 +196,7 @@ importFrom(ggplot2,
   coord_fixed,
   facet_grid,
   facet_wrap,
+  geom_path,
   geom_point,
   geom_polygon,
   geom_sf,
@@ -249,6 +254,7 @@ importFrom(splines,
 importFrom(stats,
   aggregate,
   coef,
+  median,
   predict,
   qbinom,
   rexp,

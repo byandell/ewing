@@ -73,12 +73,12 @@
   - Are there density-dependent limits (carrying capacity) in the host-parasite model, or can populations explode exponentially when parasites go extinct?
 - **Recommendation**: Add concise mathematical equations (2–3 display blocks) and a concrete worked table excerpt from `future.host.txt` / `future.parasite.txt` to `concepts/competing-risks.qmd`.
 
-### P2-2. Microscope Mode Lacks Visual Spatial Spotlight
+### P2-2. Microscope Mode Lacks Visual Spatial Spotlight *(**Resolved Dec 31, 2026** — added `spotlightBannerOutput/Server` directly above the Substrate Plot tab in `sysetholApp` and `ecosystemApp`)*
 - **Where**: [R/scale_mode_module.R](../../../R/scale_mode_module.R) and [R/sysetholApp.R](../../../R/sysetholApp.R).
 - **Issue**: The plan promised a **Spatial Spotlight** (dimming background individuals and highlighting the acting individual and its movement vector on the substrate plot). Currently, Microscope Mode shows the event in a separate **Event Inspector** tab rather than alongside/overlaid on the **Substrate Plots** tab—forcing the ecologist to flip tabs to connect *which event fired* with *where it happened in space*.
 - **Recommendation**: Show the 1-line **Last Event** banner above the Substrate Plot in Microscope Mode and highlight the active substrate patch (e.g., bold border or accent color) directly on the spatial plot.
 
-### P2-3. Biological Calibration & Uncertainty Diagnostics
+### P2-3. Biological Calibration & Uncertainty Diagnostics *(**Resolved Dec 31, 2026** — added `ewing_extinction()` and `ggplot_phase_plane()` in `R/diagnostics.R`, documented in `guides/ensembles.qmd`, and verified in `test-diagnostics.R`)*
 - In `guides/ensembles.qmd`, `ewing_envelopes()` (`GET` global rank envelopes) is a strong statistical tool for functional trajectories, but ecologists also need summary diagnostics: **extinction probability** over time, **time-to-extinction distributions**, and **phase-plane (host vs. parasite) trajectories** to assess predator-prey cycles vs. boom-bust extinctions.
 
 ---
