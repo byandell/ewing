@@ -10,5 +10,17 @@
       "/demos/fiveShowApp.html",
       "/demos/tempApp.html"
     ]
+  },
+  {
+    "listing": "/devel/logs/index.html",
+    "items": [
+      "/devel/logs/case.html",
+      "/devel/logs/reorg.html",
+      "/devel/logs/review.html",
+      "/devel/logs/docs_redesign.html",
+      "/devel/logs/devel_guide.html",
+      "/devel/logs/hexmap_cleanup.html",
+      "/devel/logs/tech_guide.html"
+    ]
   }
 ]

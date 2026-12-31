@@ -1,5 +1,233 @@
 [
   {
+    "objectID": "devel/logs/tech_guide.html",
+    "href": "devel/logs/tech_guide.html",
+    "title": "Create Technical Guide & Shinylive Gallery",
+    "section": "",
+    "text": "NotePoint-in-Time Record\n\n\n\nThis is a point-in-time design/audit log recorded on 2026-12-29. It preserves the function and file names in use at that time (prior to the Tidyverse snake_case rename); see R Function Naming Standardization for the current canonical names.\nThis document records the user prompts, technical design decisions, mathematical specifications, and results for building and deploying the ewing Technical Guide and its accompanying interactive Shinylive WebAssembly Demos Gallery.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Create Technical Guide & Shinylive Gallery"
+    ]
+  },
+  {
+    "objectID": "devel/logs/tech_guide.html#user-prompts-objectives",
+    "href": "devel/logs/tech_guide.html#user-prompts-objectives",
+    "title": "Create Technical Guide & Shinylive Gallery",
+    "section": "1. User Prompts & Objectives",
+    "text": "1. User Prompts & Objectives\n\nTechnical Guide Creation: Create an in-depth internal technical reference manual for the ewing package, organized under vignettes/tech_guide/, covering deep architectural mechanics, spatial geometry, thermal spline integration, GIS watershed overlay algorithms, and UI module composition.\nInteractive Shinylive Demos: Build serverless WebAssembly demonstration documents in demos/*.qmd to showcase each core module and interactive algorithm client-side without requiring a server backend.\nGitHub Pages Deployment & 404 Resolution: Diagnose and resolve GitHub Pages 404 errors (Content not found. Please use links in the navbar) by disabling Jekyll processing via .nojekyll in the GitHub Actions workflow (.github/workflows/pkgdown.yaml).\nNavbar Reorganization: Elevate Demos to a top-level navbar tab placed before Guides in _pkgdown.yml, and add a Main Site return link in demos/_quarto.yml for seamless cross-navigation.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Create Technical Guide & Shinylive Gallery"
+    ]
+  },
+  {
+    "objectID": "devel/logs/tech_guide.html#technical-domain-structure",
+    "href": "devel/logs/tech_guide.html#technical-domain-structure",
+    "title": "Create Technical Guide & Shinylive Gallery",
+    "section": "2. Technical Domain Structure",
+    "text": "2. Technical Domain Structure\nThe Technical Guide is organized into five specialized domain vignettes under vignettes/tech_guide/, complemented by serverless Quarto documents in demos/:\n\n\n\nTechnical Vignette\nDomain Scope\nCode Base / R Files\nAccompanying Shinylive Demo\n\n\n\n\nindex.Rmd\nOverview & Table of Contents\nN/A\ndemos/index.qmd\n\n\nengine.Rmd\nSimulation Engine & Event Scheduling\nR/community.R, R/Org.R, R/event.R\ndemos/sysetholApp.qmd\n\n\ngeometry.Rmd\nSubstrate Geometry & Grid Movement\nR/triangle.R, R/substrate_triangle.R, R/ewing_substrate.R\ndemos/triangleApp.qmd, demos/hexmoveApp.qmd\n\n\nthermal.Rmd\nThermal Regimes & Spline Sensitivity\nR/temp.R, R/spline.R, R/five.R\ndemos/tempApp.qmd, demos/fivePlotApp.qmd, demos/fiveShowApp.qmd\n\n\ngis.Rmd\nGIS Watersheds & Spatial Overlay\nR/habitat.R, R/ewing_substrate.R\nbyandell/hexmap",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Create Technical Guide & Shinylive Gallery"
+    ]
+  },
+  {
+    "objectID": "devel/logs/tech_guide.html#prompts-results-history-by-technical-domain",
+    "href": "devel/logs/tech_guide.html#prompts-results-history-by-technical-domain",
+    "title": "Create Technical Guide & Shinylive Gallery",
+    "section": "3. Prompts & Results History by Technical Domain",
+    "text": "3. Prompts & Results History by Technical Domain\n\nI. Simulation Engine (engine.Rmd)\n\nPrompts: Document the leftist-tree event queue scheduling, competing risk stage transitions, matrix state representations (organism.features, future.host, future.parasite), and degree-day event clocks.\nResults:\n\nDetailed the \\(O(\\log N)\\) event insertion/deletion mechanics of the leftist binary tree (R/Org.R).\nMapped species transition hazard functions and discrete step integration loops (future.events()).\nIntegrated full step execution controls (+1, +10, +100 events) into the serverless sysetholApp.qmd Shinylive demo.\n\n\n\n\nII. Substrate Geometry (geometry.Rmd)\n\nPrompts: Formalize the triangular coordinate system \\((a, b, c)\\) satisfying \\(c = -(a+b)\\), grid scaling \\([0, W_{sub}]\\), 6-sided hexagonal polygon overlays, and organism movement algorithms.\nResults:\n\nFormulated tricoord mathematical properties and coordinate vector operators (+, -).\nSpecified create_hex_overlay() bounding box calculations and triangular tile geometry (R/substrate_triangle.R).\nBuilt demos/triangleApp.qmd and demos/hexmoveApp.qmd enabling real-time interactive stepping and species spatial tracking in WebAssembly.\n\n\n\n\nIII. Thermal Regimes (thermal.Rmd)\n\nPrompts: Document daily thermal cycle spline interpolation (temp.design), degree-day accumulation (activeTemp), and 5-parameter mean sensitivity search algorithms (five.plot, five.show).\nResults:\n\nDerived spline node movement math and binary search logic for target relative means.\nImplemented interactive spline knot drag-and-drop in demos/tempApp.qmd, demos/fivePlotApp.qmd, and demos/fiveShowApp.qmd.\n\n\n\n\nIV. GIS Watershed Overlays (gis.Rmd)\n\nPrompts: Document offline spatial hex substrate overlays (R/habitat.R), and reference interactive Leaflet subwatershed mapping in the external hexmap package.\nResults:\n\nRefactored interactive Leaflet discovery and live USGS subwatershed querying into the standalone hexmap package.\nRetained offline spatial hex substrate overlays (create_isle_royale_hex_overlay, add_habitat_hex_overlay) in ewing.\n\n\n\n\nV. UI Architecture (ui.Rmd)\n\nPrompts: Detail the modular Shiny architecture upgrading ewingApp(), standard webr::install(\"byandell/ewing\") WebAssembly package loading for Shinylive documents, and download safety wrappers.\nResults:\n\nFormulated the code-reuse architecture allowing .qmd demos to load the installed R package directly via webr::install() in client-side WebAssembly.\nEliminated build-time string concatenation hacks and manual code duplication between package R functions and WebAssembly Shinylive applications.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Create Technical Guide & Shinylive Gallery"
+    ]
+  },
+  {
+    "objectID": "devel/logs/tech_guide.html#relationship-to-demos-gallery-guide",
+    "href": "devel/logs/tech_guide.html#relationship-to-demos-gallery-guide",
+    "title": "Create Technical Guide & Shinylive Gallery",
+    "section": "4. Relationship to Demos Gallery Guide",
+    "text": "4. Relationship to Demos Gallery Guide\nWhile the Technical Guide focuses on the R vignette documentation (vignettes/tech_guide/*.Rmd), the companion interactive applications (demos/*.qmd) are documented in detail in demo_guide.md.\nRefer to demo_guide.md for: - Architecture of the Quarto Shinylive WebAssembly Demos Gallery (demos/_quarto.yml). - Standard WebAssembly package installation (webr::install(\"byandell/ewing\")) to ensure 100% code parity with package R files. - GitHub Pages Jekyll 404 resolution (Content not found. Please use links in the navbar) via touch docs/.nojekyll. - Top navbar reorganization (_pkgdown.yml) placing Demos before Guides. - Adding Main Site return navigation links (href: ../index.html) in Quarto headers.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Create Technical Guide & Shinylive Gallery"
+    ]
+  },
+  {
+    "objectID": "devel/logs/tech_guide.html#verification-summary",
+    "href": "devel/logs/tech_guide.html#verification-summary",
+    "title": "Create Technical Guide & Shinylive Gallery",
+    "section": "5. Verification & Summary",
+    "text": "5. Verification & Summary\n\nLocal Compilation: Rscript -e \"pkgdown::build_site_github_pages()\" and cd demos && quarto render compile 100% cleanly into docs/ and docs/demos/.\nNavigation Verification: docs/index.html displays Get started | Reference | Demos | Guides. All demo pages include Main Site navbar cross-links.\nGitHub Pages Site: Deployed static site at https://byandell.github.io/ewing/ serves both standard R package vignettes and serverless WebAssembly Shinylive applications without 404 errors.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Create Technical Guide & Shinylive Gallery"
+    ]
+  },
+  {
+    "objectID": "devel/logs/reorg.html",
+    "href": "devel/logs/reorg.html",
+    "title": "Reorganize & Modernize ewing (Phases 0–4A)",
+    "section": "",
+    "text": "NotePoint-in-Time Record\n\n\n\nThis is a point-in-time design/audit log recorded on 2026-12-31. It preserves the function and file names in use at that time (prior to the Tidyverse snake_case rename); see R Function Naming Standardization for the current canonical names.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Reorganize & Modernize ewing (Phases 0–4A)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/reorg.html#prompts",
+    "href": "devel/logs/reorg.html#prompts",
+    "title": "Reorganize & Modernize ewing (Phases 0–4A)",
+    "section": "Prompts",
+    "text": "Prompts\n\nThis repo was moved from byandell/ewing to byandell-syseth/ewing. Use skill move-github-repo to fix up the migration of this repo.\nCritique the ewing package/repo: Vignettes are too verbose; demos should be grouped by theme rather than a simple list; and the pkgdown UI needs a refresh. I would like input on how best to organize these components to provide a clear picture of the package contents and functionality. Consider the broader context and key elements listed below when formulating a plan.\n\n\nBroader context\n\nMy colleague used Grok to translate this repo into python\nConsider merits of reorganizing this repo into multiple packages\nAssume python version will use modularization approach consistent with python conventions\nCurrent pkgdown site will be migrated to a new structure, using Quarto websites, with better separation of materials and pages\n\n\n\nKey elements\n\nvignettes, demos & Pages UI/UX/design\nmodularization of R code both simulation and shiny app\nUI/UX for simulation to reveal process of simulation on small scale (step-by-step) and larger scale (over 1000s of steps)\ndescription of software operations and motivation\nother aspects not mentioned?",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Reorganize & Modernize ewing (Phases 0–4A)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/reorg.html#migrate-repo-to-byandell-syseth",
+    "href": "devel/logs/reorg.html#migrate-repo-to-byandell-syseth",
+    "title": "Reorganize & Modernize ewing (Phases 0–4A)",
+    "section": "Migrate Repo to byandell-syseth",
+    "text": "Migrate Repo to byandell-syseth\nTransferred ewing to the byandell-syseth organization following DocumentTools: Move a Repo and DocumentSkills: move-github-repo:\n\nPackage & site identity updated: DESCRIPTION (URL, BugReports), _pkgdown.yml, demos/_quarto.yml, README.md, AGENTS.md, Shiny app footers (R/ewingApp.R, R/multApp.R, R/origEwingApp.R), install scripts (inst/shinyApp/), and vignettes (vignettes/devel_guide/, vignettes/tech_guide/, inst/doc/README.md). Verified zero unintended stale references via the scoped grep gate; .github/workflows/pkgdown.yaml required no edits.\nGitHub Pages redirect (Option B): Added ewing/index.html and a path-guarded /ewing rule in 404.md on byandell/byandell.github.io PR #1 so https://byandell.github.io/ewing/* forwards to https://byandell-syseth.github.io/ewing/* while preserving GitHub’s native code/git redirect on github.com/byandell/ewing (no stub repo created).\nOrg OAuth / SSH: For IDE HTTPS pushes to byandell-syseth, grant the OAuth app in Personal Settings → Applications → Authorized OAuth Apps (or Org OAuth application policy), or use SSH (git@github.com:byandell-syseth/ewing.git). See DocumentTools: Organization Authorization (OAuth).",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Reorganize & Modernize ewing (Phases 0–4A)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/reorg.html#reorganize-modernize-ewing",
+    "href": "devel/logs/reorg.html#reorganize-modernize-ewing",
+    "title": "Reorganize & Modernize ewing (Phases 0–4A)",
+    "section": "Reorganize & Modernize ewing",
+    "text": "Reorganize & Modernize ewing\nThis plan critiques the current byandell-syseth/ewing repository and outlines a phased roadmap for reorganizing its code, documentation, interactive demos, and website architecture—aligned with a modular Python port and a migration from pkgdown to a unified Quarto website.\n\n1. Empirical Critique of the Current Repository\n\n\n\n\n\n\n\n\nArea\nCurrent State (Observed)\nCore Problem\n\n\n\n\nR Codebase & Dependencies\n76 files (~11,184 LOC) in R/, 100+ exported symbols in NAMESPACE, 21+ Shiny app/module files mixed with core simulation code. DESCRIPTION puts shiny, bslib, DT, sf, GET, cowplot, patchwork, ggplot2, and readxl in Imports: (plus a non-standard Includes: field).\nEvery headless simulation run or WebR/Shinylive bundle drags in the full GIS + Shiny stack. Multiple overlapping apps (origEwingApp, ewingApp, multApp, simpleApp, sysetholApp, ecosystemApp, IsleRoyaleApp/isleRoyaleApp) and mixed dot.case / snake_case APIs obscure what is canonical.\n\n\nVignettes & Docs\nvignettes/ewing.Rmd (305 lines) mixes quickstart, engine internals, Excel specs, and scratch notes (## Redscale thoughts). tech_guide/engine.Rmd (464 lines) and tech_guide/geometry.Rmd (321 lines) still contain raw ## Prompts, ✅ Completed, and dated Status Report logs. DEVELOPER.md duplicates devel_guide/ and contains broken local file:///Users/brianyandell/Documents/Research/... links.\nUsers and contributors cannot distinguish evergreen conceptual/API docs from historical development transcripts.\n\n\nDemos & Site UI/UX\ndemos/index.qmd lists 7 Shinylive apps in a flat grid. The published site splits two separate themes (pkgdown Bootstrap 5 at root vs. Quarto cosmo at demos/), relies on a docs/guides/index.html redirect hack, and has no reference: grouping in _pkgdown.yml.\nFirst-time visitors face an ungrouped wall of demos and an alphabetical dump of 100+ R functions with no visual hierarchy.\n\n\nMicro vs. Macro Simulation UX\nR/step_controls.R offers a logarithmic Steps per click slider (1..2000), and sysetholApp / ecosystemApp toggle batch controls via conditionalPanel.\nStepping by 1 does not reveal the event-driven mechanism (no event queue peek, winning competing risk, or active-individual spotlight). Large runs (1,000s of steps / ensembles) lack a snapshot time-scrubber and clear separation from step-by-step inspection.\n\n\nGIS & watershed Spinoff Overlap\nR/habitat.R (489 lines) is an older near-duplicate of byandell-envsys/watershed/R/habitat.R (which already includes both R and Python implementations). vignettes/tech_guide/gis.Rmd still points to the old byandell/hexmap repo; huc12_hex_overlay.png (root + inst/scripts/) and DEVELOPER.md’s inst/extdata/watershed/ reference are leftover remnants. Meanwhile, R/ecosystem_sim.R, R/ewing_substrate.R, R/ecosystemApp.R, and inst/extdata/isle_royale/*.txt are genuinely ewing-specific.\nDuplicated GIS code has already drifted from watershed, and R/habitat.R calls osmdata (not in ewing’s DESCRIPTION). Clear ownership boundaries are needed between watershed/GIS extraction and ewing ecological simulation.\n\n\nMissing Foundations (Not Yet Mentioned)\nZero tests/ directory (no testthat suite). Stray binaries/artifacts committed in repo root (Rplots.pdf, 4 large .pngs, .Rhistory, .DS_Store, renv.lock), rendered HTML + MathJax.js in vignettes/, and unrelated files in inst/examples/ (e.g., an NYT Black Holes PDF, DeployFail.txt).\nRefactoring R or verifying mathematical parity with the Grok-translated Python port is high-risk without deterministic regression tests and a clean repository boundary.\n\n\n\n\n\n2. Package & Repository Architecture (R + Python Alignment)\n\nShould ewing be split into multiple packages?\nSplitting cleanly separates simulation math, interactive UI, and heavy GIS/landscape data, while mirroring idiomatic Python modularization (ewing-core, ewing-app, or namespace subpackages). However, splitting repositories before internal boundaries and tests exist creates CI and versioning friction.\nRecommended Strategy: Two-Stage Modularization\n\nStage 1 (In-Repo Layering & Suggests: Decoupling): Enforce strict internal module boundaries inside ewing and move shiny, bslib, DT, sf, and GET to Suggests: (with requireNamespace() guards) so core simulation runs cleanly with minimal dependencies.\nStage 2 (Extract Companion Packages once stable):\n\n\n\n\n\n\n\n\n\n\nPackage / Layer\nResponsibility\nR Dependencies\nPython Equivalent\n\n\n\n\newing (Core Engine)\nLeftist-tree event queue, competing-risks stepper, triangular/hex geometry (tricoord), thermal/degree-day splines, I/O schemas, S3 summaries & static ggplot2 plots.\nMinimal (stats, splines, dplyr, ggplot2, tibble, tidyr)\newing (ewing.engine, ewing.geometry, ewing.thermal, ewing.io, ewing.viz)\n\n\newingApp (Interactive UI)\nConsolidated Shiny platform (sysetholApp, ecosystemApp) + focused micro-explorers (tempApp, triangleApp, hexmoveApp, fivePlotApp, fiveShowApp).\newing, shiny, bslib, DT, cowplot, GET\newing-app (Shiny for Python / Marimo / Panel)\n\n\newingGIS (Ecological Spatial Layer — optional)\nSpecies-specific habitat suitability scoring, movement barriers, organism-to-hex spatial projection (ewing_substrate), and offline site-bundle loaders. Coordinates with byandell-envsys/watershed via a shared bundle schema rather than duplicating HUC/OSM/Leaflet extraction.\newing, sf (Suggests: watershed)\newing-gis (GeoParquet / GeoJSON + CSV, consuming watershed Python outputs)\n\n\n\n\n\nCoordinating with byandell-envsys/watershed vs. ewingGIS\nAn audit against ../../byandell-envsys/watershed clarifies what belongs where:\n\nOverlooked remnants in ewing (remove or delegate to watershed):\n\nR/habitat.R (add_watershed_hex_overlay, autoplot.watershed_hex_overlay, get_habitat_features with osmdata queries) duplicates watershed/R/habitat.R, where watershed already has newer fixes and a matching Python package (watershed/grid.py, watershed/habitat.py, watershed/io.py).\nStale byandell/hexmap links in vignettes/tech_guide/gis.Rmd, huc12_hex_overlay.png (root + inst/scripts/), and DEVELOPER.md’s reference to inst/extdata/watershed/.\n\nGenuinely ewing-specific (keep in ewing / future ewingGIS):\n\necosystem_sim.R, isle_royale_sim.R, ewing_substrate.R, ecosystemApp.R, IsleRoyaleApp.R, inst/extdata/isle_royale/*.txt, and inst/doc/isle_royale/wolf_moose.csv.\nEcological habitat suitability weights (e.g., moose affinity for lakes/bogs/forests) and organism-to-hex movement dynamics.\n\nVerdict — Coordinate via a Producer–Consumer Data Contract (Not Heavy Runtime Coupling):\n\nYes, coordinate on the data contract: Let byandell-envsys/watershed act as the spatial landscape producer (USGS HUC, NHDPlus, OSM, Leaflet discovery, and generic hexagonal mesh generation in both R and Python), exporting standardized offline site bundles (layer, hex_grid with hex IDs/adjacency, features, landmarks as .rds and/or GeoJSON/GeoParquet + a site.yml manifest).\nAvoid Imports: watershed in ewing: watershed depends on heavy live-web GIS packages (leaflet, leaflet.extras, nhdplusTools, osmdata, httr2, sf) that break WebR/Shinylive and bloat headless runs. Instead, keep ewing core GIS-free, let ewing / ewingGIS read offline site bundles with minimal sf (optional), and use Suggests: watershed only for the authoring workflow that creates new landscape sites.\nRole of ewingGIS: Rather than re-implementing watershed/OSM extraction, ewingGIS focuses strictly on ecological GIS—translating landscape bundles (whether from watershed or non-watershed landscapes like orchards/islands) into species-specific habitat suitability weights, movement costs, and spatial population plots.\n\n\n\n[!TIP] Cross-Language Parity Contract: Define a language-neutral input format (e.g., documented TSV/CSV + a small ecosystem.yml manifest, plus the shared watershed → ewing offline spatial bundle format) and a shared tests/fixtures/ golden-seed suite (inputs + expected event trace / stage counts) so both the R package and the colleague’s Python port can be validated against the exact same specifications.\n\n\n\n\n3. Code Modularization Plan (R Simulation & Shiny)\n\nA. Simulation Engine (R/ reorganization by domain prefix)\nGroup and standardize the 76 files into clear domain families (preserving backward-compatible wrappers where needed, deprecating duplicates):\n\nEngine & Queue: engine_leftist.R, engine_events.R, engine_init.R, engine_step.R, engine_sim.R (expose a single-step primitive step_simulation(state, n = 1, trace = TRUE) that returns both updated state and a structured event trace record for UI inspection and Python parity).\nGeometry & Substrate: geom_tricoord.R, geom_substrate.R, geom_hex.R, geom_habitat.R (isolate all sf calls behind optional GIS helpers).\nThermal & Splines: thermal_temp.R, thermal_spline.R, thermal_five.R.\nI/O & Ecosystem Registry: io_tables.R, io_ecosystem.R (unified loader for default, isle_royale, and future sites).\nAnalysis & Static Plots: analysis_discrete.R, analysis_ageclass.R, analysis_envelope.R, plot_ewing.R.\n\n\n\nB. Shiny App Consolidation\nCurrently 21+ *App.R files have heavy overlap:\n\nRetire / archive legacy apps: Move origEwingApp, ewingApp, multApp, simpleApp, and duplicate isleRoyaleApp (lowercase) into a deprecated/legacy shim or archive once sysetholApp + ecosystemApp cover all features.\nStandardize on two tiers of apps:\n\nFlagship Platforms: sysetholApp() (host-parasite) and ecosystemApp() (GIS predator-prey, with IsleRoyaleApp() as a thin preset).\nFocused Concept Explorers: triangleApp(), hexmoveApp(), tempApp(), fivePlotApp(), fiveShowApp()—small, single-concept modules ideal for Shinylive/WebR.\n\n\n\n\n\n4. Simulation UI/UX: Revealing Process Across Scales\nRedesign the simulation interface around an explicit Scale Mode switch rather than overloading one sidebar with conditional sliders:\nflowchart LR\n    A[Initialize Ecosystem] --&gt; B{Scale Mode}\n    B --&gt;|Microscope: 1-20 steps| C[Event Queue Peek & Active Event Card]\n    C --&gt; D[Spatial Spotlight: Source -&gt; Target Hex & Neighbors]\n    D --&gt; E[Step +1 / +5 / Back History]\n    B --&gt;|Telescope: 100-5000+ steps| F[Batch / Ensemble Runner]\n    F --&gt; G[Age-Class Trajectories & GET Envelopes]\n    G --&gt; H[Keyframe Spatial Time-Scrubber]\n\nMicroscope Mode (Step-by-Step Process Reveal)\n\nEvent Queue Peek: Compact table of the top 5 upcoming events in the leftist tree (Individual ID, Species, Stage, Competing Risk, Scheduled Time \\(t\\)).\nLast-Event Explainer: Plain-language banner explaining the step that just fired (e.g., “Step 14 (\\(t = 3.42\\) d): Parasite #18 moved hex \\((2, -1) \\to (3, -1)\\); resampled competing risks → next event: Attack at \\(t = 4.10\\) d”).\nSpatial Spotlight: Dim background individuals and highlight the acting individual, its movement vector, and its local interaction hex ring.\nStep Controls: Step +1, Step +5, Step +20, plus a lightweight rolling history ring-buffer (last ~25 states) so users can step backward to re-inspect an event.\n\n\n\nTelescope Mode (1,000s of Steps & Multi-Run Envelopes)\n\nBatch & Ensemble Controls: Dedicated panel for total steps (500–5,000+) and replicate count (1, 10, 20, 50, 100), with clear progress feedback.\nKeyframe Time-Scrubber: Record periodic snapshots (ewing_snapshot every \\(k\\) steps) so users can scrub a timeline slider across the spatial map and age-class distribution without re-running the engine.\nMulti-Run Diagnostics: Stage-structured trajectories, GET global rank envelopes, and empirical census overlays (e.g., Isle Royale wolf-moose time series).\n\n\n\n\n5. Software Operations, Motivation & Quarto Website Design\n\nMigrating from pkgdown to a Unified Quarto Website\nMake Quarto the single top-level website (_quarto.yml → docs/) for byandell-syseth.github.io/ewing/, giving cohesive navigation, theming, search, and native Shinylive support. Keep pkgdown strictly as an embedded/linked R API Reference sub-build (docs/reference/) with grouped reference: sections in _pkgdown.yml (and later allow Python API docs via quartodoc right beside it).\n\n\nProposed Site Structure & Navigation\nTop Navbar: [Home] [Concepts] [Guides] [Demos] [Reference] [Developer] [GitHub]\n\nHome (index.qmd): Crisp 1-page landing page:\n\nWhat ewing is (3-sentence motivation + diagram of the competing-risks event loop).\n3 entry cards: Try in Browser (Demos), Learn the Model (Concepts), Install & Run (R & Python).\n\nConcepts & Operations (concepts/) — Short, readable, math-clear pages explaining “why” and “how”:\n\nmotivation.qmd: Bland Ewing’s Systems Ethology / QPE lineage, why individual-based event-driven modeling differs from ODEs/discrete-time loops.\ncompeting-risks.qmd: Leftist-tree event queue, hazard competition, and step-by-step lifecycle.\ngeometry-thermal.qmd: Triangular/hexagonal substrates (tricoord) and degree-day thermal clocks (linking directly to the matching interactive demos).\n\nUser Guides (guides/) — Trimmed, task-focused replacements for verbose vignettes:\n\nquickstart.qmd: 5-minute install, run, and plot walkthrough (replaces the sprawling ewing.Rmd).\necosystems.qmd: Configuring organism/substrate tables and adding a new landscape (e.g., Isle Royale, Yellowstone).\nensembles.qmd: Multi-run simulations, GET envelopes, and census calibration.\ndatasets.qmd: Curated predator-prey benchmark datasets.\n\nThemed Demos Gallery (demos/index.qmd) — Grouped into 3 thematic sections (using Quarto listings + category badges):\n\nSimulation Platforms: sysetholApp (Host-Parasite), IsleRoyaleApp (Spatial Predator-Prey).\nSpatial Geometry & Movement: triangleApp (Tridiagonal Substrates), hexmoveApp (Hex Movement).\nThermal & Timing Mechanics: tempApp (Temperature & Degree-Days), fivePlotApp & fiveShowApp (Spline Sensitivity & Target Mean).\n\nReference (reference/):\n\nR Function Reference (grouped by domain: Simulation Engine, Spatial Geometry, Thermal/Splines, Analysis & Plots, Shiny Apps).\n(Future) Python API Reference link once the Python port is published.\n\nDeveloper (devel/):\n\nEvergreen architecture, R ↔︎ Python parity contract, Shinylive/WebR bundling, and contributing guide—with all raw AI chat logs (## Prompts, dated Status Reports) moved out of published pages into inst/doc/chats/.\n\n\n\n\n\n6. Phased Execution Roadmap\n\n\n\n\n\n\n\n\n\n\nPhase\nStatus\nScope\nConcrete Deliverables\nVerification Gate\n\n\n\n\nPhase 0: Hygiene & Test Baseline\nDone\nClean repo & establish safety net before refactoring.\nRemoved stray binaries/HTML/NYT PDF and watershed remnants (huc12_hex_overlay.png, stale byandell/hexmap & inst/extdata/watershed/ refs); fixed DESCRIPTION (Includes: removed, R &gt;= 4.1.0, testthat); added tests/testthat/ golden-seed regression suite.\ndevtools::test() and R CMD check (0 errors) passed.\n\n\nPhase 1: R Modularization & Suggests: Split\nDone\nDecouple core engine from Shiny/GIS without breaking users.\nAdded peek_event_queue() & step_simulation(..., trace = TRUE) (R/step_simulation.R) and check_suggested() (R/utils_deps.R); moved shiny/bslib/DT/sf/GET/watershed to Suggests: (dropped unused patchwork); delegated live GIS extraction in R/habitat.R to watershed; deprecated legacy apps for developer reference; grouped _pkgdown.yml reference:.\nCore loads headlessly; devtools::test() & pkgdown::check_pkgdown() passed.\n\n\nPhase 2: Quarto Website & Vignette Pruning\nDone\nUnified site, concise docs, themed demo gallery.\nCreated root _quarto.yml & index.qmd; wrote concepts/, guides/, and devel/; grouped demos/index.qmd into 3 themes; pruned raw prompts & status logs from vignettes/tech_guide/; aligned _pkgdown.yml (cosmo + mirrored navbar) and .github/workflows/pkgdown.yaml (Option A).\nquarto render (20/20 pages), pkgdown::build_reference() (60 pages), 0 broken internal links across 81 HTML pages.\n\n\nPhase 3: Micro/Macro Simulation UI/UX\nDone\nReveal event-driven process at small & large scales.\nBuilt reusable R/scale_mode_module.R (scaleModeInput/Server, eventInspectorOutput/Server, snapshotScrubberOutput/Server, 25-state undo buffer); integrated Microscope & Telescope modes into sysetholApp and ecosystemApp; updated demos/shinylive_helpers.R and added test-scale-mode.R.\n69/69 testthat checks pass; sysetholApp() & IsleRoyaleApp() instantiate; both Shinylive demos rendered cleanly.\n\n\nPhase 4A: Parity Contract & Check Polish\nDone\nIn-repo R ↔︎ Python parity contract & R CMD check warning cleanup.\nAdded devel/parity-contract.qmd (organism/substrate table schema, watershed → ewing offline bundle spec, step_simulation() event-trace schema) + golden-seed CSV/JSON fixtures in tests/testthat/fixtures/ + test-parity-fixtures.R; cleaned non-ASCII in R/tempApp.R and duplicated .Rd aliases/undocumented args.\n92/92 testthat checks pass; pkgdown::check_pkgdown() & quarto render clean.\n\n\nPhase 4B: Multi-Package Repo Split\nDeferred\nExtract ewingApp and ewingGIS into sibling repos under byandell-syseth.\nSpin out byandell-syseth/ewingApp and byandell-syseth/ewingGIS once live GitHub Pages deployment is verified and the colleague’s Python repository layout is available for 1:1 boundary alignment.\nSeparate repos pass CI and R/Python suites both pass identical golden-seed parity fixtures.\n\n\n\n\n\n7. Key Decisions Needed Before Starting\n\nMulti-package timing: Do you prefer Stage 1 in-repo decoupling first (recommended, lower risk) before spinning out ewingApp / ewingGIS repos, or creating separate repos immediately?\nWebsite architecture (Quarto Top-Level + pkgdown Reference vs. Pure Quarto): Both options replace the current pkgdown-first layout with a unified Quarto top-level site (Home, Concepts, Guides, themed Demos, Developer). They differ in how R function reference (man/*.Rd) is rendered:\n\n\n\n\n\n\n\n\nCriterion\nOption A: Quarto Top-Level + pkgdown Reference (Recommended for ewing)\nOption B: Pure Quarto (altdoc / rd2markdown / quartodoc)\n\n\n\n\nR API Fidelity\nGold standard: runs @examples with plots, auto-links cross-package calls via downlit, handles S3 methods and grouped _pkgdown.yml reference: cleanly.\nLower fidelity for complex .Rd files: no downlit auto-linking; .Rd macros/tables and plotted examples can require workarounds.\n\n\nVisual Cohesion & Search\nMatching Bootstrap 5 theme + mirrored navbar makes the transition nearly seamless, but reference/ has its own search index.\n100% unified theme, navbar, and single site-wide search index across guides, demos, and API docs.\n\n\nR + Python Parity\nQuarto hosts shared concepts/guides/demos; pkgdown builds R reference/ and quartodoc can sit beside it for Python reference-py/.\nNative quartodoc for Python; R requires maintaining an altdoc / rd2markdown bridge.\n\n\nMaintenance Effort\nLow–moderate: two standard, battle-tested CI steps (quarto render + pkgdown::build_reference()).\nSingle quarto render step, but higher upkeep for R .Rd → .qmd conversion edge cases.\n\n\n\nRecommendation for ewing: Start with Option A because ewing currently exports 100+ symbols and 16 S3 methods with plotted examples—preserving pkgdown for reference/ avoids .Rd conversion friction while immediately delivering Quarto’s themed demo gallery, clean concepts//guides/, and future quartodoc Python support. If Stage 2 trims core ewing down to ~15–20 exports, moving reference/ to Pure Quarto (altdoc) is a straightforward follow-up. (Generic guidance also recorded in DocumentTools: pkgdown).\nLegacy apps (origEwingApp, ewingApp, multApp, simpleApp): Should we deprecate and hide them from the main docs/demos while keeping shims, or remove them outright in ewing v3.0?\nPython port collaboration: Is the colleague’s Python repo already on GitHub (e.g., under byandell-syseth), and would you like Phase 0/1 to include a shared JSON/CSV parity test fixture right away?\nwatershed coordination: Confirm the Producer–Consumer boundary where byandell-envsys/watershed owns live HUC/OSM/Leaflet extraction and generic hex-grid export (moving moose-specific suitability weights out of watershed into ewing/ewingGIS), while ewing consumes offline site bundles without Imports: watershed.\n\n\nConfirmed Decisions (Dec 31, 2026)\n\nQ1: Execute Phase 0 and Phase 1 now (in-repo hygiene, golden-seed tests, R modularization, and Suggests: decoupling before any multi-repo split).\nQ2: Use Option A (Quarto top-level website + pkgdown scoped to R reference/).\nQ3: Deprecate and hide legacy apps (origEwingApp, ewingApp, multApp, simpleApp, isleRoyaleApp) from main user docs/demos, while keeping them intact and findable by developers (e.g., via a dedicated Developer/Legacy Reference section).\nQ4: Python port is not on GitHub yet; design tests and step_simulation() trace output to support future cross-language parity fixtures.\nQ5: Confirmed Producer–Consumer boundary with byandell-envsys/watershed.\n\n\n\n\n8. Implementation Summary (Phases 0–4A Completed, Dec 31, 2026)\n\nPhase 0 & Phase 1: Cleaned stray binaries/remnants, fixed DESCRIPTION, added tests/testthat/, implemented peek_event_queue() and step_simulation(..., trace = TRUE), decoupled shiny/bslib/DT/sf/GET/watershed into Suggests: with check_suggested() guards, delegated live GIS extraction to byandell-envsys/watershed, deprecated legacy apps (origEwingApp, ewingApp, multApp, simpleApp, isleRoyaleApp) while keeping them discoverable in the Legacy & Archived Apps (Developer Reference) section of _pkgdown.yml.\nPhase 2: Promoted Quarto to the top-level website (_quarto.yml, index.qmd, concepts/, guides/, devel/), grouped demos/index.qmd into 3 thematic grids (Simulation Platforms, Spatial Geometry & Movement, Thermal & Timing Mechanics), pruned raw prompts and dated status reports from vignettes/tech_guide/, aligned _pkgdown.yml (cosmo + mirrored navbar) and .github/workflows/pkgdown.yaml, and verified all 20 Quarto pages + 60 pkgdown reference pages with 0 broken internal links across 81 rendered HTML files.\nPhase 3: Built R/scale_mode_module.R and integrated Microscope Mode (+1/+5/+20/Back undo buffer, Last-Event Explainer, Leftist-Tree Queue Peek, Recent Event Trace) and Telescope Mode (batch/ensemble runner, keyframe Time Scrubber) into sysetholApp and ecosystemApp, with updated Shinylive WebAssembly demos (demos/sysetholApp.qmd, demos/IsleRoyaleApp.qmd).\nPhase 4A: Authored devel/parity-contract.qmd, exported golden-seed CSV/JSON parity fixtures (tests/testthat/fixtures/parity_{tricoord,queue_seed42,trace_seed42}.csv + parity_manifest.json) verified by test-parity-fixtures.R, and cleaned non-ASCII characters in R/tempApp.R plus .Rd alias/argument warnings across 6 files.\nIndependent Audit & P0 Resolution (review.qmd): Following Phase 4A, an independent software-engineering and population-ecology review (review.qmd) evaluated the reorganization against Bland Ewing’s event-driven competing risks principle (events drive future times, rather than fixed time ticks driving events). This interplay between the execution plan (reorg.md) and critical audit (review.md) surfaced and resolved three concrete defects before Phase 4B:\n\nP0-1 (Clock-Unit Normalization & Inline Trace Kernel): Updated peek_event_queue() in R/step_simulation.R to normalize species-specific clocks (DD vs. hr) onto common calendar time via getTime(), moved event tracing directly inside R/future.events.R (trace = FALSE), and fixed an initCount() thermal-spline rebuild bug on append = TRUE (R/initCount.R) so incremental stepping (step(3) + step(2)) is bit-for-bit identical to step(5).\nP0-2 (future.events()-Driven ecosystem_sim & Local Hex Dispersal): Completed the inst/extdata/isle_royale/ tables (temperature.*.txt, organism.features.txt, future.{moose,wolf}.txt, moose.wolf.txt, substrate.{moose,wolf}.txt) and refactored R/ecosystem_sim.R so run_ecosystem_sim() advances sim_obj$community natively via future.events(..., trace = TRUE) with local hexagonal-neighbor dispersal (hex_neighbors) instead of a separate discrete-time teleportation loop.\nP1-1 through P1-4 (Hygiene, Single-Source Docs & Math Spec): Retired redundant vignettes/{devel_guide,tech_guide}/ and vignettes/datasets.Rmd (keeping a lean vignettes/ewing.Rmd quickstart), relocated data/*.xlsx → inst/extdata/workbooks/, documented all 7 remaining exported functions, added tests/testthat/test-shinylive-helpers.R validating all 7 Shinylive demo bundles, and enriched concepts/competing-risks.qmd and concepts/geometry-thermal.qmd with mathematical formulations.\nP2-1 through P2-3 (Deterministic + Stochastic Parity, Spatial Spotlight & Ecological Diagnostics): Added RNG-free deterministic fixtures (parity_competing_risks_deterministic.csv, parity_thermal_spline.csv) and a 40-run RNG-independent stochastic ensemble fixture (parity_ensemble_stats.csv); added Microscope Spatial Spotlight banner (spotlightBannerOutput/Server) above the Substrate Plot in sysetholApp and ecosystemApp; added ewing_extinction() and ggplot_phase_plane() in R/diagnostics.R with guides/ensembles.qmd docs and test-diagnostics.R.\nVerification: All P0, P1, and P2 review recommendations resolved and verified with devtools::test(), pkgdown::check_pkgdown(), and quarto render.\n\nRemaining (Phase 4B — Deferred): Commit/push Phases 0–4A + P0/P1/P2 fixes, run the master → main rename, verify the live GitHub Pages deployment at https://byandell-syseth.github.io/ewing/, and align with the colleague’s Python repository before splitting out ewingApp / ewingGIS.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Reorganize & Modernize ewing (Phases 0–4A)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/hexmap_cleanup.html",
+    "href": "devel/logs/hexmap_cleanup.html",
+    "title": "Remove Extracted hexmap / Leaflet Dependencies",
+    "section": "",
+    "text": "NotePoint-in-Time Record\n\n\n\nThis is a point-in-time design/audit log recorded on 2026-12-29. It preserves the function and file names in use at that time (prior to the Tidyverse snake_case rename); see R Function Naming Standardization for the current canonical names.\nThe ewing repository has been cleaned up by removing extracted interactive Leaflet/hexmap Shiny app code, citing hexmap in documentation vignettes, and preserving offline spatial hex substrate overlays for zero-dependency simulation runs.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Remove Extracted hexmap / Leaflet Dependencies"
+    ]
+  },
+  {
+    "objectID": "devel/logs/hexmap_cleanup.html#prompts",
+    "href": "devel/logs/hexmap_cleanup.html#prompts",
+    "title": "Remove Extracted hexmap / Leaflet Dependencies",
+    "section": "Prompts",
+    "text": "Prompts\n\nWe have created hexmap and it is commited and pushed to GitHub. Now clean up this repo so that it removes leaflet and hexmap code. Where needed, cite the new package. Develop a plan for this.\nI want to keep the hex overlay in this package so that users can overlay hex grid on surface possibly derived other than with hexmap. How would that modify the plan? It might mean some modest code duplication in hexmap and this repo, but might be cleaner. It would be nice to not depend on hexmap if possible.\nWhy do we need osmdata? I removed osmdata. Please update hexmap_cleanup.md.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Remove Extracted hexmap / Leaflet Dependencies"
+    ]
+  },
+  {
+    "objectID": "devel/logs/hexmap_cleanup.html#key-changes-made",
+    "href": "devel/logs/hexmap_cleanup.html#key-changes-made",
+    "title": "Remove Extracted hexmap / Leaflet Dependencies",
+    "section": "Key Changes Made",
+    "text": "Key Changes Made\n\n1. Independence & DESCRIPTION / NAMESPACE Updates\n\nRemoved hexmap, leaflet, leaflet.extras, nhdplusTools, and osmdata from DESCRIPTION so GitHub Pages / GitHub Actions builds with zero external GIS API dependency installation. ewing spatial simulations rely 100% on local pre-computed .rds landscape files (inst/extdata/isle_royale/).\nUpdated NAMESPACE to remove exports for interactive Leaflet discovery modules and watershed lookup utilities (hexmapApp*, leafletApp*, build_base_map, get_watershed).\n\n\n\n2. R Code Cleanup (R/)\n\nRemoved Extracted Files:\n\nR/hexmapApp.R\nR/leafletApp.R\nR/leaflet.R\nR/watershed.R\n\nStreamlined R/habitat.R:\n\nRetained core offline spatial substrate mesh calculations (create_isle_royale_hex_overlay(), add_watershed_hex_overlay(), add_habitat_hex_overlay(), get_habitat_features(), get_moose_landmarks()).\nRetained S3 autoplotters (autoplot.watershed_hex_overlay(), autoplot.habitat_hex_overlay()).\nRemoved Leaflet JS map rendering calls (add_leaflet_habitat_overlay).\n\n\n\n\n3. Documentation & Vignette Citations\n\nVignettes & Technical Guides: Updated vignettes/tech_guide/gis.Rmd and inst/doc/tech_guide.md to cite byandell/hexmap for live USGS watershed lookup and interactive Leaflet map discovery.\nDeveloper Guide & Architecture Tables: Updated vignettes/devel_guide/index.Rmd, inst/doc/demo_guide.md, and AGENTS.md.\n\n\n\n4. Quarto Demos & Website Navigation\n\nRemoved demos/hexmapApp.qmd from demos/_quarto.yml and demos/index.qmd.\nRemoved obsolete manual pages (man/hexmapApp.Rd, man/leafletApp.Rd, man/leaflet.Rd, man/watershed.Rd).",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Remove Extracted hexmap / Leaflet Dependencies"
+    ]
+  },
+  {
+    "objectID": "devel/logs/hexmap_cleanup.html#verification-testing-results",
+    "href": "devel/logs/hexmap_cleanup.html#verification-testing-results",
+    "title": "Remove Extracted hexmap / Leaflet Dependencies",
+    "section": "Verification & Testing Results",
+    "text": "Verification & Testing Results\n\nOffline Spatial Overlay Test: Ran create_isle_royale_hex_overlay(0.02) and add_habitat_hex_overlay() in R:\n\nGenerated 275 hex cells and computed 275 habitat suitability scores offline in ewing with zero external API calls or Leaflet/osmdata package dependencies.\n\nDependency Resolution: Ran pak::local_install_deps() — confirmed hexmap and osmdata are not requested as build dependencies.\nQuarto Demos Compilation: Ran quarto render demos/ across the 7 remaining demonstration applications:\n\nSuccessfully rendered all demo pages and updated docs/demos/index.html.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Remove Extracted hexmap / Leaflet Dependencies"
+    ]
+  },
+  {
+    "objectID": "devel/logs/devel_guide.html",
+    "href": "devel/logs/devel_guide.html",
+    "title": "Create Developer Guide for ewing",
+    "section": "",
+    "text": "NotePoint-in-Time Record\n\n\n\nThis is a point-in-time design/audit log recorded on 2026-12-29. It preserves the function and file names in use at that time (prior to the Tidyverse snake_case rename); see R Function Naming Standardization for the current canonical names.\nThis document records the prompts, architectural decisions, and steps taken to build the Developer Guide for the ewing package. It mirrors the process followed for the qtl2shiny Developer Guide.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Create Developer Guide for ewing"
+    ]
+  },
+  {
+    "objectID": "devel/logs/devel_guide.html#prompts",
+    "href": "devel/logs/devel_guide.html#prompts",
+    "title": "Create Developer Guide for ewing",
+    "section": "1. Prompts",
+    "text": "1. Prompts\n\nCreate a Developer Guide for this package that is similar to the qtl2shiny Developer Guide following the prompts in Document Tools: Create Developer Guides. Document the process in inst/doc/devel_guide.md.\nMigrate this Developer Guide to vignettes and set up pkgdown following the steps in Document Tools: Use pkgdown to Auto-Build GitHub Website. Again, document the process in inst/doc/devel_guide.md.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Create Developer Guide for ewing"
+    ]
+  },
+  {
+    "objectID": "devel/logs/devel_guide.html#prototype-history-references",
+    "href": "devel/logs/devel_guide.html#prototype-history-references",
+    "title": "Create Developer Guide for ewing",
+    "section": "2. Prototype History & References",
+    "text": "2. Prototype History & References\nPrior to writing the full Developer Guide, several individual-module documentation prototypes and refactoring logs existed in inst/doc/refactor/:\n\nrefactor/shineup.md: Explains modularizing ewingApp.R into submodules (simApp.R, initParApp.R, distPlotApp.R, substrateApp.R, envPlotApp.R, downloadApp.R) to resolve caching, datatable render bugs, and open PDF device locks.\nrefactor/dataorg.md: Outlines the core community state object and matrix layout mappings.\nrefactor/triangle.md: Documents the tridiagonal coordinate system mathematics and dispersal movements.\nrefactor/leaflet.md & refactor/watershed.md: Tracks watershed boundary spatial intersections using USGS APIs.\n\nThese design records served as the functional specifications and prototypes used to generate the final guides.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Create Developer Guide for ewing"
+    ]
+  },
+  {
+    "objectID": "devel/logs/devel_guide.html#steps-performed",
+    "href": "devel/logs/devel_guide.html#steps-performed",
+    "title": "Create Developer Guide for ewing",
+    "section": "3. Steps Performed",
+    "text": "3. Steps Performed\n\nWorkspace Inspection: Analyzed all Shiny modules (*App.R) on the system and compared their structures to the legacy dashboard (origEwingApp.R and multApp.R).\nDirectory Initialization: Created the target folder inst/doc/devel_guide/ to host the guides.\nIndex Creation (README.md): Formulated the entry point outlining folder organization, package datasets (default.xlsx), and a comprehensive index mapping every Shiny source file to its dashboard roles.\nArchitecture Documentation (architecture.md): Created visual Mermaid charts tracing data flows through ewingServer and mapped the parameters exposed by each submodule.\nDetailed Panel Sub-Guides:\n\nWritten simulation.md mapping parameter worksheets loading to active step-wise runs.\nWritten visualization.md charting demographic distributions, spatial substrates, and envelopes.\nWritten utilities.md detailing download safety wrappers, Leaflet GIS explorer features, and developer inspection widgets.\n\nVignette Migration:\n\nRelocated files from the inst/doc/devel_guide/ directory to the vignettes/devel_guide/ directory to prevent them from being deleted during site builds.\nRenamed developer guide files in vignettes/devel_guide/ from .md to .Rmd and injected standard package vignette YAML headers. This enables pkgdown to automatically recognize and build them as articles.\nRemoved the duplicate inst/doc/devel_guide/ directory to clean up the repository.\n\nRelative Link Adjustments:\n\nUpdated the relative links in vignettes/devel_guide/index.Rmd (formerly README.md) to point to .html destinations.\nUpdated the link in root README.md to point to the rendered articles/devel_guide/index.html file.\n\npkgdown & CI/CD Setup:\n\nCreated _pkgdown.yml configuration: Configured website structure, custom navigation dropdown menus under the “Guides” section, and mapped custom articles for the user and developer documentation.\nUpdated .Rbuildignore: Configured patterns to ignore the _pkgdown.yml configuration, .github/ folder, vignettes/devel_guide/ source files, and docs output from the R package bundle.\nUpdated .gitignore: Added docs to ignore the local compiled website output directory.\nCreated .github/workflows/pkgdown.yaml: Set up the official pkgdown GitHub Action workflow to build the website and deploy it to the gh-pages branch on every push.\nRan Rscript -e \"pkgdown::build_site()\" locally and successfully built the site, checking references and page links.\nResolved package dependency compilation bugs by appending missing packages (DT, cowplot, leaflet, leaflet.extras, nhdplusTools, and bslib) to the Imports: field in DESCRIPTION. This ensures that standard installers (such as pak inside the GitHub Actions runner) download these dependencies before R CMD build builds the lazy-loaded databases.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Create Developer Guide for ewing"
+    ]
+  },
+  {
+    "objectID": "devel/logs/devel_guide.html#rationale-for-module-categorization",
+    "href": "devel/logs/devel_guide.html#rationale-for-module-categorization",
+    "title": "Create Developer Guide for ewing",
+    "section": "4. Rationale for Module Categorization",
+    "text": "4. Rationale for Module Categorization\nTo assist developers in navigation, the modules are categorized into three distinct layers:\n\nSimulation & Configuration Layer: Governs input state reading and stepping through stochastic simulations. These modules directly modify the active community state.\nVisual Rendering Layer: Purely read-only graphics display wrappers. They accept simulation results reactively and render plots using ggplot2.\nUtility & Companion Layer: External integration layers (such as saving to disk, mapping geolocations, or inspecting initial states) that operate on top of simulation values.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Create Developer Guide for ewing"
+    ]
+  },
+  {
     "objectID": "devel/publishing.html",
     "href": "devel/publishing.html",
     "title": "Publishing, CI/CD & Shinylive Bundling",
@@ -103,7 +331,7 @@
     "href": "devel/index.html#verification-checklist",
     "title": "Developer & Architecture Guide",
     "section": "Verification Checklist",
-    "text": "Verification Checklist\ndevtools::document()\ndevtools::test()\npkgdown::check_pkgdown()\n\nR Vector Subsetting Safety: Always use !grepl(\"^\\\\s*#'\", lines) (never !grep(...)) when stripping roxygen comments for WebAssembly/Shinylive bundles.\nHistorical Session Logs: Keep raw design/refactor transcripts in inst/chats/ rather than published documentation pages.",
+    "text": "Verification Checklist\ndevtools::document()\ndevtools::test()\npkgdown::check_pkgdown()\n\nR Vector Subsetting Safety: Always use !grepl(\"^\\\\s*#'\", lines) (never !grep(...)) when stripping roxygen comments for WebAssembly/Shinylive bundles.\nDesign & Audit Logs: Point-in-time architecture plans, independent reviews, and refactor logs live in Design & Audit Logs (devel/logs/).",
     "crumbs": [
       "Developer",
       "Developer & Architecture Guide"
@@ -693,6 +921,233 @@
     "crumbs": [
       "Developer",
       "R / Python Parity Contract"
+    ]
+  },
+  {
+    "objectID": "devel/logs/case.html",
+    "href": "devel/logs/case.html",
+    "title": "R Function Naming Standardization (Tidyverse snake_case)",
+    "section": "",
+    "text": "NotePoint-in-Time Record\n\n\n\nThis is a point-in-time design and implementation log recorded on 2026-12-31.\nScope: All R functions, S3 methods, and source filenames in byandell-syseth/ewing\nStyle Standard: Tidyverse Style Guide — Syntax (snake_case for all function/object names; dots . reserved strictly for S3 generic.class methods) and Files (lowercase snake_case .R filenames).",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "R Function Naming Standardization (Tidyverse snake_case)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/case.html#empirical-inventory-of-current-naming-styles-pre-rename",
+    "href": "devel/logs/case.html#empirical-inventory-of-current-naming-styles-pre-rename",
+    "title": "R Function Naming Standardization (Tidyverse snake_case)",
+    "section": "1. Empirical Inventory of Current Naming Styles (Pre-Rename)",
+    "text": "1. Empirical Inventory of Current Naming Styles (Pre-Rename)\nAn automated AST audit of all 80 files in R/ identified 290 top-level objects (286 functions + 4 exported non-function objects), with 156 export(...) and 16 S3method(...) entries in NAMESPACE:\n\n\n\n\n\n\n\n\n\n\n\nNaming Style\nExported Functions\nInternal Functions\nRegistered S3 Methods\nTotal\nNotes\n\n\n\n\nsnake_case\n47\n4\n0\n51\nAlready compliant (plus 1 exported constant: step_size_choices)\n\n\nsingle_word\n2\n10\n0\n12\nAlready compliant (sierpinski, tricoord, rtri, car2tri, tri2car, etc.)\n\n\nS3_method\n0\n0\n16\n16\nCompliant generic.class — keep dots\n\n\nS3_method (mis-exported)\n2\n0\n0\n2\nsummary.ewing, print.summary.ewing — keep names, fix to S3method()\n\n\ndot.case (non-S3)\n9\n63\n0\n72\nLegacy 2002-era engine/helpers — rename to snake_case\n\n\ncamelCase\n88\n39\n0\n127\n87 Shiny apps/modules + readCount + 39 internal helpers (+ 3 exported isleRoyale* aliases)\n\n\nPascalCase\n4\n0\n0\n4\nIsleRoyaleApp, IsleRoyaleInput, IsleRoyaleOutput, IsleRoyaleServer\n\n\nmixed\n0\n2\n0\n2\nbreak.backSpline, ramp.backSpline (R/temp.R)\n\n\nTotal\n152\n118\n16\n286\n(+ 4 non-function exports = 290 top-level objects)\n\n\n\nSource filenames (R/*.R): Of 80 files, 38 were already snake_case or single_word, while 42 used camelCase (23), dot.case (15), or PascalCase (4).",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "R Function Naming Standardization (Tidyverse snake_case)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/case.html#s3-methods-vs.-non-s3-.dot-functions-preserve-vs.-fix",
+    "href": "devel/logs/case.html#s3-methods-vs.-non-s3-.dot-functions-preserve-vs.-fix",
+    "title": "R Function Naming Standardization (Tidyverse snake_case)",
+    "section": "2. S3 Methods vs. Non-S3 .dot Functions (Preserve vs. Fix)",
+    "text": "2. S3 Methods vs. Non-S3 .dot Functions (Preserve vs. Fix)\n\nA. True S3 Methods — Keep generic.class (18 total)\nAll 16 registered S3method() entries in NAMESPACE must retain their dots so R’s UseMethod() dispatch continues to work:\n\nArithmetic & combine: `+.tricoord`, `-.tricoord`, c.ewing\nBase plot / print / summary: plot.ewing, plot.ecosystem_sim, plot.isle_royale_sim, print.ewing_envelopes, summary.ewing_discrete, summary.ewing_envelopes\nggplot2::autoplot: autoplot.ewing, autoplot.ewing_ageclass, autoplot.ewing_envelope, autoplot.ewing_substrate, autoplot.substrate, autoplot.habitat_hex_overlay, autoplot.watershed_hex_overlay\n\n\n\nB. Mis-Exported S3 Methods — Keep Names, Fix NAMESPACE (2 functions)\nIn R/summary_ewing.R, summary.ewing and print.summary.ewing previously used @export summary.ewing and @export print.summary.ewing, causing roxygen2 to emit export(...) instead of S3method(...).\n\nAction: Keep summary.ewing and print.summary.ewing, change tags to plain @export with @method summary ewing / @method print summary.ewing, and regenerate NAMESPACE.\n\n\n\nC. Misleading .default Non-S3 Functions — Rename (2 functions)\nIn R/triangle.R, car2tri.default(x, y) and tri2car.default(aa, bb, cc) looked like S3 .default methods, but neither car2tri() nor tri2car() calls UseMethod().\n\nAction: Renamed to car2tri_xy() and tri2car_abc() (updating R/sierpinski.R).",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "R Function Naming Standardization (Tidyverse snake_case)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/case.html#name-collisions-semantic-disambiguation",
+    "href": "devel/logs/case.html#name-collisions-semantic-disambiguation",
+    "title": "R Function Naming Standardization (Tidyverse snake_case)",
+    "section": "3. Name Collisions & Semantic Disambiguation",
+    "text": "3. Name Collisions & Semantic Disambiguation\n\nA. Hard Collisions Under Naive snake_case Conversion\n\n\n\n\n\n\n\n\n\nConflicting Pair\nSource File\nNaive snake_case\nResolution\n\n\n\n\nIsleRoyaleApp (PascalCase) vs. isleRoyaleApp (camelCase), plus Input/Output/Server\nR/isle_royale_app.R\nisle_royale_app (and _input, _output, _server)\nCanonicalized on isle_royale_app() / isle_royale_{input,output,server}(); removed duplicate isleRoyale* aliases.\n\n\ngetOffspring (camelCase) vs. get.offspring (dot.case)\nR/offspring.R\nget_offspring\nDifferent semantics: renamed getOffspring → get_org_offspring() (species-level lookup) and get.offspring → has_individual_offspring() (individual &gt; 0 check).\n\n\n\n\n\nB. Semantic Near-Collisions Clarified (Internal Helpers)\n\n\n\n\n\n\n\n\nLegacy Pair\nNew Clear Names\nReason\n\n\n\n\ngetOrgAlive vs. get.alive (R/org.R)\nget_org_alive vs. get_alive_on_substrate\nget.alive filters alive individuals on a specific substrate.\n\n\ngetOrgInteract vs. get.interact (R/org.R)\nget_org_interact vs. get_host_interact\nget.interact looks up interaction weights for specific available host IDs.\n\n\ngetOrgFuture (R/org.R) vs. get.future (R/future.R)\nget_org_future vs. sample_future_events\ngetOrgFuture reads the static Future table; get.future samples competing-risk waiting times.\n\n\n\n\n\nC. External Package Collisions\nChecked against base, stats, utils, graphics, grDevices, methods, and all 20 Imports/Suggests packages: 0 collisions found.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "R Function Naming Standardization (Tidyverse snake_case)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/case.html#dynamic-dispatch-parity-traps",
+    "href": "devel/logs/case.html#dynamic-dispatch-parity-traps",
+    "title": "R Function Naming Standardization (Tidyverse snake_case)",
+    "section": "4. Dynamic Dispatch & Parity Traps",
+    "text": "4. Dynamic Dispatch & Parity Traps\n\nReplaced runtime get(paste(\"event\", ..., sep = \".\")) and get(paste(\"host\", ..., sep = \".\")) in R/future_events.R and R/event.R with explicit dispatch_event_handler() and dispatch_host_handler() switch() helpers.\nPreserved all R ↔︎ Python parity data contracts (inst/extdata/*/*.txt filenames, event/parasite tokens \"attack\", \"birth\", \"ecto\", \"endo\", data/ datasets redscale/simdata, and S3 class names).",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "R Function Naming Standardization (Tidyverse snake_case)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/case.html#complete-rename-mapping",
+    "href": "devel/logs/case.html#complete-rename-mapping",
+    "title": "R Function Naming Standardization (Tidyverse snake_case)",
+    "section": "5. Complete Rename Mapping",
+    "text": "5. Complete Rename Mapping\n\nTable A — Exported Core, Thermal & Analysis Functions (10 functions)\n\n\n\nLegacy Name\nNew snake_case\nSource File\n\n\n\n\ninit.simulation\ninit_simulation\nR/init_simulation.R\n\n\ninit.population\ninit_population\nR/init_population.R\n\n\nfuture.events\nfuture_events\nR/future_events.R\n\n\nevent.future\nevent_future\nR/event_future.R\n\n\nfuture.meanvalue\nfuture_meanvalue\nR/future_meanvalue.R\n\n\nreadCount\nread_count\nR/file_count.R\n\n\ntemp.design\ntemp_design\nR/temp_design.R\n\n\ntemp.plot\ntemp_plot\nR/temp_plot.R\n\n\nfive.plot\nfive_plot\nR/five.R\n\n\nfive.show\nfive_show\nR/five.R\n\n\n\n\n\nTable B — Exported Shiny Apps & Modules (75 active functions renamed; 16 retired legacy apps preserved)\n\nFlagship Platforms: sysethol_{app,input,output,server,system}, ecosystem_{app,input,output,server}, isle_royale_{app,input,output,server}\nConcept Explorers: triangle_app, temp_app, five_plot_app, five_show_app, fivetime_app, hexmove_app, hexmove_{input,output,server}\nScale Mode & Controls: scale_mode_{input,server}, event_inspector_{output,server}, snapshot_scrubber_{output,server}, spotlight_banner_{output,server}, age_class_control_{input,server}, axis_unit_{input,server}, substrate_control_{input,server}\nShared Shiny Modules: dist_plot_*, env_plot_*, download_*, future_*, substrate_*, init_*, init_par_*, sim_*, input_app*, input_system*\nLegacy / Archived Apps (preserved untouched for developer reference): origEwing*, ewing*, mult*, simple*\n\n\n\nTable C — Internal Engine & Helper Functions (104 functions)\nRenamed across community.R, sim.R, org.R, event.R, future.R, move.R, events.R, offspring.R, leftist.R, ring.R, file_count.R, init_count.R, init_timing.R, count_join.R, temp.R, init_temp.R, temp_plot.R, spline.R, five.R, future_meanvalue.R, triangle.R, and my.R.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "R Function Naming Standardization (Tidyverse snake_case)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/case.html#confirmed-decisions-dec-31-2026",
+    "href": "devel/logs/case.html#confirmed-decisions-dec-31-2026",
+    "title": "R Function Naming Standardization (Tidyverse snake_case)",
+    "section": "6. Confirmed Decisions (Dec 31, 2026)",
+    "text": "6. Confirmed Decisions (Dec 31, 2026)\n\nQ1: Option A — Full Tidyverse snake_case across both core R functions and active Shiny apps/modules (leaving retired legacy apps origEwingApp, ewingApp, multApp, simpleApp intact for developer reference).\nQ2: Clean break — No .Deprecated() wrappers in R/deprecated.R for renamed functions; removed duplicate isleRoyale* aliases in favor of isle_royale_*.\nQ3: Normalize R/*.R filenames now (Phase 5) in lockstep with demos/shinylive_helpers.R.\nQ4: Confirmed — get_org_offspring() + has_individual_offspring(), plus get_alive_on_substrate(), get_host_interact(), and sample_future_events().",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "R Function Naming Standardization (Tidyverse snake_case)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/case.html#implementation-summary-completed-dec-31-2026",
+    "href": "devel/logs/case.html#implementation-summary-completed-dec-31-2026",
+    "title": "R Function Naming Standardization (Tidyverse snake_case)",
+    "section": "7. Implementation Summary (Completed Dec 31, 2026)",
+    "text": "7. Implementation Summary (Completed Dec 31, 2026)\nAll 5 phases executed cleanly:\n\nPhase 1 (S3 & Dispatch Hygiene): Fixed summary.ewing and print.summary.ewing to proper S3method() exports in NAMESPACE; renamed car2tri.default/tri2car.default → car2tri_xy/tri2car_abc (R/triangle.R, R/sierpinski.R); replaced runtime get(paste(..., sep = \".\")) lookups in R/future_events.R and R/event.R with explicit dispatch_event_handler() and dispatch_host_handler() switch() helpers.\nPhase 2 (Internal Functions): Renamed all 102 remaining internal dot.case, camelCase, and mixed functions across R/ and tests/ (549 AST-exact replacements), resolving the getOffspring/get.offspring collision → get_org_offspring() / has_individual_offspring() and applying semantic clarifications (get_alive_on_substrate, get_host_interact, sample_future_events).\nPhases 3–4 (Exported Core & Active Shiny API): Renamed all 10 exported core/thermal/analysis functions and 75 active Shiny app/module functions to snake_case (273 AST replacements + 118 roxygen lines + 92 doc/demo/_pkgdown.yml lines), removed duplicate isleRoyale* aliases in favor of isle_royale_*, and preserved the 16 retired legacy developer-reference apps.\nPhase 5 (R/*.R Filenames): Normalized all 42 non-snake_case .R filenames in R/ to lowercase snake_case in lockstep with demos/shinylive_helpers.R.\nEmpirical Verification:\n\nPost-rename AST audit: 0 dot.case, 0 PascalCase, 0 mixed, 0 internal camelCase functions; all 18 dot-named functions are registered S3method() entries; only the 16 retired legacy apps remain in camelCase; all 80 R/*.R files are lowercase snake_case/single_word.\ndevtools::test(): 170/170 PASS (0 failures, 0 warnings).\ndevtools::check(args = \"--no-manual\"): 0 errors | 0 warnings | 2 notes (also resolved pre-existing .Rd warnings in five_plot.Rd, temp_design.Rd, and ggplot_ewing_envelopes.Rd).\npkgdown::check_pkgdown(): No problems found.\nquarto render: 21/21 pages rendered cleanly (including all 7 Shinylive WebAssembly demos).\n(Note: Moved inst/doc/chats/ → inst/chats/ because devtools::check() cleans inst/doc/ during vignette building.)",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "R Function Naming Standardization (Tidyverse snake_case)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/docs_redesign.html",
+    "href": "devel/logs/docs_redesign.html",
+    "title": "Documentation Profile Redesign & DocumentTools Sync",
+    "section": "",
+    "text": "NotePoint-in-Time Record\n\n\n\nThis is a point-in-time design/audit log recorded on 2026-12-30. It preserves the function and file names in use at that time (prior to the Tidyverse snake_case rename); see R Function Naming Standardization for the current canonical names.\nThis log records the prompts, decisions, and outcomes for redesigning the ewing pkgdown documentation profile, reorganizing inst/doc/guides/, porting generic patterns upstream to DocumentTools, and simplifying ewing vignettes.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Documentation Profile Redesign & DocumentTools Sync"
+    ]
+  },
+  {
+    "objectID": "devel/logs/docs_redesign.html#prompts-decisions",
+    "href": "devel/logs/docs_redesign.html#prompts-decisions",
+    "title": "Documentation Profile Redesign & DocumentTools Sync",
+    "section": "1. Prompts & Decisions",
+    "text": "1. Prompts & Decisions\n\nNavbar & Guides Consolidation:\n\nSimplified _pkgdown.yml top-left navbar from [intro, reference, demos, articles, news] to [demos, guides, news], moving Get started, Reference, and Predator-Prey Datasets into the Guides dropdown alongside Developer Guide, Technical Guide, and All Guides.\nOption A (articles/ vs. guides/): Because pkgdown (v2.2.1) hardcodes docs/articles/ across its builder, search index, and sitemap, kept docs/articles/ natively, renamed the navbar component key to guides:, and added a lightweight docs/guides/index.html meta-refresh redirect to ../articles/index.html in .github/workflows/pkgdown.yaml.\n\nDisposition of inst/doc/guides/:\n\nPromoted datasets.md → vignettes/datasets.Rmd (under User Documentation).\nMerged demo_guide.md, github_actions.md, and redundant install.md → vignettes/devel_guide/publish.Rmd.\nMoved historical prompt/cleanup logs (devel_guide.md, tech_guide.md, hexmap_cleanup.md) → inst/doc/chats/.\nRemoved the emptied inst/doc/guides/ folder and added ^vignettes/tech_guide$ to .Rbuildignore.\n\nUpstream Generic Sharing (DocumentTools):\n\nPorted generic pkgdown navbar + docs/guides/ redirect, shinylive_helpers.R WebR conventions, and knitr verbatim chunk gotcha to DocumentTools: pkgdown and DocumentTools: GitHub Actions (also fixing the stale inst/doc/demo_guide.md link).\nCreated DocumentTools: Shiny Engineering Patterns (bindCache + action buttons, DT::dataTableOutput inside renderUI, on.exit(dev.off()), tab-aware conditionalPanel, ion.rangeSlider 0-based index offset, web-safe plot clicks) and linked ewing in shiny/README.md.\nAdded dependency decoupling & dual-path inst/extdata resolver guidance to DocumentTools: R Packages.\n\nSimplifying ewing Vignettes:\n\nTrimmed generic boilerplate, raw AI chat transcripts, and stale webr::install() / leafletApp sections from vignettes/devel_guide/{publish,utilities,index}.Rmd and vignettes/tech_guide/{ui,gis}.Rmd, linking out to canonical DocumentTools and DocumentSkills pages.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Documentation Profile Redesign & DocumentTools Sync"
+    ]
+  },
+  {
+    "objectID": "devel/logs/docs_redesign.html#organization-convention-for-instdocchats",
+    "href": "devel/logs/docs_redesign.html#organization-convention-for-instdocchats",
+    "title": "Documentation Profile Redesign & DocumentTools Sync",
+    "section": "2. Organization Convention for inst/doc/chats/",
+    "text": "2. Organization Convention for inst/doc/chats/\n\nKeep living user, developer, and technical documentation in vignettes/ (published via pkgdown).\nKeep one concise topic log per major refactor or design session in inst/doc/chats/ (&lt;topic&gt;.md) capturing prompts, architectural trade-offs, and historical context without bloating the published site.\nIndex all inst/doc/chats/ logs from inst/doc/README.md rather than adding nested subdirectory README.md stubs.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Documentation Profile Redesign & DocumentTools Sync"
+    ]
+  },
+  {
+    "objectID": "devel/logs/index.html",
+    "href": "devel/logs/index.html",
+    "title": "Design & Audit Logs",
+    "section": "",
+    "text": "Point-in-time architecture plans, independent code/ecology audits, and refactor logs for ewing.\n\n\n\n\n\n\nNote\n\n\n\nEach log reflects the repository state on the date it was recorded. Earlier logs preserve pre-rename dot.case/camelCase names for historical traceability; see R Function Naming Standardization for the current Tidyverse snake_case API.\n\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nDate\n\n\n\nTitle\n\n\n\nDescription\n\n\n\nCategories\n\n\n\n\n\n\n\n\nDec 31, 2026\n\n\nR Function Naming Standardization (Tidyverse snake_case)\n\n\nAST audit, S3 method registration fixes, collision resolution, and 5-phase rename to Tidyverse snake_case.\n\n\nNaming, Refactor\n\n\n\n\n\n\nDec 31, 2026\n\n\nReorganize & Modernize ewing (Phases 0–4A)\n\n\nMigration to byandell-syseth, Suggests decoupling, Quarto website architecture, Microscope/Telescope UI, and R/Python parity.\n\n\nArchitecture, Reorganization\n\n\n\n\n\n\nDec 31, 2026\n\n\nIndependent Review of the ewing Reorganization (Phases 0–4A)\n\n\nIndependent software-engineering and population-ecology audit of Phases 0–4A, plus P0/P1/P2 defect resolutions.\n\n\nAudit, Ecology\n\n\n\n\n\n\nDec 30, 2026\n\n\nDocumentation Profile Redesign & DocumentTools Sync\n\n\nNavbar consolidation, vignette simplification, and upstream DocumentTools guidance sync.\n\n\nDocumentation\n\n\n\n\n\n\nDec 29, 2026\n\n\nCreate Developer Guide for ewing\n\n\nPrompts, architecture decisions, and workflow used to build the original Developer Guide.\n\n\nDocumentation, Developer\n\n\n\n\n\n\nDec 29, 2026\n\n\nRemove Extracted hexmap / Leaflet Dependencies\n\n\nCleanup plan removing live Leaflet/hexmap code while preserving offline spatial hex substrate overlays.\n\n\nGIS, Cleanup\n\n\n\n\n\n\nDec 29, 2026\n\n\nCreate Technical Guide & Shinylive Gallery\n\n\nPrompts, math specifications, and deployment decisions for the Technical Guide and Shinylive demos.\n\n\nDocumentation, Shinylive\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs"
+    ]
+  },
+  {
+    "objectID": "devel/logs/review.html",
+    "href": "devel/logs/review.html",
+    "title": "Independent Review of the ewing Reorganization (Phases 0–4A)",
+    "section": "",
+    "text": "NotePoint-in-Time Record\n\n\n\nThis is a point-in-time design/audit log recorded on 2026-12-31. It preserves the function and file names in use at that time (prior to the Tidyverse snake_case rename); see R Function Naming Standardization for the current canonical names.\nReview Panel: Independent Software Engineering & Population Ecology Audit\nScope: Repository state following Phases 0–4A (reorg.qmd)\nGuiding Principle: Fidelity to Bland Ewing’s event-driven competing risks paradigm (Ewing et al., 2002)—where events drive future times (each realized individual event schedules competing next-event times on the leftist-tree priority queue, making elapsed time a consequence of realized events rather than an external driver), in contrast to traditional time-driven population models that advance populations on fixed time ticks.\nVerdict: Strong structural progress on packaging, testing, and site architecture — but two high-severity defects in event-clock tracing and spatial ecosystem coupling directly undercut the event-driven competing-risks principle and should be fixed before relying on Microscope Mode, Isle Royale simulations, or R ↔︎ Python parity.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Independent Review of the ewing Reorganization (Phases 0–4A)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/review.html#executive-scorecard",
+    "href": "devel/logs/review.html#executive-scorecard",
+    "title": "Independent Review of the ewing Reorganization (Phases 0–4A)",
+    "section": "1. Executive Scorecard",
+    "text": "1. Executive Scorecard\n\n\n\n\n\n\n\n\nDimension\nGrade\nSummary\n\n\n\n\nPackaging & Dependency Hygiene\nA-\nDecoupling shiny, bslib, DT, sf, GET, and watershed to Suggests: is a major win; data/*.xlsx and 7 undocumented exports remain.\n\n\nTesting & Parity Foundations\nB\nJumping from 0 to 92 testthat checks is huge, but parity_trace_seed42.csv only locks R determinism (not cross-RNG Python parity) and missed a clock-unit bug in peek_event_queue().\n\n\nDocumentation & Website UX\nA-\nOption A (Quarto top-level + pkgdown reference) and the 3-theme demo gallery are clean and link-verified; however, vignettes/ now duplicates concepts//guides//devel/.\n\n\nMicroscope / Telescope UI/UX\nB-\nScale Mode toggle, 25-state undo buffer, Event Inspector, and Time Scrubber are well-structured, but Spatial Spotlight is still missing and ecosystemApp’s Event Inspector is wired to an un-stepped community.\n\n\nEcological Modeling Fidelity\nC+\nCore host-parasite QPE (future.events) is faithful to Ewing et al. (2002), but run_ecosystem_sim() (Isle Royale) bypasses the competing-risks engine entirely in favor of a hardcoded discrete-time teleportation loop.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Independent Review of the ewing Reorganization (Phases 0–4A)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/review.html#critical-findings-p0-p1-fix-before-shipping-or-splitting",
+    "href": "devel/logs/review.html#critical-findings-p0-p1-fix-before-shipping-or-splitting",
+    "title": "Independent Review of the ewing Reorganization (Phases 0–4A)",
+    "section": "2. Critical Findings (P0 / P1 — Fix Before Shipping or Splitting)",
+    "text": "2. Critical Findings (P0 / P1 — Fix Before Shipping or Splitting)\n\nP0-1. Clock-Unit Bug in peek_event_queue() & step_simulation() (Engineering + Ecology — Resolved Dec 31, 2026)\n\nWhere: R/step_simulation.R vs. R/future.events.R & R/initCount.R.\nThe Defect: In future.events(), species with different physiological clocks (e.g., host in degree-days DD vs. parasite in clock hours hr) are converted to a common calendar timeline via getTime(community, species, species.time) before computing mintime and choosing species.now. However, peek_event_queue() sorts raw mat[\"time\", ] directly across species without calling getTime().\nImpact:\n\npeek_event_queue() can display the wrong species/individual at the top of the queue whenever species use different thermal units.\nWorse, step_simulation(..., trace = TRUE) records next_ev &lt;- peek_event_queue(community, k = 1L) before calling future.events(..., nstep = 1L)—meaning the trace table and Microscope Last Event banner can attribute a step to the wrong species/individual!\n\nFix: Convert per-species times using getTime(community, sp, times) (returning both species_time and common calendar_time, sorted by calendar_time), and capture the actual executed event directly from an internal single-step kernel shared with future.events().\n\n\n\nP0-2. run_ecosystem_sim() Bypasses the Competing-Risks Engine & Teleports Individuals (Ecology + Engineering — Resolved Dec 31, 2026)\n\nWhere: R/ecosystem_sim.R and R/ecosystemApp.R.\nThe Defect:\n\ninit_ecosystem_sim() loads future.moose.txt, future.wolf.txt, and moose.wolf.txt into community, and then run_ecosystem_sim() never calls future.events() on community. Instead, it runs a separate hardcoded discrete-time loop (runif &lt; 0.002, runif &lt; 0.0003, runif &lt; 0.0012) that ignores the input tables displayed in the app’s own Input Data tab.\nEcological flaw: move_pop() relocates moving individuals via sample(seq_len(n_hex), prob = habitat_score), causing moose and wolves to teleport globally across Isle Royale in a single step rather than dispersing to adjacent hex neighbors (violating local movement, home-range, and predator-prey encounter ecology).\nUI bug: Because Phase 3 added an Event Inspector tab to ecosystemApp() wired to sim$community, clicking +1/+5/+20 in IsleRoyaleApp advances moose_pop/wolf_pop while the Event Inspector’s leftist tree stays frozen at step 0.\n\nFix: Either (a) drive ecosystem_sim through the real future.events() / step_simulation() engine mapped onto a hex-adjacency graph (with local neighbor dispersal weighted by adjacent hex habitat_score), or (b) explicitly label ecosystem_sim as a prototype discrete-time spatial demo and hide the leftist-tree Event Inspector in ecosystemApp until the engines are unified.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Independent Review of the ewing Reorganization (Phases 0–4A)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/review.html#software-engineering-critique-p1-p2",
+    "href": "devel/logs/review.html#software-engineering-critique-p1-p2",
+    "title": "Independent Review of the ewing Reorganization (Phases 0–4A)",
+    "section": "3. Software Engineering Critique (P1 / P2)",
+    "text": "3. Software Engineering Critique (P1 / P2)\n\nP1-1. step_simulation() Loop Overhead & Snapshot Bloat (Resolved Dec 31, 2026)\n\nWhere: R/step_simulation.R.\nIssue: When trace = TRUE, step_simulation() calls future.events(..., nstep = 1L, refresh = 1L) inside an R for loop. Each step re-runs initCount(), init.timing(), fini.timing(), setEvents(\"final\"), and appends a full ewing_snapshot() to community$plot. That is fine for n = 1..20, but scales poorly for larger traces and inflates community$plot memory.\nRecommendation: Extract a lightweight internal step_one_event(community, species) kernel called by both future.events() and step_simulation(), recording trace rows in-memory without re-initializing counters/timings per step.\n\n\n\nP1-2. Dual Documentation Source of Truth (vignettes/ vs. Quarto Root) (Resolved Dec 31, 2026)\n\nWhere: vignettes/{ewing.Rmd, datasets.Rmd, devel_guide/*, tech_guide/*} vs. concepts/, guides/, devel/.\nIssue: Phases 2 and 4A created crisp, concise Quarto pages, but left 14 legacy .Rmd files in vignettes/ (including vignettes/devel_guide/ and vignettes/tech_guide/). Any future edit must now be made in two places or the two trees will diverge.\nRecommendation: Keep only 1–2 lean CRAN-facing vignettes in vignettes/ (e.g., a trimmed ewing.Rmd quickstart that points to the Quarto website) and retire/archive vignettes/devel_guide/ and vignettes/tech_guide/ once devel/ covers any remaining technical details.\n\n\n\nP1-3. Unresolved R CMD check Warnings & Packaging Rough Edges (Resolved Dec 31, 2026)\n\ndata/ still contains 4 Excel workbooks (default.xlsx, small.xlsx, smaller.xlsx, smallerb.xlsx), triggering an R CMD check WARNING (Files not of a type allowed in a 'data' directory). These belong in inst/extdata/.\n7 exported functions still lack .Rd entries (tricoord, sierpinski, five.plot, five.show, ggplot_current, readCount, print.summary.ewing), and R/ewing_discrete.R / R/ewing_envelope.R still carry duplicated aliases.\ndemos/shinylive_helpers.R bundles 48+ raw R/*.R files via text concatenation into every {shinylive-r} block—fragile against function ordering or missing helper files (as seen when utils_deps.R and scale_mode_module.R had to be manually appended). A small automated test verifying that every render_standalone_app() output parses and evaluates cleanly in a fresh R environment would prevent silent WebR regressions.\n\n\n\nP2-1. Cross-Language Parity Fixtures Are R-RNG-Bound (Resolved Dec 31, 2026 — added RNG-free deterministic competing-risks & thermal-spline fixtures plus a 40-run RNG-independent stochastic ensemble fixture parity_ensemble_stats.csv verified within \\(\\pm 4\\,\\text{SE}\\))\n\nWhere: tests/testthat/fixtures/parity_trace_seed42.csv and devel/parity-contract.qmd.\nIssue: parity_tricoord.csv is genuinely cross-language, but parity_queue_seed42.csv and parity_trace_seed42.csv depend on R’s Mersenne-Twister stream. A Python port using NumPy PCG64 cannot match them row-for-row.\nRecommendation: Add a deterministic uniform-replay fixture (or a small statistical ensemble parity test, e.g., verifying mean/SD stage trajectories over 100 runs agree within Monte Carlo error) alongside the schema check.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Independent Review of the ewing Reorganization (Phases 0–4A)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/review.html#population-ecology-critique-p1-p2",
+    "href": "devel/logs/review.html#population-ecology-critique-p1-p2",
+    "title": "Independent Review of the ewing Reorganization (Phases 0–4A)",
+    "section": "4. Population Ecology Critique (P1 / P2)",
+    "text": "4. Population Ecology Critique (P1 / P2)\n\nP1-4. Mathematical Specification of Competing Risks & Thermal Clocks Is Too High-Level (Resolved Dec 31, 2026)\n\nWhere: concepts/competing-risks.qmd and concepts/geometry-thermal.qmd.\nIssue: An ecologist reading the new Concepts section gets a clear narrative overview, but cannot see the actual mathematical model:\n\nWhat probability distribution generates stage waiting times? (How do the 5-parameter spline quantiles in five.plot/five.show map uniform draws to waiting times, and how do competing hazards combine?)\nHow does event.attack model functional response (Holling Type I/II/III? Local substrate density vs. global search?), host-stage susceptibility, and sex allocation?\nAre there density-dependent limits (carrying capacity) in the host-parasite model, or can populations explode exponentially when parasites go extinct?\n\nRecommendation: Add concise mathematical equations (2–3 display blocks) and a concrete worked table excerpt from future.host.txt / future.parasite.txt to concepts/competing-risks.qmd.\n\n\n\nP2-2. Microscope Mode Lacks Visual Spatial Spotlight (Resolved Dec 31, 2026 — added spotlightBannerOutput/Server directly above the Substrate Plot tab in sysetholApp and ecosystemApp)\n\nWhere: R/scale_mode_module.R and R/sysetholApp.R.\nIssue: The plan promised a Spatial Spotlight (dimming background individuals and highlighting the acting individual and its movement vector on the substrate plot). Currently, Microscope Mode shows the event in a separate Event Inspector tab rather than alongside/overlaid on the Substrate Plots tab—forcing the ecologist to flip tabs to connect which event fired with where it happened in space.\nRecommendation: Show the 1-line Last Event banner above the Substrate Plot in Microscope Mode and highlight the active substrate patch (e.g., bold border or accent color) directly on the spatial plot.\n\n\n\nP2-3. Biological Calibration & Uncertainty Diagnostics (Resolved Dec 31, 2026 — added ewing_extinction() and ggplot_phase_plane() in R/diagnostics.R, documented in guides/ensembles.qmd, and verified in test-diagnostics.R)\n\nIn guides/ensembles.qmd, ewing_envelopes() (GET global rank envelopes) is a strong statistical tool for functional trajectories, but ecologists also need summary diagnostics: extinction probability over time, time-to-extinction distributions, and phase-plane (host vs. parasite) trajectories to assess predator-prey cycles vs. boom-bust extinctions.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Independent Review of the ewing Reorganization (Phases 0–4A)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/review.html#what-worked-well-strengths-to-preserve",
+    "href": "devel/logs/review.html#what-worked-well-strengths-to-preserve",
+    "title": "Independent Review of the ewing Reorganization (Phases 0–4A)",
+    "section": "5. What Worked Well (Strengths to Preserve)",
+    "text": "5. What Worked Well (Strengths to Preserve)\n\nClean Headless Core (Suggests: Decoupling): Separating shiny, bslib, DT, sf, GET, and watershed from Imports: is the single most impactful architectural improvement—making ewing fast to install, CI-friendly, and aligned with a modular Python core.\nProducer–Consumer watershed Boundary: Delegating live USGS/OSM/Leaflet extraction to byandell-envsys/watershed while consuming offline site bundles eliminates code drift and keeps WebAssembly demos viable.\nOption A Website Architecture & Themed Demo Gallery: Unified Quarto navigation + pkgdown scoped to reference/ + 3 thematic demo grids dramatically improved discoverability (0 broken internal links across 81 rendered HTML pages).\nDeveloper-Preserving Deprecation: Keeping legacy apps (origEwingApp, ewingApp, multApp, simpleApp) intact under a dedicated Legacy & Archived Apps section respects institutional memory without cluttering user docs.\nReproducible Regression Baseline: Growing from 0 to 92 testthat checks immediately surfaced real API quirks and provides a safety net for fixing the P0 findings above.",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Independent Review of the ewing Reorganization (Phases 0–4A)"
+    ]
+  },
+  {
+    "objectID": "devel/logs/review.html#recommended-priority-action-list",
+    "href": "devel/logs/review.html#recommended-priority-action-list",
+    "title": "Independent Review of the ewing Reorganization (Phases 0–4A)",
+    "section": "6. Recommended Priority Action List",
+    "text": "6. Recommended Priority Action List\n\nFix P0-1 (R/step_simulation.R) (Done): Normalized times via scalar getTime() in peek_event_queue(), moved event tracing inline inside future.events(..., trace = FALSE), and fixed initCount() so append = TRUE preserves the active thermal spline (step(3) + step(2) == step(5)).\nResolve P0-2 (R/ecosystem_sim.R & R/ecosystemApp.R) (Done): Completed inst/extdata/isle_royale/ tables and refactored run_ecosystem_sim() to run natively on future.events(..., trace = TRUE) with local hex-neighbor dispersal (hex_neighbors) and live Event Inspector updates (135/135 testthat checks passing; see reorg.qmd).\nFinish R CMD check Hygiene (Done): Relocated data/*.xlsx → inst/extdata/workbooks/ (filtered from available_ecosystems()), documented all 7 remaining exported functions (tricoord, sierpinski, five.plot, five.show, ggplot_current, readCount, print.summary.ewing), cleaned ewing_discrete.Rd aliases, and added tests/testthat/test-shinylive-helpers.R parsing all 7 demos (150/150 testthat checks passing).\nRetire Duplicate Vignettes & Enrich Math Docs (Done): Retired vignettes/devel_guide/, vignettes/tech_guide/, and vignettes/datasets.Rmd, streamlined vignettes/ewing.Rmd, and enriched concepts/competing-risks.qmd and concepts/geometry-thermal.qmd with competing-risks hazard/spline and degree-day equations. (Remaining P2 follow-ups: Microscope Spatial Spotlight overlay, cross-RNG statistical/uniform-replay parity tests, and extinction/phase-plane diagnostics.)",
+    "crumbs": [
+      "Developer",
+      "Design & Audit Logs",
+      "Independent Review of the ewing Reorganization (Phases 0–4A)"
     ]
   }
 ]

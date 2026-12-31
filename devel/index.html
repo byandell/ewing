@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ba607cfecd353f746fd7cd6096686cd7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d7a77bbf7f14571756054bcc26ce8be5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -202,6 +202,59 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Publishing, CI/CD &amp; Shinylive Bundling</span></a>
   </div>
 </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../devel/logs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Design &amp; Audit Logs</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Design &amp; Audit Logs">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../devel/logs/case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R Function Naming Standardization (Tidyverse snake_case)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../devel/logs/review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Independent Review of the ewing Reorganization (Phases 0–4A)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../devel/logs/reorg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reorganize &amp; Modernize ewing (Phases 0–4A)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../devel/logs/docs_redesign.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Documentation Profile Redesign &amp; DocumentTools Sync</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../devel/logs/devel_guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Create Developer Guide for ewing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../devel/logs/tech_guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Create Technical Guide &amp; Shinylive Gallery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../devel/logs/hexmap_cleanup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Remove Extracted hexmap / Leaflet Dependencies</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -282,7 +335,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>pkgdown<span class="sc">::</span><span class="fu">check_pkgdown</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong>R Vector Subsetting Safety</strong>: Always use <code>!grepl("^\\s*#'", lines)</code> (never <code>!grep(...)</code>) when stripping roxygen comments for WebAssembly/Shinylive bundles.</li>
-<li><strong>Historical Session Logs</strong>: Keep raw design/refactor transcripts in <code>inst/chats/</code> rather than published documentation pages.</li>
+<li><strong>Design &amp; Audit Logs</strong>: Point-in-time architecture plans, independent reviews, and refactor logs live in <a href="../devel/logs/index.html">Design &amp; Audit Logs</a> (<code>devel/logs/</code>).</li>
 </ul>
 
 

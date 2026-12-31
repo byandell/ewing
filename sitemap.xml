@@ -1,87 +1,119 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://byandell-syseth.github.io/ewing/devel/logs/tech_guide.html</loc>
+    <lastmod>2026-12-31T21:57:47.112Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/devel/logs/reorg.html</loc>
+    <lastmod>2026-12-31T21:57:47.112Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/devel/logs/hexmap_cleanup.html</loc>
+    <lastmod>2026-12-31T21:57:47.112Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/devel/logs/devel_guide.html</loc>
+    <lastmod>2026-12-31T21:57:47.112Z</lastmod>
+  </url>
+  <url>
     <loc>https://byandell-syseth.github.io/ewing/devel/publishing.html</loc>
-    <lastmod>2026-12-31T21:27:57.035Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.112Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/devel/index.html</loc>
-    <lastmod>2026-12-31T21:27:57.034Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.111Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/demos/tempApp.html</loc>
-    <lastmod>2026-12-31T21:27:57.034Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.111Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/demos/index.html</loc>
-    <lastmod>2026-12-31T21:27:57.034Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.111Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/demos/fiveShowApp.html</loc>
-    <lastmod>2026-12-31T21:27:57.020Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.096Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/demos/IsleRoyaleApp.html</loc>
-    <lastmod>2026-12-31T21:27:57.020Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.096Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/guides/index.html</loc>
-    <lastmod>2026-12-31T21:27:57.035Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.113Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/guides/ecosystems.html</loc>
-    <lastmod>2026-12-31T21:27:57.035Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.113Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/concepts/motivation.html</loc>
-    <lastmod>2026-12-31T21:27:57.019Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.096Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/concepts/geometry-thermal.html</loc>
-    <lastmod>2026-12-31T21:27:57.019Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.096Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/index.html</loc>
-    <lastmod>2026-12-31T21:27:57.035Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.113Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/concepts/competing-risks.html</loc>
-    <lastmod>2026-12-31T21:27:57.018Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.095Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/concepts/index.html</loc>
-    <lastmod>2026-12-31T21:27:57.019Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.096Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/guides/datasets.html</loc>
-    <lastmod>2026-12-31T21:27:57.035Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.112Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/guides/ensembles.html</loc>
-    <lastmod>2026-12-31T21:27:57.035Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.113Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/guides/quickstart.html</loc>
-    <lastmod>2026-12-31T21:27:57.035Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.113Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/demos/fivePlotApp.html</loc>
-    <lastmod>2026-12-31T21:27:57.020Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.096Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/demos/hexmoveApp.html</loc>
-    <lastmod>2026-12-31T21:27:57.020Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.096Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/demos/sysetholApp.html</loc>
-    <lastmod>2026-12-31T21:27:57.034Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.111Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/demos/triangleApp.html</loc>
-    <lastmod>2026-12-31T21:27:57.034Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.111Z</lastmod>
   </url>
   <url>
     <loc>https://byandell-syseth.github.io/ewing/devel/parity-contract.html</loc>
-    <lastmod>2026-12-31T21:27:57.035Z</lastmod>
+    <lastmod>2026-12-31T21:57:47.112Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/devel/logs/case.html</loc>
+    <lastmod>2026-12-31T21:57:47.112Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/devel/logs/docs_redesign.html</loc>
+    <lastmod>2026-12-31T21:57:47.112Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/devel/logs/index.html</loc>
+    <lastmod>2026-12-31T21:57:47.112Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/devel/logs/review.html</loc>
+    <lastmod>2026-12-31T21:57:47.112Z</lastmod>
   </url>
 </urlset>
