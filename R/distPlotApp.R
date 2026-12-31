@@ -6,6 +6,9 @@
 #' @param title Application title
 #' @param id module ID string
 #' @param simres reactive simulation state holding the active `ewing` data object
+#' @param x_var Optional reactive or character string (`"step"` or `"time"`).
+#' @param total Optional reactive or logical; include total population curve.
+#' @param norm Optional reactive or logical; normalize counts.
 #' @export
 #' @importFrom utils write.csv
 #' @importFrom stringr str_remove

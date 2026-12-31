@@ -21,6 +21,12 @@ distPlotOutput(id)
 \item{id}{module ID string}
 
 \item{simres}{reactive simulation state holding the active `ewing` data object}
+
+\item{x_var}{Optional reactive or character string (`"step"` or `"time"`).}
+
+\item{total}{Optional reactive or logical; include total population curve.}
+
+\item{norm}{Optional reactive or logical; normalize counts.}
 }
 \description{
 Shiny UI components and module server logic for visualizing population age-class 

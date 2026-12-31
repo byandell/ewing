@@ -1,0 +1,58 @@
+---
+title: "R / Python Parity Contract"
+---
+
+This specification defines the language-neutral data schemas, spatial bundle format, and golden-seed test fixtures shared between the R `ewing` package and its modular Python counterpart.
+
+## 1. Input Configuration Tables (`inst/extdata/<site>/`)
+
+Every ecosystem configuration directory contains tab- or whitespace-delimited plain-text tables:
+
+| File | Role | Required Columns |
+| :--- | :--- | :--- |
+| `organism.features.txt` | Species registry & traits | `species`, `units` (`DD` or `hr`), `subclass`, `move`, `offspring`, `attack`, `parasite` |
+| `future.<species>.txt` | Competing-risks life-stage graph | `current`, `future`, `event` (`future`, `birth`, `death`, `attack`), `ageclass`, timing parameters |
+| `<host>.<parasite>.txt` | Dyadic interaction matrix | Host stage rows × parasite interaction weights / attack probabilities |
+| `substrate.substrate.txt` | Patch adjacency matrix | Square binary (`0`/`1`) connectivity matrix across substrate elements |
+| `substrate.<species>.txt` | Species movement & placement weights | `substrate`, `side`, `init`, `find`, `move`, destination weight columns |
+| `temperature.base.txt`, `temperature.par.txt` | Thermal regime baselines | Base temperatures and daily min/max spline parameters |
+
+## 2. Offline Spatial Site-Bundle Contract (`watershed` → `ewing`)
+
+Landscape geometry is produced by [`byandell-envsys/watershed`](https://github.com/byandell-envsys/watershed) (in R or Python) and consumed offline by `ewing` / `ewingGIS`:
+
+- **`<site>_layer.{rds,geojson}`**: Single landscape boundary polygon (WGS84 / EPSG:4326).
+- **`<site>_features.{rds,geojson}`**: Habitat polygons with a categorical `habitat_type` column (`Lake/Pond`, `Waterway`, `Bog/Wetland`, `Forest`, etc.).
+- **`<site>_landmarks.{rds,geojson}`**: Optional point geometries with a `name` column.
+- **Separation of concerns**: `watershed` produces generic boundaries, feature clips, and hex meshes; `ewing` / `ewingGIS` maps `habitat_type` to species-specific suitability weights and organism movement probabilities.
+
+## 3. Event Queue & Trace Contract
+
+Both R (`peek_event_queue()`, `step_simulation(..., trace = TRUE)`) and Python expose identical tabular schemas:
+
+### Event Queue (`peek_event_queue`)
+Ordered ascending by `(time, species, id)`:
+
+| Column | Type | Description |
+| :--- | :--- | :--- |
+| `species` | `string` | Species identifier (`"host"`, `"parasite"`, etc.) |
+| `id` | `int` | 1-based individual column/slot index in the species population |
+| `time` | `float` | Scheduled next-event time in the species' clock units |
+| `stage` | `string` | Current life-stage label |
+| `event_type` | `string` | Event handler (`"future"`, `"birth"`, `"death"`, `"attack"`) |
+| `substrate` | `int \| null` | Current substrate patch index |
+
+### Executed Event Trace (`step_simulation(..., trace = TRUE)`)
+Appends `step` (`int`, 1-based monotonic step index) and `alive` (`int`, post-step surviving count for `species`) to the columns above.
+
+## 4. Golden-Seed Parity Fixtures (`tests/testthat/fixtures/`)
+
+Reproducible CSV/JSON fixtures are checked into `tests/testthat/fixtures/` and verified by `tests/testthat/test-parity-fixtures.R`:
+
+- **`parity_tricoord.csv`**: Exact algebraic test vectors for `tricoord` addition and subtraction ($a + b + c = 0$, zero RNG dependence — must match bit-for-bit in R and Python).
+- **`parity_queue_seed42.csv`**: Top-5 initial event queue from `set.seed(42); init.simulation(count = c(20, 10))`.
+- **`parity_trace_seed42.csv`**: 10-step event trace from `step_simulation(sim0, n = 10, trace = TRUE)`.
+- **`parity_manifest.json`**: Machine-readable manifest of schema versions, seed, initial counts, and expected row counts.
+
+> [!NOTE]
+> Because R's Mersenne-Twister and Python/NumPy's PCG64 produce different pseudorandom streams from the same integer seed, `parity_tricoord.csv` validates bit-for-bit arithmetic parity, while `parity_queue_seed42.csv` and `parity_trace_seed42.csv` lock R determinism and provide the exact column schema, monotonic-clock, and stage-transition invariants that Python `pytest` suites should assert (or match bit-for-bit if replaying pre-drawn uniforms).

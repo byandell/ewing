@@ -3,8 +3,6 @@
 \name{ggplot_ewing}
 \alias{ggplot_ewing}
 \alias{autoplot.ewing}
-\alias{ggplot_ewing_ageclass}
-\alias{autoplot.ewing_ageclass}
 \alias{plot.ewing}
 \title{ggplot of Ewing simulation model age classes}
 \usage{
@@ -15,6 +13,14 @@ ggplot_ewing(object, step = 0, ageclass = TRUE, substrate = !ageclass, ...)
 \method{plot}{ewing}(x, ...)
 }
 \arguments{
+\item{object}{object of class \code{ewing} or \code{ewing_snapshot}}
+
+\item{step}{simulation step index for snapshot extraction}
+
+\item{ageclass}{logical; plot age-class distribution if \code{TRUE}}
+
+\item{substrate}{logical; plot substrate distribution if \code{TRUE}}
+
 \item{...}{other plot parameters}
 
 \item{x}{object of class \code{ewing} with population data by species}

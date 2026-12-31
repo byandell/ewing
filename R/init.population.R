@@ -22,6 +22,7 @@
 #' randomly)
 #' @param init.weight initial weights for life stages (default taken for
 #' organism features)
+#' @param messages logical; print initialization messages if \code{TRUE}
 #' @param ... not used
 #' @return \item{comp1 }{Description of `comp1'} \item{comp2 }{Description of
 #' `comp2'} ...

@@ -48,8 +48,8 @@
 #' @param extinct stop when first specied becomes extinct
 #' @param timeit record timing by event
 #' @param debugit detailed debug for advanced users
-#' @param plotit new plot at each refresh
-#' @param ggplots use ggplot if `TRUE` and `plotit` is `TRUE`
+#' @param messages logical; print progress refresh messages if \code{TRUE}
+#' @param append logical or \code{NULL}; append to existing simulation counts
 #' @return List containing the following items: \item{pop}{updated community of
 #' species} \item{org}{organism information (from \code{init.simulation}}
 #' \item{temp}{temperature and time curve structure} \item{count}{simulation

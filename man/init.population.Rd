@@ -47,6 +47,8 @@ randomly)}
 \item{init.weight}{initial weights for life stages (default taken for
 organism features)}
 
+\item{messages}{logical; print initialization messages if \code{TRUE}}
+
 \item{...}{not used}
 }
 \value{

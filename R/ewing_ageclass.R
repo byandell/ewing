@@ -11,6 +11,8 @@
 #' @param object object of class \code{ewing_ageclass}
 #' @param main plot main title
 #' @param title plot title
+#' @param x_var Character string (`"step"` or `"time"`) selecting the horizontal axis.
+#' @param time_unit Character label for time units on the horizontal axis.
 #' @param ... extra parameters not used
 #' @author Brian S. Yandell, \email{yandell@@stat.wisc.edu}
 #' @seealso \code{\link{init.simulation}}, \code{\link{future.events}},

@@ -2,9 +2,7 @@
 % Please edit documentation in R/initTemp.R
 \name{initTemp}
 \alias{initTemp}
-\alias{TemperatureBase}
-\alias{TemperaturePar}
-\title{temperature data tables for simulation}
+\title{Initialize Temperature Regime for Simulation}
 \format{
 \code{TemperatureBase} is a data frame with one or more daily
 baseline temperatures. \describe{ \item{Day}{day on which baseline begins}
@@ -29,6 +27,21 @@ initTemp(
   datafile = "",
   ...
 )
+}
+\arguments{
+\item{community}{An \code{ewing} simulation community object.}
+
+\item{lo.hour}{Starting hour for temperature interpolation.}
+
+\item{hi.hour}{Ending hour for temperature interpolation.}
+
+\item{days}{Number of days to simulate.}
+
+\item{messages}{Logical; print temperature bounds if \code{TRUE}.}
+
+\item{datafile}{Optional data directory or workbook path.}
+
+\item{...}{Additional arguments.}
 }
 \description{
 Used internally by \code{init.simulation} to initialize temperature regime

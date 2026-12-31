@@ -42,6 +42,10 @@ species}
 \item{main}{plot main title}
 
 \item{title}{plot title}
+
+\item{x_var}{Character string (`"step"` or `"time"`) selecting the horizontal axis.}
+
+\item{time_unit}{Character label for time units on the horizontal axis.}
 }
 \description{
 Ravel counts to produce one comprehensive data frame across species

@@ -24,7 +24,7 @@ Live USGS HUC subwatershed discovery, OpenStreetMap feature extraction, and inte
 To support a modular Python port alongside R:
 
 - `peek_event_queue()` and `step_simulation(..., trace = TRUE)` expose a deterministic, tabular event-trace contract (`step`, `species`, `id`, `time`, `stage`, `event_type`, `substrate`, `alive`).
-- Golden-seed regression tests in `tests/testthat/` verify reproducibility across initialization, incremental stepping, `tricoord` algebra, thermal splines, and `ecosystem_sim`.
+- Golden-seed regression tests in `tests/testthat/` and portable CSV/JSON fixtures in `tests/testthat/fixtures/` verify reproducibility across initialization, incremental stepping, `tricoord` algebra, thermal splines, and `ecosystem_sim`. See the full [R / Python Parity Contract](parity-contract.qmd).
 
 ## Legacy & Archived Apps (Developer Reference)
 

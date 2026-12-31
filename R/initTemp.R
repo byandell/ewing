@@ -1,13 +1,18 @@
 ##########################################################################################
 ### simulation temperature administration
 ##########################################################################################
-#' temperature data tables for simulation
+#' Initialize Temperature Regime for Simulation
 #' 
 #' Used internally by \code{init.simulation} to initialize temperature regime
 #' for simulation.
 #' 
-#' 
-#' @aliases TemperatureBase TemperaturePar
+#' @param community An \code{ewing} simulation community object.
+#' @param lo.hour Starting hour for temperature interpolation.
+#' @param hi.hour Ending hour for temperature interpolation.
+#' @param days Number of days to simulate.
+#' @param messages Logical; print temperature bounds if \code{TRUE}.
+#' @param datafile Optional data directory or workbook path.
+#' @param ... Additional arguments.
 #' @format \code{TemperatureBase} is a data frame with one or more daily
 #' baseline temperatures. \describe{ \item{Day}{day on which baseline begins}
 #' \item{Time}{time in hours from midnight} \item{Base}{temperature offset in

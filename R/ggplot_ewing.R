@@ -3,7 +3,11 @@
 #' GGPlot of various aspects of simulation.
 #' 
 #' 
-#' @aliases ggplot_ewing autoplot.ewing ggplot_ewing_ageclass autoplot.ewing_ageclass
+#' @aliases ggplot_ewing autoplot.ewing
+#' @param object object of class \code{ewing} or \code{ewing_snapshot}
+#' @param step simulation step index for snapshot extraction
+#' @param ageclass logical; plot age-class distribution if \code{TRUE}
+#' @param substrate logical; plot substrate distribution if \code{TRUE}
 #' @param ... other plot parameters
 #' @param x object of class \code{ewing} with population data by species
 #' @author Brian S. Yandell, \email{yandell@@stat.wisc.edu}

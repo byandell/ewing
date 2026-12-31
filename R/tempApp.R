@@ -72,7 +72,7 @@ tempApp <- function(community = NULL, title = "Daily Temperature Design Explorer
         ),
         shiny::div(
           style = "margin-bottom: 6px;",
-          shiny::span("Temperatures °F (Y):", style = "font-weight: 600; color: #7209b7; display: block; margin-bottom: 2px;"),
+          shiny::span("Temperatures \u00b0F (Y):", style = "font-weight: 600; color: #7209b7; display: block; margin-bottom: 2px;"),
           shiny::textInput("y_coords", NULL, value = paste(round(init_high$y, 1), collapse = ", "))
         ),
         shiny::div(style = "border-top: 1px solid rgba(0,0,0,0.1); margin: 6px 0;"),
@@ -306,7 +306,7 @@ tempApp <- function(community = NULL, title = "Daily Temperature Design Explorer
       graphics::par(bg = "white", col.axis = "#495057", col.lab = "#212529", col.main = "#1a73e8", fg = "#cccccc")
       graphics::plot(pred_x, pred_high, type = "l", col = "#dc3545", lwd = 3,
                      xlim = x_range, ylim = y_range,
-                     xlab = "Day", ylab = "Temperature (°F)",
+                     xlab = "Day", ylab = "Temperature (\u00b0F)",
                      main = "Daily High & Low Temperature Splines",
                      panel.first = graphics::grid(col = "#e9ecef", lty = 1))
       

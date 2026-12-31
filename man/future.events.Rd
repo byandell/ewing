@@ -38,11 +38,11 @@ future.events(
 
 \item{debugit}{detailed debug for advanced users}
 
+\item{messages}{logical; print progress refresh messages if \code{TRUE}}
+
+\item{append}{logical or \code{NULL}; append to existing simulation counts}
+
 \item{...}{additional arguments passed to `initCount`}
-
-\item{plotit}{new plot at each refresh}
-
-\item{ggplots}{use ggplot if `TRUE` and `plotit` is `TRUE`}
 }
 \value{
 List containing the following items: \item{pop}{updated community of

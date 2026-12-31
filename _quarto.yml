@@ -54,6 +54,7 @@ website:
       style: docked
       contents:
         - devel/index.qmd
+        - devel/parity-contract.qmd
         - devel/publishing.qmd
 
 format:
