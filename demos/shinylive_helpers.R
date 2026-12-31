@@ -9,17 +9,17 @@ render_standalone_app <- function(app_name, height = 800) {
   # Standard webR pre-installed libraries
   cat("library(shiny)\n")
   cat("library(bslib)\n")
-  if (app_name %in% c("triangleApp", "hexmoveApp", "sysetholApp", "IsleRoyaleApp")) {
+  if (app_name %in% c("triangle_app", "hexmove_app", "sysethol_app", "isle_royale_app")) {
     cat("library(ggplot2)\n")
     cat("library(cowplot)\n")
   }
-  if (app_name %in% c("hexmoveApp", "sysetholApp", "tempApp", "IsleRoyaleApp")) {
+  if (app_name %in% c("hexmove_app", "sysethol_app", "temp_app", "isle_royale_app")) {
     cat("library(dplyr)\n")
     cat("library(tidyr)\n")
     cat("library(tibble)\n")
     cat("library(rlang)\n")
   }
-  if (app_name %in% c("fivePlotApp", "fiveShowApp", "tempApp", "sysetholApp")) {
+  if (app_name %in% c("five_plot_app", "five_show_app", "temp_app", "sysethol_app")) {
     cat("library(splines)\n")
   }
   cat("library(stats)\n")
@@ -32,7 +32,7 @@ render_standalone_app <- function(app_name, height = 800) {
   ir_dir <- if (dir.exists("inst/extdata/isle_royale")) "inst/extdata/isle_royale" else if (dir.exists("../inst/extdata/isle_royale")) "../inst/extdata/isle_royale" else file.path("..", "..", "inst", "extdata", "isle_royale")
   
   # Auto-include default data tables for apps that require simulation datasets
-  if (app_name %in% c("sysetholApp", "hexmoveApp", "tempApp")) {
+  if (app_name %in% c("sysethol_app", "hexmove_app", "temp_app")) {
     data_files <- list.files(default_dir, pattern = "\\.txt$", full.names = TRUE)
     for (f in data_files) {
       tbl_name <- sub("\\.txt$", "", basename(f))
@@ -46,8 +46,8 @@ render_standalone_app <- function(app_name, height = 800) {
     }
   }
   
-  # Auto-include Isle Royale data tables for IsleRoyaleApp
-  if (app_name == "IsleRoyaleApp") {
+  # Auto-include Isle Royale data tables for isle_royale_app
+  if (app_name == "isle_royale_app") {
     cat("# --- Auto-Included Isle Royale Datasets List ---\n")
     cat("isle_royale_datasets <- list()\n")
     ir_files <- list.files(ir_dir, pattern = "\\.txt$", full.names = TRUE)
@@ -92,32 +92,32 @@ render_standalone_app <- function(app_name, height = 800) {
   sim_core_files <- c(
     "utils_deps.R", "scale_mode_module.R", "diagnostics.R", "spline.R", "triangle.R", "substrate_triangle.R", "ewing_substrate.R",
     "ewing_ageclass.R", "ewing_envelope.R", "ewing_snapshot.R", "temp.R",
-    "initTemp.R", "temp.design.R", "temp.plot.R", "my.R", "Org.R",
-    "organism.features.R", "future.R", "future.host.R", "future.meanvalue.R",
-    "substrate.host.R", "host.parasite.R", "simdata.R", "redscale.R",
-    "init.simulation.R", "init.population.R", "init.timing.R", "initCount.R",
-    "future.events.R", "step_simulation.R", "event.R", "event.future.R", "Events.R", "leftist.R",
-    "community.R", "c.ewing.R", "move.R", "offspring.R", "sim.R", "simple.R",
-    "ring.R", "sierpinski.R", "fileCount.R", "count.join.R", "summary.ewing.R",
+    "init_temp.R", "temp_design.R", "temp_plot.R", "my.R", "org.R",
+    "organism_features.R", "future.R", "future_host.R", "future_meanvalue.R",
+    "substrate_host.R", "host_parasite.R", "simdata.R", "redscale.R",
+    "init_simulation.R", "init_population.R", "init_timing.R", "init_count.R",
+    "future_events.R", "step_simulation.R", "event.R", "event_future.R", "events.R", "leftist.R",
+    "community.R", "c_ewing.R", "move.R", "offspring.R", "sim.R", "simple.R",
+    "ring.R", "sierpinski.R", "file_count.R", "count_join.R", "summary_ewing.R",
     "summary_simobj.R", "ewing_discrete.R", "make_ewing_discrete.R",
     "ggplot_ewing.R", "ggplot_current.R", "plot_null.R"
   )
   
   # Map apps to their required lightweight R source files
   app_files <- switch(app_name,
-    fivePlotApp = c("spline.R", "five.R", "fivePlotApp.R"),
-    fiveShowApp = c("spline.R", "five.R", "fiveShowApp.R"),
-    triangleApp = c("triangle.R", "substrate_triangle.R", "triangleApp.R"),
-    tempApp     = c(sim_core_files, "tempApp.R"),
-    hexmoveApp  = c(sim_core_files, "step_controls.R", "initParApp.R", "initApp.R", "substrateApp.R", "hexmoveApp.R"),
-    sysetholApp = c(
-      sim_core_files, "step_controls.R", "initParApp.R", "initApp.R", "substrateApp.R", "distPlotApp.R",
-      "multApp.R", "default_choices.R", "discover_dataset_tables.R", "inputApp.R", "origEwingApp.R", "envPlotApp.R", "downloadApp.R",
-      "simApp.R", "futureApp.R", "sysetholApp.R"
+    five_plot_app = c("spline.R", "five.R", "five_plot_app.R"),
+    five_show_app = c("spline.R", "five.R", "five_show_app.R"),
+    triangle_app = c("triangle.R", "substrate_triangle.R", "triangle_app.R"),
+    temp_app     = c(sim_core_files, "temp_app.R"),
+    hexmove_app  = c(sim_core_files, "step_controls.R", "init_par_app.R", "init_app.R", "substrate_app.R", "hexmove_app.R"),
+    sysethol_app = c(
+      sim_core_files, "step_controls.R", "init_par_app.R", "init_app.R", "substrate_app.R", "dist_plot_app.R",
+      "mult_app.R", "default_choices.R", "discover_dataset_tables.R", "input_app.R", "orig_ewing_app.R", "env_plot_app.R", "download_app.R",
+      "sim_app.R", "future_app.R", "sysethol_app.R"
     ),
-    IsleRoyaleApp = c(
-      sim_core_files, "step_controls.R", "initParApp.R", "initApp.R", "substrateApp.R", "distPlotApp.R",
-      "multApp.R", "default_choices.R", "discover_dataset_tables.R", "inputApp.R", "habitat.R", "ecosystem_sim.R", "ecosystemApp.R", "isle_royale_sim.R", "IsleRoyaleApp.R"
+    isle_royale_app = c(
+      sim_core_files, "step_controls.R", "init_par_app.R", "init_app.R", "substrate_app.R", "dist_plot_app.R",
+      "mult_app.R", "default_choices.R", "discover_dataset_tables.R", "input_app.R", "habitat.R", "ecosystem_sim.R", "ecosystem_app.R", "isle_royale_sim.R", "isle_royale_app.R"
     )
   )
   

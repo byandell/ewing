@@ -17,24 +17,24 @@
 ## Offspring Information
 ##########################################################################################
 #' @importFrom stats rpois
-getOffspring <- function( community, species,
-                         offspring = getOrgFeature( community, species, "offspring" ))
+get_org_offspring <- function( community, species,
+                         offspring = get_org_feature( community, species, "offspring" ))
 {
   if( is.na( offspring ))
     return( 0 )
   if( is.numeric( offspring ))
     return( offspring )
-  getOrgInteract( community, offspring, species, "offspring" )
+  get_org_interact( community, offspring, species, "offspring" )
 }
 ##########################################################################################
-initOffspring <- function( community, species )
+init_offspring <- function( community, species )
 {
-  hostname <- getOrgFeature( community, species, "offspring" )
+  hostname <- get_org_feature( community, species, "offspring" )
 
   ## find if there is offspring load based on host
-  orgoffspring <- getOffspring( community, species, hostname )
+  orgoffspring <- get_org_offspring( community, species, hostname )
 
-  norganism <- sum( getOrgAlive( community, species ))
+  norganism <- sum( get_org_alive( community, species ))
 
   if( length( orgoffspring ) == 1 ) {
     ## mean offspring does not depend on any host
@@ -49,16 +49,16 @@ initOffspring <- function( community, species )
     ## figure out initial offspring load based on host distribution
 
     ## mean offspring depends on host stages and events
-    host <- get.species( community, hostname )
+    host <- get_species( community, hostname )
     if( is.null( host ))
       stop( paste( "Host", hostname, "not initiated yet" ))
 
     ## get weights of host stages in terms of future event times
-    host <- host[ , getOrgAlive( community, hostname ) ]
+    host <- host[ , get_org_alive( community, hostname ) ]
 
     ## find host stages that are preferred by parasite
     ## need to take subset of current that are actually in host
-    hoststages <- match( names( orgoffspring ), getOrgFuture( community, hostname )$current,
+    hoststages <- match( names( orgoffspring ), get_org_future( community, hostname )$current,
                         nomatch = 0 )
     host <- as.matrix( host[ , !is.na( match( host["stage",], hoststages )) ] )
     if( ncol( host ) == 0 )
@@ -83,25 +83,25 @@ initOffspring <- function( community, species )
       offspring <- rep( ( sdd > 0 ) * orgoffspring[1], norganism )
     offspring[ is.na( offspring ) ] <- 0
   }
-  organism <- get.species( community, species )
+  organism <- get_species( community, species )
   organism["offspring",-1] <- offspring
-  put.species( community, species, organism )
+  put_species( community, species, organism )
 }
 ###############################################################################
-get.offspring <- function( community, species )
+has_individual_offspring <- function( community, species )
 {
-  individual <- get.individual( community, species )
+  individual <- get_individual( community, species )
   if( individual["offspring"] > 0 )
     1
   else
     0
 }
 ###########################################################################################
-set.offspring <- function( community, species, host, dead )
+set_offspring <- function( community, species, host, dead )
 {
-  stage <- get.species.element( community, host, "stage", dead )
-  current <- getOrgFuture( community, host, "current", stage )
-  offspring <- getOrgInteract( community, host, species, "offspring")
+  stage <- get_species_element( community, host, "stage", dead )
+  current <- get_org_future( community, host, "current", stage )
+  offspring <- get_org_interact( community, host, species, "offspring")
   offspring <- as.vector( offspring[ as.character( current ) ] )
   offspring[ is.na( offspring ) ] <- 0
   offspring

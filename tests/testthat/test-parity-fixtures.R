@@ -27,7 +27,7 @@ test_that("seed-42 queue and 10-step trace match golden parity CSV fixtures", {
   ref_t <- utils::read.csv(t_path, stringsAsFactors = FALSE)
 
   set.seed(42)
-  sim0 <- init.simulation(count = c(20, 10), messages = FALSE)
+  sim0 <- init_simulation(count = c(20, 10), messages = FALSE)
   got_q <- as.data.frame(peek_event_queue(sim0, k = 5L))
   sim10 <- step_simulation(sim0, n = 10L, trace = TRUE, messages = FALSE)
   got_t <- as.data.frame(sim10$trace)
@@ -64,10 +64,10 @@ test_that("deterministic competing-risks and thermal spline fixtures match bit-f
 
   th <- utils::read.csv(th_path, stringsAsFactors = FALSE)
   set.seed(42)
-  sim0 <- init.simulation(count = c(20, 10), messages = FALSE)
-  sim0 <- initCount(sim0, get.species(sim0), messages = FALSE)
+  sim0 <- init_simulation(count = c(20, 10), messages = FALSE)
+  sim0 <- init_count(sim0, get_species(sim0), messages = FALSE)
   got_cal <- mapply(
-    function(sp, tv) as.numeric(getTime(sim0, sp, tv))[1L],
+    function(sp, tv) as.numeric(get_time(sim0, sp, tv))[1L],
     th$species, th$species_time,
     USE.NAMES = FALSE
   )
@@ -87,10 +87,10 @@ test_that("independent stochastic ensemble agrees with parity_ensemble_stats.csv
   colnames(got) <- c("final_time", "final_host_alive", "frac_future", "frac_birth")
 
   for (r in seq_len(nsim_test)) {
-    s0 <- init.simulation(count = c(80, 40), messages = FALSE)
+    s0 <- init_simulation(count = c(80, 40), messages = FALSE)
     sr <- step_simulation(s0, n = nstep_test, trace = TRUE, messages = FALSE)
     tr <- sr$trace
-    h_mat <- get.species(sr, "host")
+    h_mat <- get_species(sr, "host")
     got[r, "final_time"] <- tr$time[nrow(tr)]
     got[r, "final_host_alive"] <- sum(is.finite(h_mat["time", -1L, drop = TRUE]))
     got[r, "frac_future"] <- mean(tr$event_type == "future")

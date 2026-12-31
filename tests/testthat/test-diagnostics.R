@@ -1,7 +1,7 @@
 test_that("ewing_extinction computes valid extinction and time-to-extinction summaries", {
   set.seed(55)
-  sim0 <- init.simulation(count = c(25, 10), messages = FALSE)
-  sim1 <- future.events(sim0, nstep = 30L, plotit = FALSE, messages = FALSE)
+  sim0 <- init_simulation(count = c(25, 10), messages = FALSE)
+  sim1 <- future_events(sim0, nstep = 30L, plotit = FALSE, messages = FALSE)
 
   ext1 <- ewing_extinction(sim1)
   expect_s3_class(ext1, "tbl_df")
@@ -19,8 +19,8 @@ test_that("ewing_extinction computes valid extinction and time-to-extinction sum
 
 test_that("ggplot_phase_plane builds valid ggplot objects for single and ensemble runs", {
   set.seed(57)
-  sim0 <- init.simulation(count = c(25, 10), messages = FALSE)
-  sim1 <- future.events(sim0, nstep = 30L, plotit = FALSE, messages = FALSE)
+  sim0 <- init_simulation(count = c(25, 10), messages = FALSE)
+  sim1 <- future_events(sim0, nstep = 30L, plotit = FALSE, messages = FALSE)
 
   p1 <- ggplot_phase_plane(sim1)
   expect_s3_class(p1, "ggplot")

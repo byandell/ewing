@@ -9,7 +9,7 @@
 ## five.find: used in five.show
 ## five.lines: not used (list with same name elsewhere)
 ###########################################################################################
-five.make <- function( fit = gencurve$fit,
+five_make <- function( fit = gencurve$fit,
                        dispersion=10, location=100, intensity=1,
                        truncation = 0, rejection = 1,
                        fivenum = list( dispersion, location, intensity, truncation, rejection ),
@@ -28,7 +28,7 @@ five.make <- function( fit = gencurve$fit,
     tmpp <- stats::predict(fit$invmvalue, x = ( G(it)+G(u))/ii)
     nay <- is.na( tmpp$y )
     if( any ( nay ))
-      tmpp$y[nay] <- spline.extrapolate( fit$meanvalue, fit$invmvalue,
+      tmpp$y[nay] <- spline_extrapolate( fit$meanvalue, fit$invmvalue,
                                          tmpp$x[nay] )
     for( ir in rejection ) {
       yr <- tmpp$y
@@ -46,28 +46,28 @@ five.make <- function( fit = gencurve$fit,
   organism
 }
 ###########################################################################################
-five.switch <- function( fit, pick, vals )
+five_switch <- function( fit, pick, vals )
 {
   switch( pick,
           dispersion = 
-            five.make( fit, dispersion = vals ),
+            five_make( fit, dispersion = vals ),
           location = 
-            five.make( fit, location = vals ),
+            five_make( fit, location = vals ),
           intensity = 
-            five.make( fit, intensity = 1 / vals ),
+            five_make( fit, intensity = 1 / vals ),
           truncation = 
-            five.make( fit, truncation = vals ),
+            five_make( fit, truncation = vals ),
           rejection = 
-            five.make( fit, rejection = vals ))
+            five_make( fit, rejection = vals ))
 }
 ###########################################################################################
-five.find <- function( fit = gencurve$fit, pick, vals, goal = .9,
-                       refmean = mean( five.make( fit )[,2], na.rm = TRUE ),
+five_find <- function( fit = gencurve$fit, pick, vals, goal = .9,
+                       refmean = mean( five_make( fit )[,2], na.rm = TRUE ),
                        tol = 1e-8, printit = FALSE )
 {
   answer <- 0
   vals <- seq( min( vals ), max( vals ), length = 3 )
-  tmp <- apply( five.switch( fit, pick, vals )[,-1], 2, mean, na.rm = TRUE ) / refmean
+  tmp <- apply( five_switch( fit, pick, vals )[,-1], 2, mean, na.rm = TRUE ) / refmean
   if( is.na( tmp[2] ))
     return( NA )
   if( max( tmp, na.rm = TRUE ) < goal | min( tmp, na.rm = TRUE ) > goal )
@@ -87,7 +87,7 @@ five.find <- function( fit = gencurve$fit, pick, vals, goal = .9,
       vals[3] <- vals[2]
       vals[2] <- mean( vals[1:2] )
     }
-    answer <- tmp[2] <- mean( five.switch( fit, pick, vals[2] )[,2], na.rm = TRUE ) /
+    answer <- tmp[2] <- mean( five_switch( fit, pick, vals[2] )[,2], na.rm = TRUE ) /
       refmean
   }
   vals[2]
@@ -99,8 +99,8 @@ five.find <- function( fit = gencurve$fit, pick, vals, goal = .9,
 #' (`dispersion`, `location`, `intensity`, `truncation`, `rejection`) shift
 #' expected event times relative to a baseline spline curve.
 #'
-#' @param fit Baseline spline mean-value object from `spline.meanvalue()`.
-#' @param goal Target relative mean time (e.g. `0.9` for 10% reduction).
+#' @param fit Baseline spline mean-value object from \code{spline_meanvalue()}.
+#' @param goal Target relative mean time (e.g. \code{0.9} for 10 percent reduction).
 #' @param tol Numerical convergence tolerance.
 #' @param legend.flag Legend placement flag (`0` or `1`).
 #' @param cex Legend character expansion.
@@ -111,10 +111,10 @@ five.find <- function( fit = gencurve$fit, pick, vals, goal = .9,
 #'   `"intensity"`, `"truncation"`, or `"rejection"`).
 #' @param vals Numeric vector of parameter values to plot.
 #' @return Invisibly returns a list of reference and shifted spline curves.
-#' @name five.plot
-#' @rdname five.plot
+#' @name five_plot
+#' @rdname five_plot
 #' @export
-five.show <- function( fit = spline.meanvalue(), goal = .9,
+five_show <- function( fit = spline_meanvalue(), goal = .9,
                        tol = 1e-5, legend.flag = 1, cex = 0.5, ylim = ylims, prefix = "" )
 {
   fives <- c("dispersion","location","intensity","truncation","rejection")
@@ -124,21 +124,21 @@ five.show <- function( fit = spline.meanvalue(), goal = .9,
   cat( paste( "goal = ", round( goal * 100 ), "%\n", sep = "" )) 
   tol <- c( rep( tol, 4 ), .01 )
   names( tol ) <- fives
-  five.lines <- list()
-  ref <- five.make( fit )
+  five_lines <- list()
+  ref <- five_make( fit )
   ylims <- range( ref[,2], na.rm = TRUE )
   refmean <- mean( ref[,2], na.rm = TRUE )
   for( pick in fives ) {
     cat( pick, ": " )
-    vals <- five.find( fit, pick, five.range[[pick]], goal = goal,
+    vals <- five_find( fit, pick, five.range[[pick]], goal = goal,
                        tol = tol[pick], refmean = refmean )
     if( pick == "intensity" )
       cat(1/vals, "\n")
     else
       cat(vals, "\n")
     if( !is.na( vals )) {
-      tmp <- five.switch( fit, pick, vals )
-      five.lines[[pick]] <- tmp[,2]
+      tmp <- five_switch( fit, pick, vals )
+      five_lines[[pick]] <- tmp[,2]
       ylims <- range( ylims, tmp[,2], na.rm = TRUE )
     }
   }
@@ -155,21 +155,21 @@ five.show <- function( fit = spline.meanvalue(), goal = .9,
   col <- c("blue","red","green","aquamarine","black")
   lty <- c(2,4,5,6,1)
   names( col ) <- names(lty) <- fives
-  for( i in names( five.lines ))
-    graphics::lines( tmp[,1], five.lines[[i]], lty = lty[i], lwd = 1, col = col[i] )
+  for( i in names( five_lines ))
+    graphics::lines( tmp[,1], five_lines[[i]], lty = lty[i], lwd = 1, col = col[i] )
   switch( 1 + legend.flag,
-          graphics::legend( 0, ylim[2], names( five.lines ),
-                            lty = lty[ names( five.lines ) ],
-                            col = col[ names( five.lines ) ], cex = cex ),
-          graphics::legend( 1, ylim[1], names( five.lines ), xjust = 1, yjust = 0,
-                            lty = lty[ names( five.lines ) ],
-                            col = col[ names( five.lines ) ], cex = cex ))
-  invisible( list( ref = ref, lines = five.lines ))
+          graphics::legend( 0, ylim[2], names( five_lines ),
+                            lty = lty[ names( five_lines ) ],
+                            col = col[ names( five_lines ) ], cex = cex ),
+          graphics::legend( 1, ylim[1], names( five_lines ), xjust = 1, yjust = 0,
+                            lty = lty[ names( five_lines ) ],
+                            col = col[ names( five_lines ) ], cex = cex ))
+  invisible( list( ref = ref, lines = five_lines ))
 }
 ###########################################################################################
-#' @rdname five.plot
+#' @rdname five_plot
 #' @export
-five.plot <- function(gencurve = spline.meanvalue(), fit = gencurve$fit,
+five_plot <- function(gencurve = spline_meanvalue(), fit = gencurve$fit,
                       pick, vals, ylim = ylims)
 {
   tmpx <- seq(0.01,.99,by=.01)
@@ -178,7 +178,7 @@ five.plot <- function(gencurve = spline.meanvalue(), fit = gencurve$fit,
     x <- pmax( eps, pmin( 1-eps, x ))
     -log(1-x)
   }
-  tmp <- five.switch( fit, pick, vals )
+  tmp <- five_switch( fit, pick, vals )
   ylims <- range( tmp[,-1], na.rm = TRUE )
   plot( 0:1, ylim, type = "n",
         xlab = "probability", ylab = "time" )
@@ -188,7 +188,7 @@ five.plot <- function(gencurve = spline.meanvalue(), fit = gencurve$fit,
     graphics::lines( tmp[,1], tmp[,i], lty = 1 )
 }
 ###########################################################################################
-five.lines <- function( invmvalue = gencurve,
+five_lines <- function( invmvalue = gencurve,
                         dispersion=10, location=100, intensity=.5,
                         truncation = .25, rejection = .75,
                         u = seq(0.01,.99,by=.01), lty = 1 )

@@ -14,8 +14,8 @@ step_simulation(
 )
 }
 \arguments{
-\item{community}{An `ewing` simulation object from [init.simulation()] or
-[future.events()].}
+\item{community}{An `ewing` simulation object from [init_simulation()] or
+[future_events()].}
 
 \item{n}{Integer number of event steps to advance (default: `1L`).}
 
@@ -27,7 +27,7 @@ table in `community$trace` for each executed step.}
 \item{messages}{Logical; whether to print console refresh messages
 (default: `FALSE`).}
 
-\item{...}{Additional arguments passed to [future.events()].}
+\item{...}{Additional arguments passed to [future_events()].}
 }
 \value{
 Updated `ewing` simulation object. When `trace = TRUE`, includes a
@@ -35,7 +35,7 @@ Updated `ewing` simulation object. When `trace = TRUE`, includes a
   `species_time`, `stage`, `event_type`, `substrate`, and `alive`.
 }
 \description{
-Advances an `ewing` simulation by `n` event steps using [future.events()].
+Advances an `ewing` simulation by `n` event steps using [future_events()].
 When `trace = TRUE`, records a structured per-step event trace directly
 inside the event loop in `community$trace` (with zero per-step setup
 overhead, ideal for Microscope UI inspection and cross-language parity

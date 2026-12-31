@@ -31,7 +31,7 @@ simple App
 }
 \section{Lifecycle}{
 
-**Deprecated**: Early minimal Shiny prototype superseded by [sysetholApp()].
+**Deprecated**: Early minimal Shiny prototype superseded by [sysethol_app()].
 Retained intact for developer reference.
 }
 

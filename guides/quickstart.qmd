@@ -23,10 +23,10 @@ pak::pak("byandell-syseth/ewing", dependencies = TRUE)
 library(ewing)
 
 set.seed(42)
-mysim <- init.simulation(count = c(200, 100), messages = FALSE)
+mysim <- init_simulation(count = c(200, 100), messages = FALSE)
 
 # Advance 1,000 events without intermediate console/plot output
-simres <- future.events(mysim, nstep = 1000, plotit = FALSE, messages = FALSE)
+simres <- future_events(mysim, nstep = 1000, plotit = FALSE, messages = FALSE)
 
 # Plot population trajectories and final spatial distribution
 ggplot_ewing(simres)
@@ -39,7 +39,7 @@ Use `peek_event_queue()` and `step_simulation()` to examine individual competing
 
 ```r
 set.seed(42)
-sim0 <- init.simulation(count = c(20, 10), messages = FALSE)
+sim0 <- init_simulation(count = c(20, 10), messages = FALSE)
 peek_event_queue(sim0, k = 5)
 
 sim5 <- step_simulation(sim0, n = 5, trace = TRUE)
@@ -50,8 +50,8 @@ sim5$trace
 
 ```r
 # Host-parasite Systems Ethology platform
-sysetholApp()
+sysethol_app()
 
 # Isle Royale spatial predator-prey platform (requires `sf`, `shiny`, `bslib`)
-IsleRoyaleApp()
+isle_royale_app()
 ```

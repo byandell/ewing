@@ -14,7 +14,7 @@ Implemented via the `tricoord` S3 class in `R/triangle.R`, this representation g
 2. **Euclidean projection**: `tri2car()` maps $(a, b, c)$ directly to 2D Cartesian $(x, y)$ coordinates for plotting and spatial overlays.
 
 - Substrate connectivity tables (`substrate.substrate.txt`) map plant modules (fruits, twigs, leaves) onto the triangular mesh; geographic landscapes (`ecosystem_sim`) use a precomputed hexagonal adjacency graph (`hex_neighbors`) so individuals disperse locally to neighboring cells weighted by adjacent habitat suitability rather than teleporting globally.
-- Explore interactively in [triangleApp](../demos/triangleApp.qmd) and [hexmoveApp](../demos/hexmoveApp.qmd).
+- Explore interactively in [triangle_app](../demos/triangleApp.qmd) and [hexmove_app](../demos/hexmoveApp.qmd).
 
 ## Thermal Clocks & Degree-Day Splines
 
@@ -24,4 +24,4 @@ $$D(t) = \int_{0}^{t} \max\!\big(0,\; T_{\text{air}}(\tau) - T_{\min}\big)\, d\t
 
 - Daily minimum and maximum temperature profiles (`temperature.par.txt`, `temperature.base.txt`) define a smooth continuous temperature curve via `initTemp()` (`R/spline.R`, `R/temp.R`).
 - `getTime(community, species, x)` converts any species' physiological event time (`DD` or `hr`) onto the common calendar timeline so species with different thermal clocks compete accurately on the global event queue.
-- Explore interactively in [tempApp](../demos/tempApp.qmd), [fivePlotApp](../demos/fivePlotApp.qmd), and [fiveShowApp](../demos/fiveShowApp.qmd).
+- Explore interactively in [temp_app](../demos/tempApp.qmd), [five_plot_app](../demos/fivePlotApp.qmd), and [five_show_app](../demos/fiveShowApp.qmd).

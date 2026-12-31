@@ -172,21 +172,13 @@ print.ewing_envelopes <- function(x, species = NULL, ...) {
   out
 }
 #' GGplot of Ewing multiple envelopes
-#' 
 #' GGplot of Ewing multiple envelopes
-#' 
-#' GGplot of Ewing envelope
-#' 
-#' GGplot of Ewing Envelope
-#' 
-#' 
-#' @aliases ggplot_ewing_envelopes ggplot_ewing_envelope autoplot.ewing_envelope
-#' @param object object of class `ewing_envelope`
+#'
+#' @param object object of class `ewing_envelopes` or `ewing_discrete`
 #' @param confidence plot confidence bands if `TRUE`
 #' @param main title for plot
 #' @param ... additional arguments
-#' @param cols colors for top simulations
-#' @export ggplot_ewing_envelopes
+#' @export
 ggplot_ewing_envelopes <- function(object, confidence = FALSE, main = "", ...) {
   if(inherits(object, "ewing_discrete")) {
     object <- ewing_envelopes(object)

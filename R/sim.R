@@ -20,31 +20,31 @@
 ##
 ### migrate count$count* to writeCount and then retrieve with readCount
 ###########################################################################################
-updateCount <- function(community, species, individual, is.death = FALSE, step) {
-  community <- updateEvents(community, species, individual["future"])
+update_count <- function(community, species, individual, is.death = FALSE, step) {
+  community <- update_events(community, species, individual["future"])
   if (!missing(step)) {
-    community <- setCount(community, elements = list(step = step))
+    community <- set_count(community, elements = list(step = step))
   }
 
   ## move individual through age classes or drop if it dies
-  countage <- getCount( community, species, "countage" )
-  ageclass <- getOrgAgeClass( community, species, individual["stage"] )
+  countage <- get_count( community, species, "countage" )
+  ageclass <- get_org_age_class( community, species, individual["stage"] )
   if( !is.na( ageclass )) {
     ageclass <- as.character( ageclass )
     countage[ageclass] <- max(countage[ageclass] - 1, 0)
   }
-  ageclass <- getOrgAgeClass( community, species, individual["future"] )
+  ageclass <- get_org_age_class( community, species, individual["future"] )
   if( !is.na( ageclass )) {
     ageclass <- as.character( ageclass )
     countage[ageclass] <- countage[ageclass] + 1
   }
   ## move individual across substrate elements or drop if it dies
-  countsub <- getCount( community, species, "countsub" )
-  substrate <- getOrgFeature( community, species, "substrate" )
-  elements <- getOrgInteract( community, substrate, species, "substrate" )
+  countsub <- get_count( community, species, "countsub" )
+  substrate <- get_org_feature( community, species, "substrate" )
+  elements <- get_org_interact( community, substrate, species, "substrate" )
   element <- elements[ individual["sub.stage"] ]
-  subclass <- getOrgFeature( community, species, "subclass" )
-  include <- subclass == getOrgAgeClass( community, species, individual[c("stage","future")] )
+  subclass <- get_org_feature( community, species, "subclass" )
+  include <- subclass == get_org_age_class( community, species, individual[c("stage","future")] )
   # need 2 values; if only one, replicate it.
   include <- rep_len(include, 2)
   ## leave old substrate
@@ -64,45 +64,45 @@ updateCount <- function(community, species, individual, is.death = FALSE, step) 
     }
   }
   ## record counts
-  community <- setCount( community, species,
+  community <- set_count( community, species,
                         list( countage = countage, countsub = countsub ))
-  community <- writeCount( community, species, individual["time"], individual["future"],
+  community <- write_count( community, species, individual["time"], individual["future"],
                countage, countsub )
 }
 ###########################################################################################
-updateCounts <- function( community, species, newbirths )
+update_counts <- function( community, species, newbirths )
 {
-  community <- updateEvents( community, species, 1, newbirths )
+  community <- update_events( community, species, 1, newbirths )
   
-  countage <- getCount( community, species, "countage" )
-  countsub <- getCount( community, species, "countsub" )
-  subclass <- getOrgFeature( community, species, "subclass" )
-  ageclass <- getOrgAgeClass( community, species, 1 )
-  individual <- get.individual( community, species )
+  countage <- get_count( community, species, "countage" )
+  countsub <- get_count( community, species, "countsub" )
+  subclass <- get_org_feature( community, species, "subclass" )
+  ageclass <- get_org_age_class( community, species, 1 )
+  individual <- get_individual( community, species )
   if( !is.na( ageclass[1] )) {
     ageclass <- as.character( ageclass )
     countage[ageclass] <- newbirths + countage[ageclass]
     if( subclass == ageclass ) {
-      substrate <- getOrgSubstrate( community, species, individual["sub.stage"] )
+      substrate <- get_org_substrate( community, species, individual["sub.stage"] )
       if( !is.na( substrate[1] )) {
         substrate <- as.character( substrate )
         countsub[substrate] <- newbirths + countsub[substrate]
       }
     }
   }
-  community <- setCount( community, species,
+  community <- set_count( community, species,
                         list( countage = countage, countsub = countsub ))
-  community <- writeCount( community, species, individual["time"], 1, countage, countsub )
+  community <- write_count( community, species, individual["time"], 1, countage, countsub )
 }
 ###########################################################################################
-put.base <- function( community, species, id,
-                     free = getCount( community, species, "free" ))
+put_base <- function( community, species, id,
+                     free = get_count( community, species, "free" ))
 {
-  base <- get.base( community, species )
+  base <- get_base( community, species )
   if( !missing( id ))
-    free <- leftist.free( free, id )
-  mintime <- max( getCount( community, species, "mintime" ),
-                 getTime( community, species,
-                         get.species.element( community, species, "time", base )))
-  setCount( community, species, list( base = base, free = free, mintime = mintime ))
+    free <- leftist_free( free, id )
+  mintime <- max( get_count( community, species, "mintime" ),
+                 get_time( community, species,
+                         get_species_element( community, species, "time", base )))
+  set_count( community, species, list( base = base, free = free, mintime = mintime ))
 }

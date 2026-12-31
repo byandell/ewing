@@ -24,7 +24,7 @@
 #' @importFrom stats coef predict qbinom
 #' @importFrom graphics abline axis legend lines locator mtext par points text title
 #' @importFrom splines interpSpline splineKnots
-spline.rate <- function( meanvalue, x )
+spline_rate <- function( meanvalue, x )
 {
   coeff <- stats::coef( meanvalue )
   for( i in 2:ncol( coeff ))
@@ -37,7 +37,7 @@ spline.rate <- function( meanvalue, x )
     stats::predict( meanvalue, x )
 }
 ###########################################################################################
-spline.deriv <- function( s )
+spline_deriv <- function( s )
 {
   s$coefficients <- s$coefficients[,-1]
   for( i in seq( 2, ncol( s$coefficients )))
@@ -52,7 +52,7 @@ splinesum <- function( xy, fit = splines::interpSpline( xy$x, xy$y ),
   ## mean time to future event (assume linear off end )
   maxx <- xy[n,"x"]
   mean.y <- maxx * mean( exp( - stats::predict( fit )$y )) + xy[1,"x"]
-  rate <- spline.rate( fit, maxx )$y
+  rate <- spline_rate( fit, maxx )$y
   if( rate > tol )
     mean.y <- mean.y + exp( - xy[n,"y"] ) / rate
 
@@ -65,7 +65,7 @@ splinesum <- function( xy, fit = splines::interpSpline( xy$x, xy$y ),
     invmvalue <- splines::backSpline( fit )
     median.y <- stats::predict( invmvalue, log2 )$y
     if( is.na( median.y ))
-      median.y <- spline.extrapolate( fit, invmvalue, log2 )
+      median.y <- spline_extrapolate( fit, invmvalue, log2 )
   }
   c( mean = mean.y, median = median.y )
 }
@@ -83,7 +83,7 @@ summaryshow <- function( xy, fit, col = "black", sums = splinesum( xy, fit ))
   invisible( sums )
 }
 ###########################################################################################
-curve.plot <- function( xy = seq(0,1,by=.25), y = c(0,.1,.5,.9,1),
+curve_plot <- function( xy = seq(0,1,by=.25), y = c(0,.1,.5,.9,1),
   z = graphics::locator(1,"n"), n=5, action="add",
   fit = splines::interpSpline( xy$x, xy$y ),
   backfit = TRUE, save.ends = 3, col = c("blue","red"), lwd = 4,
@@ -164,7 +164,7 @@ curve.plot <- function( xy = seq(0,1,by=.25), y = c(0,.1,.5,.9,1),
   list( xy = xy[order(xy$x),], fit = fit )
 }
 ###########################################################################################
-cdf.lines <- function( data, fig = "mean value", nspline = 8,
+cdf_lines <- function( data, fig = "mean value", nspline = 8,
   conf = c(50,80,90,95), rescale = 1,
   col = c("green","blue","red","orange") )
 {
@@ -232,7 +232,7 @@ rspline <- function( meantime = 1,
     y <- stats::predict( invmvalue, rate )$y
     ## kludge to linearly extrapolate beyond cubic spline fit
     if( is.na( y ))
-      y <- spline.extrapolate( meanvalue, invmvalue, rate )
+      y <- spline_extrapolate( meanvalue, invmvalue, rate )
   }
 
   ## dispersion and location:  y = a M^-1( cV ) + b
@@ -245,7 +245,7 @@ rspline <- function( meantime = 1,
   y
 }
 ###########################################################################################
-spline.extrapolate <- function( meanvalue, invmvalue, x )
+spline_extrapolate <- function( meanvalue, invmvalue, x )
 {
   ## linear extrapolation of inverse spline beyond upper end
   coeff <- stats::coef( invmvalue )
@@ -261,7 +261,7 @@ spline.extrapolate <- function( meanvalue, invmvalue, x )
 ### Ultimately, pieces of spline.design, spline.temp() and spline.meanvalue()
 ### will be pulled out as subroutines to reduce code overlap
 ###########################################################################################
-spline.design <- function (y = yinit, x = xinit, nspline = 8, xy = data.frame(x = x, 
+spline_design <- function (y = yinit, x = xinit, nspline = 8, xy = data.frame(x = x, 
     y = y), n = 1, horizontal = FALSE) 
 {
     is.data <- !missing(y)
@@ -325,7 +325,7 @@ spline.design <- function (y = yinit, x = xinit, nspline = 8, xy = data.frame(x 
       graphics::axis( 1, p[ p <= separator ] )
       graphics::abline( v = separator, lty = 2 )
     }
-    curve.plot( xy, n = n, action = "refresh", fit = fit, backfit = FALSE,
+    curve_plot( xy, n = n, action = "refresh", fit = fit, backfit = FALSE,
       save.ends = 0 )
     separator
   }
@@ -478,7 +478,7 @@ spline.design <- function (y = yinit, x = xinit, nspline = 8, xy = data.frame(x 
       plotcmd( ans, fig, cmds, cmdlocs, usr )
     }
     else {
-      fit <- curve.plot( xy, n = n, action = ans, z = z, fit = fit, backfit = FALSE,
+      fit <- curve_plot( xy, n = n, action = ans, z = z, fit = fit, backfit = FALSE,
         save.ends = 0 )
       xy <- fit$xy
       fit <- fit$fit
@@ -489,6 +489,6 @@ spline.design <- function (y = yinit, x = xinit, nspline = 8, xy = data.frame(x 
       break
   }
   plotcmd( newans, fig, cmds, cmdlocs, "red" )
-  tmp <- curve.plot( xy, n = n, action = "refresh", backfit = FALSE, save.ends = 0 )
+  tmp <- curve_plot( xy, n = n, action = "refresh", backfit = FALSE, save.ends = 0 )
   tmp
 }

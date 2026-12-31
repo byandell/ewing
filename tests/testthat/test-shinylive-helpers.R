@@ -8,8 +8,8 @@ test_that("demos/shinylive_helpers.R emits syntactically valid R for all 7 demos
   sys.source(helper_path, envir = env)
   expect_true(is.function(env$render_standalone_app))
 
-  apps <- c("fivePlotApp", "fiveShowApp", "triangleApp", "tempApp",
-            "hexmoveApp", "sysetholApp", "IsleRoyaleApp")
+  apps <- c("five_plot_app", "five_show_app", "triangle_app", "temp_app",
+            "hexmove_app", "sysethol_app", "isle_royale_app")
 
   for (app in apps) {
     out <- utils::capture.output(env$render_standalone_app(app))

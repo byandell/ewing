@@ -25,7 +25,7 @@
 ewing_substrate <- function( community,
                              species,
                              headstuff = c( 0, "start", sum( to.plot )),
-                             units = getOrgFeature( community, species[1], "units" ),
+                             units = get_org_feature( community, species[1], "units" ),
                              right = species[1], adj = c(0,.5,1),
                              show_sub = NULL,
                              step = 0,
@@ -40,7 +40,7 @@ ewing_substrate <- function( community,
   
   if (inherits(community, "ecosystem_sim") || inherits(community, "isle_royale_sim")) {
     if (missing(species) || is.null(species) || length(species) == 0) {
-      species <- get.species(community)
+      species <- get_species(community)
     }
     if (is.null(species) || length(species) == 0) {
       species <- c("moose", "wolf")
@@ -213,18 +213,18 @@ ewing_substrate <- function( community,
   }
   
   ## plot current stages for species (except random parasites)
-  organism <- get.species( community, species )[,-1]
+  organism <- get_species( community, species )[,-1]
   if(is.null(organism)) # species is not in community
     return(NULL)
   
-  future <- getOrgFuture( community, species, c("color","pch") )
+  future <- get_org_future( community, species, c("color","pch") )
   
   # Substrate names mapping (e.g. fr1, fr2, fr3, fr4, twig, lftop, lfbot)
-  substrate_feat <- getOrgFeature( community, species, "substrate")
-  sub_interact <- getOrgInteract(community, substrate_feat, species)
+  substrate_feat <- get_org_feature( community, species, "substrate")
+  sub_interact <- get_org_interact(community, substrate_feat, species)
   substrates <- rownames(sub_interact)
   if (is.null(substrates) || length(substrates) == 0) {
-    substrates <- names(getOrgInteract(community, substrate_feat, substrate_feat))
+    substrates <- names(get_org_interact(community, substrate_feat, substrate_feat))
   }
   if (is.null(show_sub)) show_sub <- substrates
   

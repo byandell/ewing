@@ -10,7 +10,7 @@ ewing_substrate(
   community,
   species,
   headstuff = c(0, "start", sum(to.plot)),
-  units = getOrgFeature(community, species[1], "units"),
+  units = get_org_feature(community, species[1], "units"),
   right = species[1],
   adj = c(0, 0.5, 1),
   show_sub = NULL,

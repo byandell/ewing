@@ -63,7 +63,7 @@ ewing_ageclass( community )
 \url{www.stat.wisc.edu/~yandell/ewing}
 }
 \seealso{
-\code{\link{init.simulation}}, \code{\link{future.events}},
+\code{\link{init_simulation}}, \code{\link{future_events}},
 \code{\link{summary.ewing}}
 }
 \author{

@@ -4,10 +4,10 @@
 #' species in an `ewing` community's leftist-tree event queues, normalizing
 #' species-specific physiological clocks (e.g., degree-days vs. hours) onto the
 #' common calendar timeline via `getTime()` so ordering matches
-#' [future.events()].
+#' [future_events()].
 #'
-#' @param community An `ewing` simulation object from [init.simulation()] or
-#'   [future.events()].
+#' @param community An `ewing` simulation object from [init_simulation()] or
+#'   [future_events()].
 #' @param k Maximum number of upcoming events to return (default: `5L`).
 #' @param species Optional character vector of species names to inspect.
 #'   Defaults to all species in `community`.
@@ -22,11 +22,11 @@ peek_event_queue <- function(community, k = 5L, species = NULL) {
     stop("`community` must be a valid ewing simulation object.")
   }
   if (is.null(species)) {
-    species <- get.species(community)
+    species <- get_species(community)
   }
 
   rows <- lapply(species, function(sp) {
-    mat <- get.species(community, sp)
+    mat <- get_species(community, sp)
     if (is.null(mat) || !is.matrix(mat) || ncol(mat) < 2L) {
       return(NULL)
     }
@@ -40,11 +40,11 @@ peek_event_queue <- function(community, k = 5L, species = NULL) {
     cal_times <- vapply(
       sp_times,
       function(tv) {
-        tryCatch(as.numeric(getTime(community, sp, tv))[1L], error = function(e) tv)
+        tryCatch(as.numeric(get_time(community, sp, tv))[1L], error = function(e) tv)
       },
       numeric(1L)
     )
-    fut <- getOrgFuture(community, sp)
+    fut <- get_org_future(community, sp)
     stage_idx <- as.integer(mat["stage", cols, drop = TRUE])
     stage_name <- as.character(fut$current[stage_idx])
     event_type <- as.character(fut[stage_idx, "event"])
@@ -90,21 +90,21 @@ peek_event_queue <- function(community, k = 5L, species = NULL) {
 
 #' Advance an Ewing Simulation with Optional Event Tracing
 #'
-#' Advances an `ewing` simulation by `n` event steps using [future.events()].
+#' Advances an `ewing` simulation by `n` event steps using [future_events()].
 #' When `trace = TRUE`, records a structured per-step event trace directly
 #' inside the event loop in `community$trace` (with zero per-step setup
 #' overhead, ideal for Microscope UI inspection and cross-language parity
 #' verification).
 #'
-#' @param community An `ewing` simulation object from [init.simulation()] or
-#'   [future.events()].
+#' @param community An `ewing` simulation object from [init_simulation()] or
+#'   [future_events()].
 #' @param n Integer number of event steps to advance (default: `1L`).
 #' @param trace Logical; if `TRUE` (default), records a structured event trace
 #'   table in `community$trace` for each executed step.
 #' @param species Optional character vector of species names to simulate.
 #' @param messages Logical; whether to print console refresh messages
 #'   (default: `FALSE`).
-#' @param ... Additional arguments passed to [future.events()].
+#' @param ... Additional arguments passed to [future_events()].
 #'
 #' @return Updated `ewing` simulation object. When `trace = TRUE`, includes a
 #'   `trace` [tibble::tibble()] with columns `step`, `species`, `id`, `time`,
@@ -124,10 +124,10 @@ step_simulation <- function(community,
     stop("`n` must be a positive integer.")
   }
   if (is.null(species)) {
-    species <- get.species(community)
+    species <- get_species(community)
   }
 
-  future.events(
+  future_events(
     community,
     nstep = n,
     species = species,

@@ -28,7 +28,7 @@ To support a modular Python port alongside R:
 
 ## Legacy & Archived Apps (Developer Reference)
 
-Earlier Shiny prototypes (`origEwingApp()`, `ewingApp()`, `multApp()`, `simpleApp()`, and lowercase `isleRoyaleApp()`) are deprecated in favor of `sysetholApp()` and `ecosystemApp()` / `IsleRoyaleApp()`. They remain intact in `R/` and indexed under **Legacy & Archived Apps (Developer Reference)** in the [R Reference](../reference/index.html) so developers can inspect historical UI patterns.
+Earlier Shiny prototypes (`origEwingApp()`, `ewingApp()`, `multApp()`, `simpleApp()`, and lowercase `isleRoyaleApp()`) are deprecated in favor of `sysethol_app()` and `ecosystem_app()` / `isle_royale_app()`. They remain intact in `R/` and indexed under **Legacy & Archived Apps (Developer Reference)** in the [R Reference](../reference/index.html) so developers can inspect historical UI patterns.
 
 ## Verification Checklist
 

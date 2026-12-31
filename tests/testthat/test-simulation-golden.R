@@ -1,6 +1,6 @@
 test_that("init.simulation initializes a valid ewing community", {
   set.seed(42)
-  sim <- init.simulation(count = c(20, 10), messages = FALSE)
+  sim <- init_simulation(count = c(20, 10), messages = FALSE)
 
   expect_s3_class(sim, "ewing")
   expect_true(all(c("pop", "org", "temp") %in% names(sim)))
@@ -9,12 +9,12 @@ test_that("init.simulation initializes a valid ewing community", {
 
 test_that("future.events is deterministic under a fixed RNG seed", {
   set.seed(1234)
-  sim_a0 <- init.simulation(count = c(30, 15), messages = FALSE)
-  sim_a <- future.events(sim_a0, nstep = 25, messages = FALSE, plotit = FALSE)
+  sim_a0 <- init_simulation(count = c(30, 15), messages = FALSE)
+  sim_a <- future_events(sim_a0, nstep = 25, messages = FALSE, plotit = FALSE)
 
   set.seed(1234)
-  sim_b0 <- init.simulation(count = c(30, 15), messages = FALSE)
-  sim_b <- future.events(sim_b0, nstep = 25, messages = FALSE, plotit = FALSE)
+  sim_b0 <- init_simulation(count = c(30, 15), messages = FALSE)
+  sim_b <- future_events(sim_b0, nstep = 25, messages = FALSE, plotit = FALSE)
 
   expect_s3_class(sim_a, "ewing")
   expect_equal(sim_a$step, 25)
@@ -32,9 +32,9 @@ test_that("future.events is deterministic under a fixed RNG seed", {
 
 test_that("future.events supports incremental continuation with monotonic species clocks", {
   set.seed(99)
-  sim0 <- init.simulation(count = c(25, 10), messages = FALSE)
-  sim1 <- future.events(sim0, nstep = 10, messages = FALSE, plotit = FALSE)
-  sim2 <- future.events(sim1, nstep = 10, messages = FALSE, plotit = FALSE)
+  sim0 <- init_simulation(count = c(25, 10), messages = FALSE)
+  sim1 <- future_events(sim0, nstep = 10, messages = FALSE, plotit = FALSE)
+  sim2 <- future_events(sim1, nstep = 10, messages = FALSE, plotit = FALSE)
 
   expect_equal(sim1$step, 10)
   expect_equal(sim2$step, 20)

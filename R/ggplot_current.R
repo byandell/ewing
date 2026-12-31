@@ -27,17 +27,17 @@ ggplot_current <- function( x,
                           species,
                           col = as.character( future$color[stage] ),
                           headstuff = c( 0, "start"),
-                          units = getOrgFeature( x, species, "units" ),
+                          units = get_org_feature( x, species, "units" ),
                           right = species, adj = c(0,.5,1),
                           position = paste( "pos", letters[1:3], sep = "." ),
                           pch = as.character( future$pch[stage] ), cex = 0.5,
                           stage = organism["stage",],
                           xlab = "horizontal", ylab = "vertical",
-                          future = getOrgFuture( x, species, c("color","pch") ),
+                          future = get_org_future( x, species, c("color","pch") ),
                           facet = TRUE, ...)
 {
   ## plot current stages for species (except random parasites)
-  organism <- get.species( x, species )[,-1]
+  organism <- get_species( x, species )[,-1]
   if(is.null(organism))
     return(NULL)
   

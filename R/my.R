@@ -4,7 +4,7 @@
 #' @importFrom readxl read_xls read_xlsx
 #' @importFrom utils data
 #' @importFrom tools file_ext
-my.read <- function(dataname, stringsAsFactors = TRUE)
+my_read <- function(dataname, stringsAsFactors = TRUE)
 {
   switch(tools::file_ext(dataname),
          "txt" =, "tsv" = read.table(dataname, header = TRUE, fill = TRUE,
@@ -15,7 +15,7 @@ my.read <- function(dataname, stringsAsFactors = TRUE)
          "xlsx" = readxl::read_xlsx(dataname))
 }
 ###########################################################################################
-my.eval <- function(species, extension, element, checkdata = FALSE )
+my_eval <- function(species, extension, element, checkdata = FALSE )
 {
   if( !missing( extension ))
     species <- paste( species, extension, sep = ".")

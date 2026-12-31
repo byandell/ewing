@@ -15,7 +15,7 @@
 #' @param time_unit Character label for time units on the horizontal axis.
 #' @param ... extra parameters not used
 #' @author Brian S. Yandell, \email{yandell@@stat.wisc.edu}
-#' @seealso \code{\link{init.simulation}}, \code{\link{future.events}},
+#' @seealso \code{\link{init_simulation}}, \code{\link{future_events}},
 #' \code{\link{summary.ewing}}
 #' @references \url{www.stat.wisc.edu/~yandell/ewing}
 #' @keywords utilities
@@ -81,18 +81,18 @@ ewing_ageclass <- function(community, substrate = TRUE, total = TRUE,
     nstep_val <- attr(community, "nstep")
     community <- community[[1]]
   }
-  count <- readCount(community)
+  count <- read_count(community)
   if(!length(count)) return(NULL)
   species <- names(count)
   if(is.null(species)) return(NULL)
   
   ageclass <- list()
   for( i in species ) {
-    ageclass[[i]] <- levels( getOrgFuture( community, i, "ageclass" ))
+    ageclass[[i]] <- levels( get_org_future( community, i, "ageclass" ))
   }
   substrates <- list()
   for( i in species ) {
-    substrates[[i]] <- levels( getOrgInteract( community,, i, "substrate" ))
+    substrates[[i]] <- levels( get_org_interact( community,, i, "substrate" ))
   }
   out <- list()
   for(i in species) {
@@ -146,7 +146,7 @@ ewing_ageclass <- function(community, substrate = TRUE, total = TRUE,
     attr(out, "nstep") <- max(out$step, na.rm = TRUE)
   }
   attr(out, "nsim") <- if (!is.null(nsim_val)) nsim_val else attr(community, "nsim")
-  attr(out, "units") <- if (inherits(community, "isle_royale_sim")) "days" else tryCatch(getOrgFeature(community, species[1], "units"), error = function(e) "time")
+  attr(out, "units") <- if (inherits(community, "isle_royale_sim")) "days" else tryCatch(get_org_feature(community, species[1], "units"), error = function(e) "time")
   
   class(out) <- c("ewing_ageclass", class(out))
   out

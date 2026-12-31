@@ -123,8 +123,8 @@ rtri <- function( n, width, tri = matrix(0,3,n), roundoff = TRUE )
   tri
 }
 ###########################################################################################
-car2tri.default <- function(x,y)
-  car2tri( cbind( x, y ))
+car2tri_xy <- function(x, y)
+  car2tri(cbind(x, y))
 car2tri <- function( xy, xmult = ( 2 + sq3 ) / 4, ymult = ( 3 + 2 * sq3 ) / 12,
   sq3 = sqrt( 3 ))
 {
@@ -136,8 +136,8 @@ car2tri <- function( xy, xmult = ( 2 + sq3 ) / 4, ymult = ( 3 + 2 * sq3 ) / 12,
   rbind( a = aa, b = bb, c = cc )
 }
 ###########################################################################################
-tri2car.default <- function(aa,bb,cc=-(aa+bb))
-  tri2car( rbind( aa, bb, cc ))
+tri2car_abc <- function(aa, bb, cc = -(aa + bb))
+  tri2car(rbind(aa, bb, cc))
 tri2car <- function(tri, xmult = 2 / ( 2 + sq3 ), ymult = 6 / ( 3 + 2 * sq3 ),
   sq3 = sqrt( 3 ))
 {

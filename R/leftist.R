@@ -24,7 +24,7 @@
 ###########################################################################################
 ## Triply linked leftist trees
 ###########################################################################################
-leftist.tree <- function( x,
+leftist_tree <- function( x,
   tree = data.frame( root = empty ),
   key = "time",
   empty = c( time = NA, dist = 1, left = 1, right = 1, up = 1 ))
@@ -54,7 +54,7 @@ leftist.tree <- function( x,
     else {
       tree[[i]] <- node
       ## insert in tree (e.g. merge two trees)
-      tree <- as.data.frame( leftist.merge( as.matrix( tree ), i, base ))
+      tree <- as.data.frame( leftist_merge( as.matrix( tree ), i, base ))
       base <- tree["up",1]
     }
   }
@@ -62,7 +62,7 @@ leftist.tree <- function( x,
   tree
 }
 ###########################################################################################
-leftist.create <- function( tree, key = "time" )
+leftist_create <- function( tree, key = "time" )
 {
   ## assume 1st element of tree is for base
   ## and keys are in place already
@@ -80,7 +80,7 @@ leftist.create <- function( tree, key = "time" )
     }
     else {
       ## insert in tree (e.g. merge two trees)
-      tree <- leftist.merge( tree, i, base )
+      tree <- leftist_merge( tree, i, base )
       base <- tree["up",1]
     }
   }
@@ -89,7 +89,7 @@ leftist.create <- function( tree, key = "time" )
   tree
 }
 ###########################################################################################
-leftist.merge <- function( tree, P = 1, Q = 1, R = 1, key = "time" )
+leftist_merge <- function( tree, P = 1, Q = 1, R = 1, key = "time" )
 {
   while( TRUE ) {
     if( P == 1 ) {
@@ -140,13 +140,13 @@ leftist.merge <- function( tree, P = 1, Q = 1, R = 1, key = "time" )
   tree
 }
 ###########################################################################################
-leftist.remove <- function( tree, P )
+leftist_remove <- function( tree, P )
 {
   oldbase <- tree["up",1]
   up <- tree["up",P]
 
   ## merge the subtrees below P
-  tree <- leftist.merge( tree, tree["left",P], tree["right",P] )
+  tree <- leftist_merge( tree, tree["left",P], tree["right",P] )
 
   ## reset node to empty
   tree[c("up","left","right","dist"),P] <- 1
@@ -174,10 +174,10 @@ leftist.remove <- function( tree, P )
     right <- tree["right",upup]
   }
   ## merge down and up trees
-  leftist.merge( tree, oldbase, tree["up",1] )
+  leftist_merge( tree, oldbase, tree["up",1] )
 }
 ###########################################################################################
-leftist.birth <- function( organism, neworg, free )
+leftist_birth <- function( organism, neworg, free )
 {
   newbase <- organism["up",1]
   norganism <- ncol( neworg )
@@ -186,7 +186,7 @@ leftist.birth <- function( organism, neworg, free )
   while( j > 0 & nfree > 1 ) {
     newbabe <- free[nfree]
     organism[,newbabe] <- neworg[,j]
-    organism <- leftist.merge( organism, newbase, newbabe )
+    organism <- leftist_merge( organism, newbase, newbabe )
     newbase <- organism["up",1]
     nfree <- nfree - 1
     free[1] <- nfree
@@ -197,22 +197,22 @@ leftist.birth <- function( organism, neworg, free )
     js <- 1:j
     organism <- cbind( organism, neworg[,js] )
     for( i in norganism + js ) {
-      organism <- leftist.merge( organism, newbase, i )
+      organism <- leftist_merge( organism, newbase, i )
       newbase <- organism["up",1]
     }
   }
   list( tree = organism, base = newbase, free = free )
 }
 ###########################################################################################
-leftist.free <- function( free, id )
+leftist_free <- function( free, id )
 {
   free[1] <- tmp <- free[1] + 1
   free[tmp] <- id
   free
 }
 ###########################################################################################
-leftist.update <- function( tree, P = tree["up",1] )
+leftist_update <- function( tree, P = tree["up",1] )
 {
-  tree <- leftist.remove( tree, P )
-  leftist.merge( tree, tree["up",1], P )
+  tree <- leftist_remove( tree, P )
+  leftist_merge( tree, tree["up",1], P )
 }

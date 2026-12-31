@@ -66,7 +66,7 @@ init_ecosystem_sim <- function(ecosystem = "isle_royale",
   }
   
   # 3. Initialize ewing Community Core (event-driven competing risks)
-  community <- init.simulation(
+  community <- init_simulation(
     package = "ewing",
     count = c(n_hosts, n_predators),
     datafile = datafile,
@@ -81,7 +81,7 @@ init_ecosystem_sim <- function(ecosystem = "isle_royale",
 
   # Helper to synchronize a species' spatial population table from community$pop
   sync_species_pop <- function(comm, sp_name, label, prev_df = NULL, acted_ids = integer(0)) {
-    mat <- get.species(comm, sp_name)
+    mat <- get_species(comm, sp_name)
     if (is.null(mat) || !is.matrix(mat) || ncol(mat) < 2L) {
       return(data.frame(
         id = character(0), species = character(0), ageclass = character(0),
@@ -99,7 +99,7 @@ init_ecosystem_sim <- function(ecosystem = "isle_royale",
       ))
     }
     cols <- alive_idx + 1L
-    fut <- getOrgFuture(comm, sp_name)
+    fut <- get_org_future(comm, sp_name)
     stage_idx <- as.integer(mat["stage", cols, drop = TRUE])
     ac <- as.character(fut$ageclass[stage_idx])
     ac[is.na(ac)] <- as.character(fut$current[stage_idx[is.na(ac)]])
@@ -200,7 +200,7 @@ init_ecosystem_sim <- function(ecosystem = "isle_royale",
 #' Run Ecosystem Spatial Simulation
 #'
 #' Advances an `ecosystem_sim` object using Bland Ewing's event-driven
-#' competing-risks engine ([future.events()]), synchronizing spatial organism
+#' competing-risks engine ([future_events()]), synchronizing spatial organism
 #' positions via local hexagonal-neighbor dispersal weighted by adjacent habitat
 #' suitability.
 #'
@@ -209,7 +209,7 @@ init_ecosystem_sim <- function(ecosystem = "isle_royale",
 #' @param refresh Refresh step interval for snapshots (default: `10`).
 #' @param trace Logical; if `TRUE` (default), records a structured per-step
 #'   event trace in `sim_obj$community$trace`.
-#' @param ... Additional arguments passed to [future.events()].
+#' @param ... Additional arguments passed to [future_events()].
 #'
 #' @return Updated simulation object.
 #' @export
@@ -232,7 +232,7 @@ run_ecosystem_sim <- function(sim_obj, nstep = 1000, refresh = 10, trace = TRUE,
   prev_trace_n <- if (is.data.frame(sim_obj$community$trace)) nrow(sim_obj$community$trace) else 0L
 
   # Advance event-driven competing-risks engine
-  sim_obj$community <- future.events(
+  sim_obj$community <- future_events(
     sim_obj$community,
     nstep = as.integer(nstep),
     refresh = max(1L, as.integer(min(refresh, nstep))),
@@ -250,7 +250,7 @@ run_ecosystem_sim <- function(sim_obj, nstep = 1000, refresh = 10, trace = TRUE,
   }
 
   sync_species_pop <- function(comm, sp_name, label, prev_df) {
-    mat <- get.species(comm, sp_name)
+    mat <- get_species(comm, sp_name)
     if (is.null(mat) || !is.matrix(mat) || ncol(mat) < 2L) {
       return(data.frame(
         id = character(0), species = character(0), ageclass = character(0),
@@ -268,7 +268,7 @@ run_ecosystem_sim <- function(sim_obj, nstep = 1000, refresh = 10, trace = TRUE,
       ))
     }
     cols <- alive_idx + 1L
-    fut <- getOrgFuture(comm, sp_name)
+    fut <- get_org_future(comm, sp_name)
     stage_idx <- as.integer(mat["stage", cols, drop = TRUE])
     ac <- as.character(fut$ageclass[stage_idx])
     ac[is.na(ac)] <- as.character(fut$current[stage_idx[is.na(ac)]])

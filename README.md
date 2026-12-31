@@ -57,8 +57,8 @@ See [vignettes/ewing.Rmd](https://github.com/byandell-syseth/ewing/blob/main/vig
 
 ```r
 library(ewing) # attach package
-mysim <- init.simulation() # initialize simulation
-simres <- future.events(mysim, plotit = FALSE) # simulate future events
+mysim <- init_simulation() # initialize simulation
+simres <- future_events(mysim, plotit = FALSE) # simulate future events
 plot(simres) # plot populations by stage or substrate over time
 ggplot_current(simres, "host") # plot current (last) individuals over space
 ```
@@ -66,13 +66,13 @@ ggplot_current(simres, "host") # plot current (last) individuals over space
 To change the number of initial individuals, do something like:
 
 ```r
-mysim <- init.simulation(count = c(200, 100))
+mysim <- init_simulation(count = c(200, 100))
 ```
 
 will simulate 200 hosts and 100 parasites. You can also change the name of simulation file results from "sim.out" to something like "sim_200_100.out" to reflect the conditions of the simulation. Note that this file is written into the directory where you are using R.
 
 ```r
-simres <- future.events(mysim, "mysim_200_100.out", plotit = FALSE)
+simres <- future_events(mysim, "mysim_200_100.out", plotit = FALSE)
 ```
 
 Here are some commands to use `tidyverse` for newer plots:

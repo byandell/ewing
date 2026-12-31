@@ -1,7 +1,7 @@
 #' @importFrom stringr str_detect str_remove
 #' @importFrom readxl excel_sheets
 #' @importFrom tools file_ext
-get.organisms <- function(datafile = "") {
+get_organisms <- function(datafile = "") {
   org <- list(species = c("host", "parasite"), substrates = "substrate")
   if(datafile != "") {
     if(tools::file_ext(datafile) %in% c("xls","xlsx")){
@@ -19,7 +19,7 @@ get.organisms <- function(datafile = "") {
   org
 }
 ###########################################################################################
-get.species <- function( community, species ) {
+get_species <- function( community, species ) {
   if (inherits(community, "ecosystem_sim") || inherits(community, "isle_royale_sim")) {
     spp_names <- if (!is.null(community$pop) && length(community$pop) > 0) {
       names(community$pop)
@@ -57,25 +57,25 @@ get.species <- function( community, species ) {
   ans
 }
 ###########################################################################################
-get.species.element <- function( community, species, rows, cols )
+get_species_element <- function( community, species, rows, cols )
   community$pop[[species]][rows,cols]
 ###########################################################################################
-put.species <- function( community, species, value )
+put_species <- function( community, species, value )
 {
   community$pop[[species]] <- value
   community
 }
 ###############################################################################
-put.individual <- function( community, species, individual,
-                           id = get.base( community, species ))
+put_individual <- function( community, species, individual,
+                           id = get_base( community, species ))
 {
   community$pop[[species]][,id] <- individual
   community
 }  
 ###############################################################################
-get.individual <- function( community, species,
-                           id = get.base( community, species ))
+get_individual <- function( community, species,
+                           id = get_base( community, species ))
   community$pop[[species]][,id]
 ###############################################################################
-get.base <- function( community, species )
+get_base <- function( community, species )
   community$pop[[species]]["up",1]

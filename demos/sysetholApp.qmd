@@ -1,5 +1,5 @@
 ---
-title: "sysetholApp (Systems Ethology Platform)"
+title: "sysethol_app (Systems Ethology Platform)"
 description: "The central Systems Ethology platform orchestrating host-parasite individual-based simulations, age class distributions over time, spatial substrate networks, and parameter evaluations."
 author: "Brian S. Yandell"
 engine: knitr
@@ -13,11 +13,11 @@ format:
 
 [← Back to Demos Gallery](index.qmd)
 
-The live application below is running completely client-side in your browser using serverless **Shinylive** (WebAssembly). It provides a streamlined **Systems Ethology platform (`sysetholApp()`)** featuring tab-aware sidebar decluttering (`step_controls.R`), logarithmic step size slider (`Steps per click` when `nsim = 1`), display unit selection (**`Steps` vs `Time`**), sidebar **Run Engine** & **Reset** buttons, and modular output tabs (`sysetholOutput`: **Substrate Plots**, **Age Classes** population dynamics, **Envelope Plots** when `nsim > 1`, and **Input Data** via `inputApp`).
+The live application below is running completely client-side in your browser using serverless **Shinylive** (WebAssembly). It provides a streamlined **Systems Ethology platform (`sysethol_app()`)** featuring tab-aware sidebar decluttering (`step_controls.R`), logarithmic step size slider (`Steps per click` when `nsim = 1`), display unit selection (**`Steps` vs `Time`**), sidebar **Run Engine** & **Reset** buttons, and modular output tabs (`sysethol_output`: **Substrate Plots**, **Age Classes** population dynamics, **Envelope Plots** when `nsim > 1`, and **Input Data** via `input_app`).
 
 ```{r, echo=FALSE, results='asis'}
 source("shinylive_helpers.R")
-render_standalone_app("sysetholApp", height = 880)
+render_standalone_app("sysethol_app", height = 880)
 ```
 
 ---
@@ -29,5 +29,5 @@ Launch the **Systems Ethology Platform** natively in R using exported package fu
 ```r
 library(ewing)
 
-sysetholApp()
+sysethol_app()
 ```

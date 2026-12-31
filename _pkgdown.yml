@@ -31,14 +31,14 @@ reference:
   - title: "Simulation Engine & Event Queue"
     desc: "Core event-driven competing-risks engine, leftist-tree queue inspection, and site loaders."
     contents:
-      - init.simulation
-      - init.population
-      - future.events
+      - init_simulation
+      - init_population
+      - future_events
       - step_simulation
       - peek_event_queue
-      - event.future
-      - future.meanvalue
-      - readCount
+      - event_future
+      - future_meanvalue
+      - read_count
       - get_site_cache_file
   - title: "Spatial Geometry & Substrates"
     desc: "Triangular/hexagonal substrates, topology builders, and offline spatial habitat overlays."
@@ -55,9 +55,9 @@ reference:
   - title: "Thermal Regimes & Datasets"
     desc: "Degree-day thermal splines and bundled organism/substrate configuration tables."
     contents:
-      - initTemp
-      - temp.design
-      - five.plot
+      - init_temp
+      - temp_design
+      - five_plot
       - TemperatureBase
       - organism.features
       - future.host
@@ -83,29 +83,29 @@ reference:
   - title: "Flagship Shiny Platforms & Concept Explorers"
     desc: "Primary interactive simulation platforms and focused concept explorer apps."
     contents:
-      - sysetholApp
-      - ecosystemApp
-      - IsleRoyaleApp
-      - triangleApp
-      - hexmoveApp
-      - tempApp
-      - fivePlotApp
-      - fiveShowApp
-      - fivetimeApp
+      - sysethol_app
+      - ecosystem_app
+      - isle_royale_app
+      - triangle_app
+      - hexmove_app
+      - temp_app
+      - five_plot_app
+      - five_show_app
+      - fivetime_app
   - title: "Shared Shiny Modules & Controls"
     desc: "Reusable Shiny modules for step controls, age-class/envelope/substrate plots, data tables, and downloads."
     contents:
       - step_size_slider
-      - scaleModeInput
-      - distPlotApp
-      - envPlotApp
-      - substrateApp
-      - inputApp
-      - downloadApp
-      - simApp
-      - initApp
-      - initParApp
-      - futureApp
+      - scale_mode_input
+      - dist_plot_app
+      - env_plot_app
+      - substrate_app
+      - input_app
+      - download_app
+      - sim_app
+      - init_app
+      - init_par_app
+      - future_app
   - title: "Legacy & Archived Apps (Developer Reference)"
     desc: "Deprecated earlier app prototypes retained for developer reference and historical UI patterns."
     contents:

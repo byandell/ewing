@@ -29,6 +29,6 @@ data(redscale)
 \url{www.stat.wisc.edu/~yandell/ewing}
 }
 \seealso{
-\code{\link{init.population}}
+\code{\link{init_population}}
 }
 \keyword{datasets}

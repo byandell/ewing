@@ -62,12 +62,12 @@ ewing_extinction <- function(sims) {
     stop("`sims` must be an `ewing`, `ewing_discrete`, or non-empty list of `ewing` objects.")
   }
 
-  species_names <- get.species(sim_list[[1L]])
+  species_names <- get_species(sim_list[[1L]])
   rows <- lapply(species_names, function(sp) {
     ttes <- vapply(sim_list, function(s) {
-      rc <- readCount(s, species = sp)[[sp]]
+      rc <- read_count(s, species = sp)[[sp]]
       if (is.null(rc) || nrow(rc) == 0L) return(NA_real_)
-      age_cols <- levels(getOrgFuture(s, sp, "ageclass"))
+      age_cols <- levels(get_org_future(s, sp, "ageclass"))
       age_cols <- intersect(age_cols, colnames(rc))
       totals <- rowSums(rc[, age_cols, drop = FALSE], na.rm = TRUE)
       ext_idx <- which(totals <= 0)
@@ -92,10 +92,10 @@ ewing_extinction <- function(sims) {
 #' @importFrom ggplot2 ggplot aes geom_path geom_point labs theme_minimal
 ggplot_phase_plane <- function(sim, species = NULL) {
   build_pair_df <- function(s, sp1, sp2, sim_id = 1L) {
-    rc <- readCount(s, species = c(sp1, sp2))
+    rc <- read_count(s, species = c(sp1, sp2))
     extract_tot <- function(sp) {
       mat <- rc[[sp]]
-      age_cols <- intersect(levels(getOrgFuture(s, sp, "ageclass")), colnames(mat))
+      age_cols <- intersect(levels(get_org_future(s, sp, "ageclass")), colnames(mat))
       data.frame(
         step = as.numeric(mat[, "step"]),
         total = as.numeric(rowSums(mat[, age_cols, drop = FALSE], na.rm = TRUE)),
@@ -121,7 +121,7 @@ ggplot_phase_plane <- function(sim, species = NULL) {
   }
 
   if (inherits(sim, "ewing")) {
-    spp <- if (is.null(species)) get.species(sim)[1:2] else species[1:2]
+    spp <- if (is.null(species)) get_species(sim)[1:2] else species[1:2]
     df <- build_pair_df(sim, spp[1L], spp[2L], sim_id = 1L)
   } else if (inherits(sim, "ewing_discrete")) {
     spp_all <- attr(sim, "species")

@@ -3,9 +3,9 @@
 ###########################################################################################
 #' @importFrom stringr str_remove
 #' @importFrom readxl excel_sheets read_excel
-getOrgFeature <- function( community, species, feature = names( OrgFeature ))
+get_org_feature <- function( community, species, feature = names( OrgFeature ))
 {
-  OrgFeature <- getOrgInfo( community, "Feature" )
+  OrgFeature <- get_org_info( community, "Feature" )
   if (!is.null(OrgFeature)) {
     if( missing( species ))
       return( row.names( OrgFeature ))
@@ -38,21 +38,21 @@ getOrgFeature <- function( community, species, feature = names( OrgFeature ))
   res
 }
 ##########################################################################################
-getOrgHosts <- function( community, species,
+get_org_hosts <- function( community, species,
                          feature = c("offspring","attack","substrate") ###HOST SPECIFIC###
 )
 {
   # This seems overly complicated and adds substrate; maybe function name is wrong
-  f <- unique( getOrgFeature( community, species, feature ))
+  f <- unique( get_org_feature( community, species, feature ))
   # f[match(species, f, nomatch = 0)] # this would only get species
-  o <- getOrgFeature( community )
+  o <- get_org_feature( community )
   o[ match( f, o, nomatch = 0 ) ]
 }
 ###########################################################################################
-getOrgFuture <- function( community, species, feature, current,
+get_org_future <- function( community, species, feature, current,
                           future = OrgFuture[[species]] )
 {
-  OrgFuture <- getOrgInfo( community, "Future" )
+  OrgFuture <- get_org_info( community, "Future" )
   if (!is.null(OrgFuture) && !is.null(OrgFuture[[species]])) {
     future <- OrgFuture[[species]]
     if( missing( current )) {
@@ -87,19 +87,19 @@ getOrgFuture <- function( community, species, feature, current,
   NULL
 }
 ###########################################################################################
-get.interact <- function( community, species, host, avail, event )
+get_host_interact <- function( community, species, host, avail, event )
 {
-  id <- get.species.element( community, host, "stage", avail )
-  interact <- getOrgInteract( community, host, species, event )[id]
+  id <- get_species_element( community, host, "stage", avail )
+  interact <- get_org_interact( community, host, species, event )[id]
   interact[ is.na( interact ) ] <- 0
   interact
 }
 ###########################################################################################
-getOrgInteract <- function( community,
-                            org1name = getOrgFeature( community, org2name, "substrate" ),
+get_org_interact <- function( community,
+                            org1name = get_org_feature( community, org2name, "substrate" ),
                             org2name, event = NULL )
 {
-  OrgInteract <- getOrgInfo( community, "Interact" )
+  OrgInteract <- get_org_info( community, "Interact" )
   if (!is.null(OrgInteract) && !is.null(OrgInteract[[org1name]][[org2name]])) {
     tmp <- OrgInteract[[org1name]][[org2name]]
     if( is.null( event ))
@@ -119,14 +119,14 @@ getOrgInteract <- function( community,
   as.data.frame(mat)
 }
 ###########################################################################################
-getOrgMeanValue <- function( community, species )
+get_org_mean_value <- function( community, species )
 {
-  OrgMeanValue <- getOrgInfo( community, "MeanValue" )
+  OrgMeanValue <- get_org_info( community, "MeanValue" )
   ## The global org$MeanValue[[species]] contains mean value information.
   OrgMeanValue[[species]]
 }
 ###########################################################################################
-copyOrgInfo <- function( fromname, toname )
+copy_org_info <- function( fromname, toname )
 {
   out <- list()
   for( i in c("sim")) {
@@ -140,16 +140,16 @@ copyOrgInfo <- function( fromname, toname )
   return(out)
 }
 ###########################################################################################
-get.alive <- function( community, species, substrate )
+get_alive_on_substrate <- function( community, species, substrate )
 {
-  alive <- getOrgAlive( community, species )
+  alive <- get_org_alive( community, species )
   alive <- seq_along( alive )[alive]
-  alive[ substrate == get.species.element( community, species, "sub.stage", alive ) ]
+  alive[ substrate == get_species_element( community, species, "sub.stage", alive ) ]
 }
 ###########################################################################################
-getOrgAlive <- function( community, species, element )
+get_org_alive <- function( community, species, element )
 {
-  organism <- get.species( community, species )
+  organism <- get_species( community, species )
   ## identify dead organisms (free nodes for leftist tree)
   tmp <- c( FALSE, apply( organism[c("dist","up","left","right"),-1], 2,
                           function( x ) any( x > 1 )))
@@ -163,8 +163,8 @@ getOrgAlive <- function( community, species, element )
   tmp
 }
 ###########################################################################################
-getOrgAgeClass <- function( community, species, stage = seq_len( nrow( future )),
-                            future = getOrgFuture( community, species ))
+get_org_age_class <- function( community, species, stage = seq_len( nrow( future )),
+                            future = get_org_future( community, species ))
 {
   ageclass <- future$ageclass[stage]
   tmp <- !is.na( ageclass )
@@ -174,9 +174,9 @@ getOrgAgeClass <- function( community, species, stage = seq_len( nrow( future ))
     NA
 }
 ###########################################################################################
-getOrgSubstrate <- function( community, species, elements = seq_len( nrow( inter )),
-                             substrate = getOrgFeature( community, species, "substrate" ),
-                             inter = getOrgInteract( community, substrate, species ))
+get_org_substrate <- function( community, species, elements = seq_len( nrow( inter )),
+                             substrate = get_org_feature( community, species, "substrate" ),
+                             inter = get_org_interact( community, substrate, species ))
 {
   sites <- inter$substrate[elements]
   tmp <- !is.na( sites )
@@ -186,9 +186,9 @@ getOrgSubstrate <- function( community, species, elements = seq_len( nrow( inter
     NA
 }
 ###########################################################################################
-sampleOrgSubstrate <- function( community, species, elements = seq_len( nrow( inter )),
-                                substrate.name = getOrgFeature( community, species, "substrate" ),
-                                inter = getOrgInteract( community, substrate.name, species ))
+sample_org_substrate <- function( community, species, elements = seq_len( nrow( inter )),
+                                substrate.name = get_org_feature( community, species, "substrate" ),
+                                inter = get_org_interact( community, substrate.name, species ))
 {
   if( is.na( substrate.name ))
     return( elements )
@@ -197,7 +197,7 @@ sampleOrgSubstrate <- function( community, species, elements = seq_len( nrow( in
     ns <- sample( levels( factor(is) ), 1, prob = x[-1] / sum( x[-1] ))
     sub <- seq_len( nrow( inter ))[ ns == is ]
     if( length( sub ) > 1 ) {
-      newsub <- getOrgInteract( community, substrate.name, substrate.name )[x[1],sub]
+      newsub <- get_org_interact( community, substrate.name, substrate.name )[x[1],sub]
       sample( sub, 1, prob = newsub / sum( newsub ))
     }
     else
@@ -207,20 +207,20 @@ sampleOrgSubstrate <- function( community, species, elements = seq_len( nrow( in
 ##########################################################################################
 ### simulation organism administration
 ##########################################################################################
-initOrgInfo <- function( package, messages = TRUE, datafile = "", ... )
+init_org_info <- function( package, messages = TRUE, datafile = "", ... )
 {
   community <- list( pop = list( ))
   community$org <- list( )
   community$org$package <- package
   ## Get data
-  community$org$Feature <- getOrgData(community, "organism", "features",
+  community$org$Feature <- get_org_data(community, "organism", "features",
                                       messages, datafile)
   
   community$pop <- list()
   community
 }
 ##########################################################################################
-setOrgInfo <- function( community, species, hosts, package, messages = TRUE,
+set_org_info <- function( community, species, hosts, package, messages = TRUE,
                         datafile = "", ... )
 {
   Organism <- community$org
@@ -239,7 +239,7 @@ setOrgInfo <- function( community, species, hosts, package, messages = TRUE,
     Organism$MeanValue <- list( )
   
   for( i in species ) {
-    future <- getOrgData(community, "future", i,
+    future <- get_org_data(community, "future", i,
                          messages, datafile)
     
     # Check that future agrees with organism.feature information
@@ -255,7 +255,7 @@ setOrgInfo <- function( community, species, hosts, package, messages = TRUE,
     Organism$Future[[i]] <- future
     for( j in hosts )
       if( i != j ) {
-        Organism$Interact[[j]][[i]] <- getOrgData(community, j, i,
+        Organism$Interact[[j]][[i]] <- get_org_data(community, j, i,
                                                   messages, datafile)
         
         # Check that interaction agrees with host current stage information
@@ -273,15 +273,15 @@ setOrgInfo <- function( community, species, hosts, package, messages = TRUE,
     else
       cat( "Keeping Mean Value information for", i, "if any\n" )
   }
-  for( i in unique( getOrgFeature( community, species, "substrate" ))) {
-    Organism$Interact[[i]][[i]] <- getOrgData(community, i, i,
+  for( i in unique( get_org_feature( community, species, "substrate" ))) {
+    Organism$Interact[[i]][[i]] <- get_org_data(community, i, i,
                                               messages, datafile)
   }
   community$org <- Organism
   community
 }
 ###########################################################################################
-getOrgData <- function(community, left, right,
+get_org_data <- function(community, left, right,
                        messages = TRUE, datafile = "")
 {
   # Get Organism Data from
@@ -318,12 +318,12 @@ getOrgData <- function(community, left, right,
 
   if(!data_exists) {
     # Load package data or get user-provided global data.
-    mydata( sheet, getOrgInfo( community, "package" ), messages = messages)
-    my.eval( sheet )
+    mydata( sheet, get_org_info( community, "package" ), messages = messages)
+    my_eval( sheet )
   } else {
     # Read data file from user if provided.
     if(sheet == "")
-      my.read(datafile)
+      my_read(datafile)
     else {
       out <- as.data.frame(readxl::read_excel(datafile, sheet = sheet, .name_repair = "none"))
       if(names(out)[1] == "") { # first column is actual row names
@@ -335,7 +335,7 @@ getOrgData <- function(community, left, right,
   }
 }
 ###########################################################################################
-getOrgNames <- function(datafile = "") {
+get_org_names <- function(datafile = "") {
   if(datafile == "") {
     c("organism.features", "future.host", "future.parasite",
       "substrate.host", "substrate.parasite", "substrate.substrate",
@@ -345,8 +345,8 @@ getOrgNames <- function(datafile = "") {
   }
 }
 ###########################################################################################
-getOrgDataSimple <- function(community, dataname, datafile = ""){
-  out <- getOrgData(
+get_org_data_simple <- function(community, dataname, datafile = ""){
+  out <- get_org_data(
     community,
     left = stringr::str_remove(dataname, "\\..*"),
     right = stringr::str_remove(dataname, ".*\\."),
@@ -358,12 +358,12 @@ getOrgDataSimple <- function(community, dataname, datafile = ""){
   out
 }
 ###########################################################################################
-getOrgInfo <- function( community, element )
+get_org_info <- function( community, element )
 {
   community$org[[element]]
 }
 ###########################################################################################
-setOrgMeanValue <- function( community, species, stage, mvalue )
+set_org_mean_value <- function( community, species, stage, mvalue )
 {
   ## The global Organism$MeanValue[[species]] contains mean value information.
   community$org$MeanValue[[species]][[stage]] <- mvalue

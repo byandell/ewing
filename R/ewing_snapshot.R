@@ -11,7 +11,7 @@ ewing_snapshot <- function(object, step = 0, ...)
   out <- list(step = step,
               ageclass = ewing_ageclass(object, ...))
 
-  species <- get.species(object)
+  species <- get_species(object)
   subs <- list()
   for(j in species) {
     subs[[j]] <- ewing_substrate(object, j, step = step, ...)

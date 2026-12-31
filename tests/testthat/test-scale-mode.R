@@ -2,7 +2,7 @@ test_that("format_event_explainer handles empty and traced simulations", {
   expect_match(format_event_explainer(NULL), "Ready to step")
 
   set.seed(42)
-  sim0 <- init.simulation(count = c(15, 8), messages = FALSE)
+  sim0 <- init_simulation(count = c(15, 8), messages = FALSE)
   sim3 <- step_simulation(sim0, n = 3L, trace = TRUE)
   msg <- format_event_explainer(sim3$trace)
 
@@ -30,11 +30,11 @@ test_that("push_sim_history and pop_sim_history implement a bounded LIFO ring bu
 
 test_that("snapshot_count and get_snapshot safely index recorded keyframes", {
   set.seed(77)
-  sim0 <- init.simulation(count = c(20, 10), messages = FALSE)
+  sim0 <- init_simulation(count = c(20, 10), messages = FALSE)
   expect_equal(snapshot_count(sim0), 0L)
   expect_null(get_snapshot(sim0, 1L))
 
-  sim_run <- future.events(sim0, nstep = 20L, refresh = 5L, plotit = FALSE, messages = FALSE)
+  sim_run <- future_events(sim0, nstep = 20L, refresh = 5L, plotit = FALSE, messages = FALSE)
   n <- snapshot_count(sim_run)
   expect_gte(n, 4L)
   expect_false(is.null(get_snapshot(sim_run, 1L)))

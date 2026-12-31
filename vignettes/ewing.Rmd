@@ -26,7 +26,7 @@ developer/parity guide, visit the package website at
 library(ewing)
 
 set.seed(42)
-sim0 <- init.simulation(count = c(200, 100), messages = FALSE)
+sim0 <- init_simulation(count = c(200, 100), messages = FALSE)
 
 # Inspect upcoming scheduled events (common calendar time)
 peek_event_queue(sim0, k = 5)
@@ -36,7 +36,7 @@ sim5 <- step_simulation(sim0, n = 5, trace = TRUE)
 sim5$trace
 
 # Run a longer simulation horizon and visualize
-simres <- future.events(sim0, nstep = 1000, plotit = FALSE, messages = FALSE)
+simres <- future_events(sim0, nstep = 1000, plotit = FALSE, messages = FALSE)
 ggplot_ewing(simres)
 ggplot_current(simres, "host")
 ```
@@ -46,8 +46,8 @@ ggplot_current(simres, "host")
 With optional `shiny` and `bslib` (plus `sf` for spatial landscapes) installed:
 
 ```r
-sysetholApp()   # Host-parasite Systems Ethology platform
-IsleRoyaleApp() # Isle Royale spatial wolf-moose platform
+sysethol_app()   # Host-parasite Systems Ethology platform
+isle_royale_app() # Isle Royale spatial wolf-moose platform
 ```
 
 ## Reference

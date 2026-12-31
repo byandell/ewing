@@ -7,8 +7,8 @@
 peek_event_queue(community, k = 5L, species = NULL)
 }
 \arguments{
-\item{community}{An `ewing` simulation object from [init.simulation()] or
-[future.events()].}
+\item{community}{An `ewing` simulation object from [init_simulation()] or
+[future_events()].}
 
 \item{k}{Maximum number of upcoming events to return (default: `5L`).}
 
@@ -25,5 +25,5 @@ Non-destructively peeks at the next `k` scheduled events across one or more
 species in an `ewing` community's leftist-tree event queues, normalizing
 species-specific physiological clocks (e.g., degree-days vs. hours) onto the
 common calendar timeline via `getTime()` so ordering matches
-[future.events()].
+[future_events()].
 }

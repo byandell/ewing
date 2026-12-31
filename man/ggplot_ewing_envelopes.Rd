@@ -2,28 +2,21 @@
 % Please edit documentation in R/ewing_envelope.R
 \name{ggplot_ewing_envelopes}
 \alias{ggplot_ewing_envelopes}
-\alias{ggplot_ewing_envelope}
-\alias{autoplot.ewing_envelope}
-\title{GGplot of Ewing multiple envelopes}
+\title{GGplot of Ewing multiple envelopes
+GGplot of Ewing multiple envelopes}
 \usage{
 ggplot_ewing_envelopes(object, confidence = FALSE, main = "", ...)
 }
 \arguments{
-\item{object}{object of class `ewing_envelope`}
+\item{object}{object of class `ewing_envelopes` or `ewing_discrete`}
 
 \item{confidence}{plot confidence bands if `TRUE`}
 
 \item{main}{title for plot}
 
 \item{...}{additional arguments}
-
-\item{cols}{colors for top simulations}
 }
 \description{
 GGplot of Ewing multiple envelopes
-}
-\details{
-GGplot of Ewing envelope
-
-GGplot of Ewing Envelope
+GGplot of Ewing multiple envelopes
 }

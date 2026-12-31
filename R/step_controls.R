@@ -53,7 +53,7 @@ parse_step_size <- function(val) {
 #' Axis Units Selector UI Module
 #' @export
 #' @rdname step_controls
-axisUnitInput <- function(id, time_label = "Time", selected = "step") {
+axis_unit_input <- function(id, time_label = "Time", selected = "step") {
   ns <- shiny::NS(id)
   choices <- c("Steps" = "step")
   choices[time_label] <- "time"
@@ -65,7 +65,7 @@ axisUnitInput <- function(id, time_label = "Time", selected = "step") {
 #' Axis Units Selector Server Module
 #' @export
 #' @rdname step_controls
-axisUnitServer <- function(id) {
+axis_unit_server <- function(id) {
   shiny::moduleServer(id, function(input, output, session) {
     shiny::reactive({ if (!is.null(input$x_var)) input$x_var else "step" })
   })
@@ -74,10 +74,10 @@ axisUnitServer <- function(id) {
 #' Age Classes Display Controls UI Module
 #' @export
 #' @rdname step_controls
-ageClassControlInput <- function(id, time_label = "Time") {
+age_class_control_input <- function(id, time_label = "Time") {
   ns <- shiny::NS(id)
   shiny::tagList(
-    axisUnitInput(ns("axis_unit"), time_label = time_label),
+    axis_unit_input(ns("axis_unit"), time_label = time_label),
     shiny::checkboxInput(ns("norm"), "Normalize Plot", TRUE),
     shiny::checkboxInput(ns("total"), "Include Total in Plot", TRUE)
   )
@@ -86,9 +86,9 @@ ageClassControlInput <- function(id, time_label = "Time") {
 #' Age Classes Display Controls Server Module
 #' @export
 #' @rdname step_controls
-ageClassControlServer <- function(id) {
+age_class_control_server <- function(id) {
   shiny::moduleServer(id, function(input, output, session) {
-    x_var <- axisUnitServer("axis_unit")
+    x_var <- axis_unit_server("axis_unit")
     list(
       x_var = x_var,
       norm = shiny::reactive({ if (!is.null(input$norm)) input$norm else TRUE }),
@@ -110,7 +110,7 @@ ageClassControlServer <- function(id) {
 #' @param show_habitat Logical; whether to include habitat features and landmarks checkboxes (default: `TRUE`).
 #' @export
 #' @rdname step_controls
-substrateControlInput <- function(id,
+substrate_control_input <- function(id,
                                   species = c("Moose" = "moose", "Wolves" = "wolf"),
                                   selected = as.character(species),
                                   time_label = "Days",
@@ -131,20 +131,20 @@ substrateControlInput <- function(id,
         shiny::checkboxInput(ns("show_landmarks"), "Landmarks", value = TRUE)
       )
     },
-    axisUnitInput(ns("axis_unit"), time_label = time_label)
+    axis_unit_input(ns("axis_unit"), time_label = time_label)
   )
 }
 
 #' Substrate Plot Display Controls Server Module
 #'
-#' Server module pairing with `substrateControlInput` resolving reactive accessors.
+#' Server module pairing with `substrate_control_input` resolving reactive accessors.
 #'
 #' @param id Module ID string
 #' @export
 #' @rdname step_controls
-substrateControlServer <- function(id) {
+substrate_control_server <- function(id) {
   shiny::moduleServer(id, function(input, output, session) {
-    x_var <- axisUnitServer("axis_unit")
+    x_var <- axis_unit_server("axis_unit")
     list(
       species = shiny::reactive({ input$show_species }),
       species_mode = shiny::reactive({ if (!is.null(input$species_mode)) input$species_mode else "overlay" }),

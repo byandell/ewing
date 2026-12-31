@@ -28,7 +28,7 @@
 ###########################################################################################
 #' @importFrom stats predict
 #' @importFrom splines backSpline
-rescale.temp <- function( low, high, newry = ry, newrx = rx,
+rescale_temp <- function( low, high, newry = ry, newrx = rx,
   ry = range( c( stats::predict( low, low$knots )$y, stats::predict( high, high$knots )$y )))
 {
   if( max( abs( ry - newry )) > 0 ) {
@@ -70,9 +70,9 @@ rescale.temp <- function( low, high, newry = ry, newrx = rx,
 ### Steps:	(1) combine Hour, Low and High to get knots
 ###		(2) build spline coefficients
 ###########################################################################################
-temp.spline <- function( community, hour, temp, start = 0,
-  mintemp = getTemp( community, "Min" ), cumulative = TRUE,
-  mult = getTemp( community, "Unit" ) )
+temp_spline <- function( community, hour, temp, start = 0,
+  mintemp = get_temp( community, "Min" ), cumulative = TRUE,
+  mult = get_temp( community, "Unit" ) )
 {
   if( is.data.frame( hour ) & missing( temp )) {
     temp <- hour$temp
@@ -136,10 +136,10 @@ temp.spline <- function( community, hour, temp, start = 0,
   s
 }
 ###########################################################################################
-temp.repeat <- function( community, period = range( days ))
+temp_repeat <- function( community, period = range( days ))
 {
-  lodays <- range( getTemp( community, "Low" )$knots )
-  hidays <- range( getTemp( community, "High" )$knots )
+  lodays <- range( get_temp( community, "Low" )$knots )
+  hidays <- range( get_temp( community, "High" )$knots )
   days <- c( max( lodays[1], hidays[1] ), min( lodays[2], hidays[2] ))
   lodays <- period[1] >= days[1] & period[1] <= days[2]
   if( lodays )
@@ -155,9 +155,9 @@ temp.repeat <- function( community, period = range( days ))
   period <- days
 
   days <- seq( days[1], days[2] )
-  low <- stats::predict( getTemp( community, "Low" ), days )$y
-  high <- stats::predict( getTemp( community, "High" ), days )$y
-  periods <- c( as.numeric( names( getTemp( community, "Time" ))), Inf )
+  low <- stats::predict( get_temp( community, "Low" ), days )$y
+  high <- stats::predict( get_temp( community, "High" ), days )$y
+  periods <- c( as.numeric( names( get_temp( community, "Time" ))), Inf )
   temps <- hours <- numeric( )
   period[2] <- period[2] + 1
   for( i in seq( length( periods ) - 1 )) {
@@ -165,9 +165,9 @@ temp.repeat <- function( community, period = range( days ))
     this.period <- days >= day & days < min( period[2], periods[i+1] )
     n <- sum( this.period )
     if( n ) {
-      if( !is.null( getTemp( community, "Time", i ))) {
-        time <- getTemp( community, "Time", i )
-        base <- getTemp( community, "Base", i )
+      if( !is.null( get_temp( community, "Time", i ))) {
+        time <- get_temp( community, "Time", i )
+        base <- get_temp( community, "Base", i )
       }
       h <- length( time )
       lotemp <- rep( low[this.period], rep(h,n) )
@@ -175,42 +175,42 @@ temp.repeat <- function( community, period = range( days ))
       temp <- ( base - min( base )) / diff( range( base ))
       temps <- c( temps, rep( temp, n ) * ( hitemp - lotemp ) + lotemp )
 
-      hours <- c( hours, rep( time, n ) + rep( getTemp( community, "Unit" ) *
+      hours <- c( hours, rep( time, n ) + rep( get_temp( community, "Unit" ) *
         seq( day, day + n - 1 ), rep(h,n) ))
     }
   }
   day <- days == period[2]
   if( any( day )) {
     temps <- c( temps, low[day] + temp[1] * ( high[day] -
-      getTemp( community, "Low" )[day] ))
-    hours <- c( hours, getTemp( community, "Unit" ) * period[2] )
+      get_temp( community, "Low" )[day] ))
+    hours <- c( hours, get_temp( community, "Unit" ) * period[2] )
   }
   data.frame( hour = hours, temp = temps )
 }
 ##########################################################################################
-showTemp <- function( community )
+show_temp <- function( community )
 {
   cat( "Temperature set for days",
-      paste( range( getTemp( community, "Low" )$knots ), collapse = " to " ), "\n" )
+      paste( range( get_temp( community, "Low" )$knots ), collapse = " to " ), "\n" )
   cat( "Daily low temperature range:",
-      paste( round( range( stats::predict( getTemp( community, "Low" ))$y )),
+      paste( round( range( stats::predict( get_temp( community, "Low" ))$y )),
             collapse = " to " ), "\n" )
   cat( "Daily high temperature range:",
-      paste( round( range( stats::predict( getTemp( community, "High" ))$y )),
+      paste( round( range( stats::predict( get_temp( community, "High" ))$y )),
             collapse = " to " ), "\n" )
-  if( !is.null( getTemp( community, "DegreeDay" ) ))
+  if( !is.null( get_temp( community, "DegreeDay" ) ))
     cat( "Active temperature range:",
-        paste( round( range( getTemp( community, "DegreeDay", "knots" ) )),
+        paste( round( range( get_temp( community, "DegreeDay", "knots" ) )),
               collapse = " to " ), "\n" )
   cat( "Run temp.design() to adjust temperature range\n" )
 }
 ##########################################################################################
-activeTemp <- function( community,
-                       lo.hour = min( getTemp( community, "DegreeDay", "knots" ) ),
-                       hi.hour = max( getTemp( community, "DegreeDay", "knots" ) ),
+active_temp <- function( community,
+                       lo.hour = min( get_temp( community, "DegreeDay", "knots" ) ),
+                       hi.hour = max( get_temp( community, "DegreeDay", "knots" ) ),
                        degreeday, messages = TRUE )
 {
-  unit <- getTemp( community, "Unit" )
+  unit <- get_temp( community, "Unit" )
   if( missing( hi.hour )) {
     hi.hour <- if( length( lo.hour ) > 1 )
       lo.hour[2]
@@ -220,18 +220,18 @@ activeTemp <- function( community,
   ## period is in units of hours
   period <- c( floor( lo.hour[1] / unit ), ceiling( hi.hour / unit ))
   if( missing( degreeday )) {
-    degreeday <- if( is.null( getTemp( community, "DegreeDay" ) ))
+    degreeday <- if( is.null( get_temp( community, "DegreeDay" ) ))
       0
     else
-      getDegreeDay( community, lo.hour[1] )
+      get_degree_day( community, lo.hour[1] )
   }
   if( is.na( degreeday ))
     degreeday <- 0
-  community <- setTemp( community, "DegreeDay",
-                       temp.spline( community, temp.repeat( community, period ),
+  community <- set_temp( community, "DegreeDay",
+                       temp_spline( community, temp_repeat( community, period ),
                                    start = degreeday ))
-  community <- setTemp( community, "Hour",
-                       break.backSpline( getTemp( community, "DegreeDay" )))
+  community <- set_temp( community, "Hour",
+                       break_back_spline( get_temp( community, "DegreeDay" )))
 
   if(messages) {
     tmp <- period * unit
@@ -241,14 +241,14 @@ activeTemp <- function( community,
   community
 }
 ###########################################################################################
-updateTemp <- function( community,
-                       period = range( getTemp( community, "DegreeDay", "knots" ) ))
+update_temp <- function( community,
+                       period = range( get_temp( community, "DegreeDay", "knots" ) ))
 {
   ## period is in units of hours
   first <- period[1]
   last <- period[2]
 
-  s <- getTemp( community, "DegreeDay" )
+  s <- get_temp( community, "DegreeDay" )
   knots <- s$knots
   ## drop earlier times that are now in the past
   drop <- sum( knots < first ) - 1
@@ -259,11 +259,11 @@ updateTemp <- function( community,
     s$coefficients <- s$coefficients[ - seq( drop ), ]
   }
   ## add new days to include last
-  period <- ceiling( c( knots[nk], last ) / getTemp( community, "Unit" ) )
+  period <- ceiling( c( knots[nk], last ) / get_temp( community, "Unit" ) )
   if( period[1] <= period[2] ) {
     change <- TRUE
-    news <- temp.spline( community, temp.repeat( community, period ),
-      start = getHour( getTemp( community, "Unit" ) * period[1] ))
+    news <- temp_spline( community, temp_repeat( community, period ),
+      start = get_hour( get_temp( community, "Unit" ) * period[1] ))
     nk <- length( s$knots )
     if( s$knots[nk] == news$knots[1] ) {
       s$knots <- s$knots[-nk]
@@ -275,13 +275,13 @@ updateTemp <- function( community,
     s$coefficients <- rbind( s$coefficients, news$coefficients )    
   }
   if( change ) {
-    community <- setTemp( community, "DegreeDay", s )
-    community <- setTemp( community, "Hour", break.backSpline( s ))
+    community <- set_temp( community, "DegreeDay", s )
+    community <- set_temp( community, "Hour", break_back_spline( s ))
   }
   community
 }
 ###########################################################################################
-ramp.backSpline <- function( s )
+ramp_back_spline <- function( s )
 {
   ## ramped backspline is a trick to get backSpline when curve is flat in spots
   ## if tmp <- stats::predict( ramp.backSpline( s ))
@@ -293,7 +293,7 @@ ramp.backSpline <- function( s )
   splines::backSpline( s )
 }
 ###########################################################################################
-break.backSpline <- function( tmp )
+break_back_spline <- function( tmp )
 {
   ## alternative to ramped backSpline that first removes flat regions (slope 0)
   ## problem remains that leftover may still have slope 0 at a point
@@ -329,45 +329,45 @@ break.backSpline <- function( tmp )
   tmpb
 }
 ###########################################################################################
-getDegreeDay <- function( community, hour )
+get_degree_day <- function( community, hour )
 {
-  stats::predict( getTemp( community, "DegreeDay" ), hour )$y
+  stats::predict( get_temp( community, "DegreeDay" ), hour )$y
 }
 ###########################################################################################
-getHour <- function( community, dd )
+get_hour <- function( community, dd )
 {
-  stats::predict( getTemp( community, "Hour" ), dd )$y
+  stats::predict( get_temp( community, "Hour" ), dd )$y
 }
 ###########################################################################################
-getTime <- function( community, species, x )
+get_time <- function( community, species, x )
 {
   if( is.na(x)){
     cat("getTime missing value\n")
     browser()
   }
-  switch( getOrgFeature( community, species, "units" ),
+  switch( get_org_feature( community, species, "units" ),
     ## organisms on hour basis assumed to be active only 6am-6pm
-    hr = getDegreeDay( community,
-      ( getTemp( community, "Unit" ) / 2 + x + floor( x / getTemp( community, "Unit" ) )) / 2 ),
+    hr = get_degree_day( community,
+      ( get_temp( community, "Unit" ) / 2 + x + floor( x / get_temp( community, "Unit" ) )) / 2 ),
     DD = x )
 }
 ###########################################################################################
-checkTime <- function( community, x, base, units )
+check_time <- function( community, x, base, units )
 {
 ## NOTE: Sometimes base can be negative!! (reset to 0)
   if( units == "hr" ) {
     x <- max( x )
 #    print( c( base = base, x = x, knots = range( getTemp( community, "DegreeDay", "knots" ))))
-    if( x > max( getTemp( community, "DegreeDay", "knots" )))
-      community <- activeTemp( community, max( base, 0 ),
-                              x + getTemp( community, "Unit" ), messages = FALSE )
+    if( x > max( get_temp( community, "DegreeDay", "knots" )))
+      community <- active_temp( community, max( base, 0 ),
+                              x + get_temp( community, "Unit" ), messages = FALSE )
   }
   community
 }
 ###########################################################################################
-transTime <- function( community, org1name, org2name, x,
-                      unit1 = getOrgFeature( community, org1name, "units" ),
-                      unit2 = getOrgFeature( community, org2name, "units" ))
+trans_time <- function( community, org1name, org2name, x,
+                      unit1 = get_org_feature( community, org1name, "units" ),
+                      unit2 = get_org_feature( community, org2name, "units" ))
 {
   if( is.na(x)){
     cat("transTime missing value\n")
@@ -377,9 +377,9 @@ transTime <- function( community, org1name, org2name, x,
     return( x )
   switch( unit1,
     ## organisms on hour basis assumed to be active only 6am-6pm
-    hr = getDegreeDay( community,
-      ( getTemp( community, "Unit" ) / 2 + x + floor( x / getTemp( community, "Unit" ))) / 2 ),
-    DD = getHour( x ))
+    hr = get_degree_day( community,
+      ( get_temp( community, "Unit" ) / 2 + x + floor( x / get_temp( community, "Unit" ))) / 2 ),
+    DD = get_hour( x ))
 }
 ###########################################################################################
 ### To do:

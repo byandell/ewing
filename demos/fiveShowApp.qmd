@@ -1,6 +1,6 @@
 ---
-title: "fiveShowApp (Shinylive)"
-description: "A serverless WebAssembly-powered target relative mean search explorer using five.show()."
+title: "five_show_app (Shinylive)"
+description: "A serverless WebAssembly-powered target relative mean search explorer using five_show()."
 author: "Brian S. Yandell"
 engine: knitr
 toc: false
@@ -17,7 +17,7 @@ The live application below is running completely client-side in your browser usi
 
 ```{r, echo=FALSE, results='asis'}
 source("shinylive_helpers.R")
-render_standalone_app("fiveShowApp", height = 650)
+render_standalone_app("five_show_app", height = 650)
 ```
 
 ---
@@ -29,5 +29,5 @@ Launch the interactive application natively in R:
 ```r
 library(ewing)
 
-fiveShowApp()
+five_show_app()
 ```

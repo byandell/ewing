@@ -1,5 +1,5 @@
 ---
-title: "IsleRoyaleApp (Isle Royale Wolf-Moose Platform)"
+title: "isle_royale_app (Isle Royale Wolf-Moose Platform)"
 description: "Interactive offline simulation platform exploring spatial predator-prey dynamics, wolf-moose movement over Isle Royale habitat features, age class distributions, and historical census benchmarks."
 author: "Brian S. Yandell"
 engine: knitr
@@ -13,11 +13,11 @@ format:
 
 [← Back to Demos Gallery](index.qmd)
 
-The live application below is running completely client-side in your browser using serverless **Shinylive** (WebAssembly). It provides an interactive **Isle Royale Wolf-Moose Platform (`IsleRoyaleApp()`)** featuring 100% offline spatial substrate mapping, continuous micro-step history tracking, side-by-side `cowplot` age class plots with per-species legends, custom time unit labeling (**`Steps` vs `Days`**), tab-aware sidebar decluttering (`show_habitat`, `show_landmarks`, `norm`, `total`), and dynamic table discovery (`inputApp`).
+The live application below is running completely client-side in your browser using serverless **Shinylive** (WebAssembly). It provides an interactive **Isle Royale Wolf-Moose Platform (`isle_royale_app()`)** featuring 100% offline spatial substrate mapping, continuous micro-step history tracking, side-by-side `cowplot` age class plots with per-species legends, custom time unit labeling (**`Steps` vs `Days`**), tab-aware sidebar decluttering (`show_habitat`, `show_landmarks`, `norm`, `total`), and dynamic table discovery (`input_app`).
 
 ```{r, echo=FALSE, results='asis'}
 source("shinylive_helpers.R")
-render_standalone_app("IsleRoyaleApp", height = 880)
+render_standalone_app("isle_royale_app", height = 880)
 ```
 
 ---
@@ -30,7 +30,7 @@ Launch the interactive application natively in R using exported package function
 library(ewing)
 
 # Launch interactive offline Shiny app
-IsleRoyaleApp()
+isle_royale_app()
 ```
 
 ---
@@ -80,4 +80,4 @@ autoplot(ewing_ageclass(sim), x_var = "time")
 2. **Dynamic Habitat-Weighted Movement**: Organisms evaluate adjacent hexagonal substrate cells, moving with probability proportional to habitat suitability scores.
 3. **Continuous Demographic Stepping**: Tallies births, aging (Calf $\rightarrow$ Yearling $\rightarrow$ Adult $\rightarrow$ Senior; Pup $\rightarrow$ Subadult $\rightarrow$ Adult), and wolf predation at micro-step increments.
 4. **Tab-Aware Sidebar Decluttering**: Displays plot-specific controls (`show_habitat`, `show_landmarks`, `norm`, `total`, `Steps` vs `Days`) strictly when their target tab is active.
-5. **Shared Modular Architecture**: Peer application wrapper composing `step_controls`, `distPlotApp`, `inputApp`, and `substrateApp`.
+5. **Shared Modular Architecture**: Peer application wrapper composing `step_controls`, `dist_plot_app`, `input_app`, and `substrate_app`.

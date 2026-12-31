@@ -66,7 +66,7 @@ Incorporates spatial habitat preferences, life stage transitions, and optional
 empirical census benchmarking data.
 
 Advances an `ecosystem_sim` object using Bland Ewing's event-driven
-competing-risks engine ([future.events()]), synchronizing spatial organism
+competing-risks engine ([future_events()]), synchronizing spatial organism
 positions via local hexagonal-neighbor dispersal weighted by adjacent habitat
 suitability.
 }

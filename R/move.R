@@ -19,14 +19,14 @@
 ## Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 ##
 ###############################################################################
-event.move <- function( community, species, individual )
+event_move <- function( community, species, individual )
 {
   individual <- as.matrix( individual )
   ## move only if individual is in stage that moves
-  if( all( is.move( community, species, individual ))) {
+  if( all( is_move( community, species, individual ))) {
     ## move among substrates?
     individual["sub.future",] <-
-      sampleOrgSubstrate( community, species, individual["sub.stage",] )
+      sample_org_substrate( community, species, individual["sub.stage",] )
     ## move to new position in substrate
     position <- paste( "pos", letters[1:3], sep = "." )
     individual[position,] <- rtri( ncol( individual ), 10, individual[position,] )
@@ -36,24 +36,24 @@ event.move <- function( community, species, individual )
   individual
 }
 ###############################################################################
-is.move <- function( community, species, individual )
+is_move <- function( community, species, individual )
 {
-  !is.na( match( getOrgFeature( community, species, "move" ), 
-                getOrgFuture( community, species, "current" )[ individual["stage",] ] ))
+  !is.na( match( get_org_feature( community, species, "move" ), 
+                get_org_future( community, species, "current" )[ individual["stage",] ] ))
 }
 ###############################################################################
-event.find <- function( community, species, host, event )
+event_find <- function( community, species, host, event )
 {
-  individual <- get.individual( community, species )
+  individual <- get_individual( community, species )
   substrate <- individual["sub.stage"]
   ## pending event: need to find available hosts on substrate
-  avail <- get.alive( community, host, substrate )
+  avail <- get_alive_on_substrate( community, host, substrate )
   navail <- length( avail )
   if( !navail )
     return( avail )
   
   ## preferences based on schedule
-  interact <- get.interact( community, species, host, avail, event )
+  interact <- get_host_interact( community, species, host, avail, event )
   if( length( event ) > 1 )
     interact <- apply( interact, 1, sum )
   sinteract <- sum( interact )

@@ -1,5 +1,5 @@
 ---
-title: "triangleApp (Shinylive)"
+title: "triangle_app (Shinylive)"
 description: "An interactive spatial substrate network explorer for tridiagonal coordinate systems and plant module layouts."
 author: "Brian S. Yandell"
 engine: knitr
@@ -17,7 +17,7 @@ The live application below is running completely client-side in your browser usi
 
 ```{r, echo=FALSE, results='asis'}
 source("shinylive_helpers.R")
-render_standalone_app("triangleApp", height = 750)
+render_standalone_app("triangle_app", height = 750)
 ```
 
 ---
@@ -29,5 +29,5 @@ Launch the interactive application natively in R:
 ```r
 library(ewing)
 
-triangleApp()
+triangle_app()
 ```

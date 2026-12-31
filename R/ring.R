@@ -21,7 +21,7 @@
 ###########################################################################################
 ## Doubly linked rings
 ###########################################################################################
-ring.add <- function( ring = data.frame( root = c( key = NA, left = 1 + nx, right = 2 )),
+ring_add <- function( ring = data.frame( root = c( key = NA, left = 1 + nx, right = 2 )),
   x )
 {
   nx <- length( x )
@@ -43,7 +43,7 @@ ring.add <- function( ring = data.frame( root = c( key = NA, left = 1 + nx, righ
   ring
 }
 ###########################################################################################
-ring.remove <- function( ring, P )
+ring_remove <- function( ring, P )
 {
   aP <- as.character( P )
   if( is.na( match( aP, names( ring ))))

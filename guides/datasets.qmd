@@ -15,7 +15,7 @@ Biologists have tracked wolves and elk in Yellowstone since wolves were reintrod
 
 ## 2. Isle Royale Wolf and Moose Study
 
-Over 60 years of continuous predator-prey study on an isolated island in Lake Superior—the prototype spatial case study in `ewing` (`IsleRoyaleApp()`).
+Over 60 years of continuous predator-prey study on an isolated island in Lake Superior—the prototype spatial case study in `ewing` (`isle_royale_app()`).
 
 - **The Data:** Radio-collared wolves (location, age, lineage) paired with winter aerial moose surveys and carcass recovery records.
 - **Where to find it:** [isleroyalewolf.org](https://isleroyalewolf.org) and archived datasets via the [Environmental Data Initiative (EDI)](https://edirepository.org/).

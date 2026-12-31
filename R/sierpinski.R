@@ -20,7 +20,7 @@ sierpinski <- function( stage = 5, reset = TRUE )
     tmp <- gasket( aa, bb )
     aa <- tmp$aa
     bb <- tmp$bb
-    tri <- tri2car.default( aa, bb )
+    tri <- tri2car_abc( aa, bb )
     r <- range( unlist( tri ))
     plot( r, r, type = "n", xlab = "", ylab = "" )
     graphics::lines(tri )

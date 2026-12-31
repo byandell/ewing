@@ -7,7 +7,7 @@
 #'   or an explicit folder path. Defaults to `"default"`.
 #' @return Character vector of dataset table names with `"organism.features"` as the first element if present.
 #' @export
-#' @rdname inputApp
+#' @rdname input_app
 default_choices <- function(ecosystem = "default") {
   pkg_dir <- ""
   
@@ -53,7 +53,7 @@ default_choices <- function(ecosystem = "default") {
 }
 
 #' @export
-#' @rdname inputApp
+#' @rdname input_app
 default_choice <- function(ecosystem = "default") {
   default_choices(ecosystem = ecosystem)
 }
@@ -65,7 +65,7 @@ default_choice <- function(ecosystem = "default") {
 #' @param extra_dirs Optional character vector of extra directory paths to scan.
 #' @return Character vector of available ecosystem directory names.
 #' @export
-#' @rdname inputApp
+#' @rdname input_app
 available_ecosystems <- function(extra_dirs = character(0)) {
   pkg_dir <- system.file("extdata", package = "ewing")
   if (pkg_dir == "" || !dir.exists(pkg_dir)) {

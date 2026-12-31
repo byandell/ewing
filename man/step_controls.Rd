@@ -4,12 +4,12 @@
 \alias{step_size_choices}
 \alias{step_size_slider}
 \alias{parse_step_size}
-\alias{axisUnitInput}
-\alias{axisUnitServer}
-\alias{ageClassControlInput}
-\alias{ageClassControlServer}
-\alias{substrateControlInput}
-\alias{substrateControlServer}
+\alias{axis_unit_input}
+\alias{axis_unit_server}
+\alias{age_class_control_input}
+\alias{age_class_control_server}
+\alias{substrate_control_input}
+\alias{substrate_control_server}
 \title{Simulation Step Size Slider and Parsing Controls}
 \usage{
 step_size_choices
@@ -18,15 +18,15 @@ step_size_slider(inputId, label = "Steps per click:", selected = 50)
 
 parse_step_size(val)
 
-axisUnitInput(id, time_label = "Time", selected = "step")
+axis_unit_input(id, time_label = "Time", selected = "step")
 
-axisUnitServer(id)
+axis_unit_server(id)
 
-ageClassControlInput(id, time_label = "Time")
+age_class_control_input(id, time_label = "Time")
 
-ageClassControlServer(id)
+age_class_control_server(id)
 
-substrateControlInput(
+substrate_control_input(
   id,
   species = c(Moose = "moose", Wolves = "wolf"),
   selected = as.character(species),
@@ -34,7 +34,7 @@ substrateControlInput(
   show_habitat = TRUE
 )
 
-substrateControlServer(id)
+substrate_control_server(id)
 }
 \arguments{
 \item{inputId}{Shiny input ID string}
@@ -62,5 +62,5 @@ Modular UI input controls for substrate plots supporting species selection,
 separate adjacent panels vs single overlay map modes, habitat layer toggles,
 and display axis units.
 
-Server module pairing with `substrateControlInput` resolving reactive accessors.
+Server module pairing with `substrate_control_input` resolving reactive accessors.
 }

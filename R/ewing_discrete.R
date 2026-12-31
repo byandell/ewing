@@ -25,7 +25,7 @@ ewing_discrete <- function(nsim, verbose = FALSE, ...) {
 #' @param object An `ewing_discrete` object.
 #' @param object object of class `ewing_envelope` or `ewing_envelopes`
 #' @export ewing_discrete1
-ewing_discrete1 <- function(siminit = init.simulation(interact = FALSE,
+ewing_discrete1 <- function(siminit = init_simulation(interact = FALSE,
                                                     messages = FALSE, ...),
                             increment = 0.5, ...)
 {
@@ -33,14 +33,14 @@ ewing_discrete1 <- function(siminit = init.simulation(interact = FALSE,
   incr <- pretty(increment)
   increment <- incr[which.min(abs(incr - increment))[1]]
   
-  out <- future.events(siminit, refresh = 1000,
+  out <- future_events(siminit, refresh = 1000,
                        plotit = FALSE, messages = FALSE, ...)
   attrs <- attributes(out)
   
   # Get age classes used later for summaries and plots
   items <- purrr::map(out$org$Future, function(x) levels(factor(x$ageclass)))
   
-  out <- readCount(out)
+  out <- read_count(out)
   out <- purrr::map(
     out,
     function(x) {

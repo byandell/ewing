@@ -11,7 +11,7 @@
 #' @param ... other plot parameters
 #' @param x object of class \code{ewing} with population data by species
 #' @author Brian S. Yandell, \email{yandell@@stat.wisc.edu}
-#' @seealso \code{\link{init.simulation}}, \code{\link{future.events}},
+#' @seealso \code{\link{init_simulation}}, \code{\link{future_events}},
 #' \code{\link{summary.ewing}}
 #' @references \url{www.stat.wisc.edu/~yandell/ewing}
 #' @keywords utilities

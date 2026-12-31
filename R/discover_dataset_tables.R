@@ -3,7 +3,7 @@
 #' @param sim Simulation instance (`ewing` object)
 #' @param ecosystem Target ecosystem name (e.g. `"default"`, `"isle_royale"`) or directory path. Defaults to `"default"`.
 #' @export
-#' @rdname inputApp
+#' @rdname input_app
 discover_dataset_tables <- function(datafile = "", sim = NULL, ecosystem = "default") {
   found <- character(0)
   

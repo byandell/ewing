@@ -10,7 +10,7 @@
 ewing_discrete(nsim, verbose = FALSE, ...)
 
 ewing_discrete1(
-  siminit = init.simulation(interact = FALSE, messages = FALSE, ...),
+  siminit = init_simulation(interact = FALSE, messages = FALSE, ...),
   increment = 0.5,
   ...
 )

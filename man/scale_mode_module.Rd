@@ -2,24 +2,24 @@
 % Please edit documentation in R/scale_mode_module.R
 \name{scale_mode_module}
 \alias{scale_mode_module}
-\alias{scaleModeInput}
-\alias{scaleModeServer}
+\alias{scale_mode_input}
+\alias{scale_mode_server}
 \alias{format_event_explainer}
 \alias{push_sim_history}
 \alias{pop_sim_history}
 \alias{snapshot_count}
 \alias{get_snapshot}
-\alias{eventInspectorOutput}
-\alias{eventInspectorServer}
-\alias{spotlightBannerOutput}
-\alias{spotlightBannerServer}
-\alias{snapshotScrubberOutput}
-\alias{snapshotScrubberServer}
+\alias{event_inspector_output}
+\alias{event_inspector_server}
+\alias{spotlight_banner_output}
+\alias{spotlight_banner_server}
+\alias{snapshot_scrubber_output}
+\alias{snapshot_scrubber_server}
 \title{Microscope vs. Telescope Simulation Scale Controls & Inspectors}
 \usage{
-scaleModeInput(id, selected = "microscope")
+scale_mode_input(id, selected = "microscope")
 
-scaleModeServer(id)
+scale_mode_server(id)
 
 format_event_explainer(trace_df)
 
@@ -31,17 +31,17 @@ snapshot_count(sim)
 
 get_snapshot(sim, index = 1L)
 
-eventInspectorOutput(id)
+event_inspector_output(id)
 
-eventInspectorServer(id, simres)
+event_inspector_server(id, simres)
 
-spotlightBannerOutput(id)
+spotlight_banner_output(id)
 
-spotlightBannerServer(id, simres)
+spotlight_banner_server(id, simres)
 
-snapshotScrubberOutput(id)
+snapshot_scrubber_output(id)
 
-snapshotScrubberServer(id, simres)
+snapshot_scrubber_server(id, simres)
 }
 \arguments{
 \item{id}{Module ID string.}

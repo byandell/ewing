@@ -19,7 +19,7 @@
 #' @name scale_mode_module
 #' @rdname scale_mode_module
 #' @export
-scaleModeInput <- function(id, selected = "microscope") {
+scale_mode_input <- function(id, selected = "microscope") {
   ns <- shiny::NS(id)
   shiny::radioButtons(
     ns("mode"),
@@ -35,7 +35,7 @@ scaleModeInput <- function(id, selected = "microscope") {
 
 #' @rdname scale_mode_module
 #' @export
-scaleModeServer <- function(id) {
+scale_mode_server <- function(id) {
   shiny::moduleServer(id, function(input, output, session) {
     shiny::reactive({
       if (!is.null(input$mode)) input$mode else "microscope"
@@ -119,7 +119,7 @@ get_snapshot <- function(sim, index = 1L) {
 
 #' @rdname scale_mode_module
 #' @export
-eventInspectorOutput <- function(id) {
+event_inspector_output <- function(id) {
   ns <- shiny::NS(id)
   shiny::tagList(
     shiny::uiOutput(ns("last_event_banner")),
@@ -140,7 +140,7 @@ eventInspectorOutput <- function(id) {
 
 #' @rdname scale_mode_module
 #' @export
-eventInspectorServer <- function(id, simres) {
+event_inspector_server <- function(id, simres) {
   shiny::moduleServer(id, function(input, output, session) {
     resolve_comm <- shiny::reactive({
       sim <- if (shiny::is.reactive(simres)) simres() else simres
@@ -188,14 +188,14 @@ eventInspectorServer <- function(id, simres) {
 
 #' @rdname scale_mode_module
 #' @export
-spotlightBannerOutput <- function(id) {
+spotlight_banner_output <- function(id) {
   ns <- shiny::NS(id)
   shiny::uiOutput(ns("banner"))
 }
 
 #' @rdname scale_mode_module
 #' @export
-spotlightBannerServer <- function(id, simres) {
+spotlight_banner_server <- function(id, simres) {
   shiny::moduleServer(id, function(input, output, session) {
     output$banner <- shiny::renderUI({
       sim <- if (shiny::is.reactive(simres)) simres() else simres
@@ -221,7 +221,7 @@ spotlightBannerServer <- function(id, simres) {
 
 #' @rdname scale_mode_module
 #' @export
-snapshotScrubberOutput <- function(id) {
+snapshot_scrubber_output <- function(id) {
   ns <- shiny::NS(id)
   shiny::tagList(
     shiny::uiOutput(ns("scrubber_ui")),
@@ -231,7 +231,7 @@ snapshotScrubberOutput <- function(id) {
 
 #' @rdname scale_mode_module
 #' @export
-snapshotScrubberServer <- function(id, simres) {
+snapshot_scrubber_server <- function(id, simres) {
   shiny::moduleServer(id, function(input, output, session) {
     ns <- session$ns
 
