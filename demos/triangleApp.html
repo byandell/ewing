@@ -9,7 +9,7 @@
 <meta name="author" content="Brian S. Yandell">
 <meta name="description" content="An interactive spatial substrate network explorer for tridiagonal coordinate systems and plant module layouts.">
 
-<title>triangleApp (Shinylive) – ewing Demos</title>
+<title>triangle_app (Shinylive) – ewing</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -66,29 +66,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
-<script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
-<script src="site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
-<script src="site_libs/quarto-html/popper.min.js"></script>
-<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
-<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<meta name="shinylive:serviceworker_dir" content=".">
-<script src="site_libs/quarto-contrib/shinylive-0.11.2/shinylive/load-shinylive-sw.js" type="module"></script>
-<script src="site_libs/quarto-contrib/shinylive-0.11.2/shinylive/run-python-blocks.js" type="module"></script>
-<link href="site_libs/quarto-contrib/shinylive-0.11.2/shinylive/shinylive.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/shinylive-quarto-css/shinylive-quarto.css" rel="stylesheet">
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d7a77bbf7f14571756054bcc26ce8be5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<meta name="shinylive:serviceworker_dir" content="..">
+<script src="../site_libs/quarto-contrib/shinylive-0.11.2/shinylive/load-shinylive-sw.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/shinylive-0.11.2/shinylive/run-python-blocks.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/shinylive-0.11.2/shinylive/shinylive.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/shinylive-quarto-css/shinylive-quarto.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -127,8 +127,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">ewing Demos</span>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">ewing</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -137,52 +137,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="https://byandell-syseth.github.io/ewing/index.html"> 
+    <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Gallery</span></a>
+    <a class="nav-link" href="../concepts/index.html"> 
+<span class="menu-text">Concepts</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./sysetholApp.html"> 
-<span class="menu-text">sysethol</span></a>
+    <a class="nav-link" href="../guides/index.html"> 
+<span class="menu-text">Guides</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./IsleRoyaleApp.html"> 
-<span class="menu-text">IsleRoyale</span></a>
+    <a class="nav-link" href="../demos/index.html"> 
+<span class="menu-text">Demos</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tools" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Tools</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-tools">    
-        <li>
-    <a class="dropdown-item" href="./fivePlotApp.html">
- <span class="dropdown-text">fivePlot</span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="../reference/index.html"> 
+<span class="menu-text">Reference</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="./fiveShowApp.html">
- <span class="dropdown-text">fiveShow</span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="../devel/index.html"> 
+<span class="menu-text">Developer</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="./tempApp.html">
- <span class="dropdown-text">temp</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./triangleApp.html">
- <span class="dropdown-text">triangle</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./hexmoveApp.html">
- <span class="dropdown-text">hexmove</span></a>
-  </li>  
-    </ul>
-  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/byandell-syseth/ewing"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/byandell-syseth/ewing"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -204,8 +185,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">triangleApp (Shinylive)</h1>
-</div>
+<h1 class="title">triangle_app (Shinylive)</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Spatial Geometry &amp; Movement</div>
+  </div>
+  </div>
 
 <div>
   <div class="description">
@@ -232,7 +216,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><a href="./index.html">← Back to Demos Gallery</a></p>
+<p><a href="../demos/index.html">← Back to Demos Gallery</a></p>
 <p>The live application below is running completely client-side in your browser using serverless <strong>Shinylive</strong> (WebAssembly). You can interactively adjust substrate width, step density, toggle plant modules, and inspect spatial grid statistics.</p>
 <pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
 #|   shinylive does not work in self-contained HTML documents.
@@ -356,8 +340,8 @@ rtri &lt;- function( n, width, tri = matrix(0,3,n), roundoff = TRUE )
   tri
 }
 ###########################################################################################
-car2tri.default &lt;- function(x,y)
-  car2tri( cbind( x, y ))
+car2tri_xy &lt;- function(x, y)
+  car2tri(cbind(x, y))
 car2tri &lt;- function( xy, xmult = ( 2 + sq3 ) / 4, ymult = ( 3 + 2 * sq3 ) / 12,
   sq3 = sqrt( 3 ))
 {
@@ -369,8 +353,8 @@ car2tri &lt;- function( xy, xmult = ( 2 + sq3 ) / 4, ymult = ( 3 + 2 * sq3 ) / 1
   rbind( a = aa, b = bb, c = cc )
 }
 ###########################################################################################
-tri2car.default &lt;- function(aa,bb,cc=-(aa+bb))
-  tri2car( rbind( aa, bb, cc ))
+tri2car_abc &lt;- function(aa, bb, cc = -(aa + bb))
+  tri2car(rbind(aa, bb, cc))
 tri2car &lt;- function(tri, xmult = 2 / ( 2 + sq3 ), ymult = 6 / ( 3 + 2 * sq3 ),
   sq3 = sqrt( 3 ))
 {
@@ -566,8 +550,8 @@ create_hex_overlay &lt;- function(object, step = 1) {
 }
 
 
-# --- Source: triangleApp.R ---
-triangleApp &lt;- function(width = 10, step = 1, title = "Tridiagonal Substrate Network Explorer") {
+# --- Source: triangle_app.R ---
+triangle_app &lt;- function(width = 10, step = 1, title = "Tridiagonal Substrate Network Explorer") {
   
   app_theme &lt;- bslib::bs_theme(
     version = 5,
@@ -809,14 +793,14 @@ triangleApp &lt;- function(width = 10, step = 1, title = "Tridiagonal Substrate 
 }
 
 # --- Launch Application ---
-triangleApp()</code></pre>
+triangle_app()</code></pre>
 <hr>
 <section id="programmatic-application-usage" class="level2">
 <h2 class="anchored" data-anchor-id="programmatic-application-usage">Programmatic Application Usage</h2>
 <p>Launch the interactive application natively in R:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ewing)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">triangleApp</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">triangle_app</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
@@ -895,7 +879,7 @@ triangleApp()</code></pre>
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/byandell-syseth\.github\.io\/ewing");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

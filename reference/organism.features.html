@@ -7,26 +7,15 @@ for that `species`."><meta property="og:description" content="Identifies organis
 Population Ethology simulation.
 Each row corresponds to a `species` to be used in the simulation.
 Note that `subclass` names must correspond to possible `current` stage
-for that `species`."><script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script><style>
-  pre.mermaid {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    text-align: center;
-  }
-</style><script>
-  document.addEventListener("DOMContentLoaded", function() {
-    mermaid.initialize({ startOnLoad: true });
-  });
-</script></head><body>
+for that `species`."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top bg-primary" data-bs-theme="dark" aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">ewing</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,18 +23,12 @@ for that `species`."><script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/m
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../demos/index.html">Demos</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Guides</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-guides"><li><a class="dropdown-item" href="../articles/ewing.html">Get started</a></li>
-    <li><a class="dropdown-item" href="../reference/index.html">Reference</a></li>
-    <li><a class="dropdown-item" href="../articles/datasets.html">Predator-Prey Datasets</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/devel_guide/index.html">Developer Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/tech_guide/index.html">Technical Guide</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/index.html">All Guides</a></li>
-  </ul></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="../concepts/index.html">Concepts</a></li>
+<li class="nav-item"><a class="nav-link" href="../guides/index.html">Guides</a></li>
+<li class="nav-item"><a class="nav-link" href="../demos/index.html">Demos</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../devel/index.html">Developer</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/byandell-syseth/ewing/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -58,7 +41,7 @@ for that `species`."><script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/m
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>organism features master table</h1>
-      <small class="dont-index">Source: <a href="https://github.com/byandell-syseth/ewing/blob/master/R/organism.features.R" class="external-link"><code>R/organism.features.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/byandell-syseth/ewing/blob/main/R/organism_features.R" class="external-link"><code>R/organism_features.R</code></a></small>
       <div class="d-none name"><code>organism.features.Rd</code></div>
     </div>
 
@@ -75,7 +58,7 @@ for that `species`.</p>
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
     <p>Data frame with one row per organism potentially in the study. By
 default, the first two organisms are selected for simulation initialization
-in <code>init.simulation</code>. Missing values indicate this feature is not
+in <code>init_simulation</code>. Missing values indicate this feature is not
 relevant for this species.</p>
 <dl><dt>units</dt>
 <dd><p>time units (DD=degree days, hr=hours)</p></dd>
@@ -97,7 +80,7 @@ relevant for this species.</p>
 <dd><p>energy depletion rate over time of offspring load in units of number of offspring</p></dd>
 
  <dt>subclass</dt>
-<dd><p>ageclass of species to use for substrate movements in <code>future.events</code></p></dd>
+<dd><p>ageclass of species to use for substrate movements in <code>future_events</code></p></dd>
 
  <dt>parasite</dt>
 <dd><p>type of parasite or predator (ecto=ectoparasitoid, endo=endoparasitoid)</p></dd>
@@ -117,7 +100,7 @@ relevant for this species.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="init.simulation.html">init.simulation</a></code>,<code><a href="future.events.html">future.events</a></code></p></div>
+    <div class="dont-index"><p><code><a href="init_simulation.html">init_simulation</a></code>,<code><a href="future_events.html">future_events</a></code></p></div>
     </div>
 
     <div class="section level2">

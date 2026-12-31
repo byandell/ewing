@@ -1,81 +1,87 @@
-<urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
-<url><loc>https://byandell-syseth.github.io/ewing/404.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/AGENTS.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/DEVELOPER.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/LICENSE.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/datasets.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/devel_guide/architecture.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/devel_guide/index.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/devel_guide/publish.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/devel_guide/simulation.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/devel_guide/utilities.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/devel_guide/visualization.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/ewing.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/index.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/tech_guide/engine.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/tech_guide/geometry.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/tech_guide/gis.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/tech_guide/index.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/tech_guide/thermal.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/articles/tech_guide/ui.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/authors.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/index.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/IsleRoyaleApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/TemperatureBase.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/autoplot.substrate.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/create_hex_overlay.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/create_substrate.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/distPlotApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/downloadApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/ecosystemApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/ecosystem_sim.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/envPlotApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/event.future.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/ewingApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/ewing_ageclass.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/ewing_discrete.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/ewing_discrete1.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/ewing_envelope.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/ewing_snapshot.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/ewing_substrate.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/fivePlotApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/fiveShowApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/fivetimeApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/future.events.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/future.host.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/future.meanvalue.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/futureApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/get_site_cache_file.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/get_substrate_grid.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/ggplot_ewing.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/ggplot_ewing_envelope.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/ggplot_ewing_envelopes.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/habitat.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/hexmoveApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/host.parasite.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/index.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/init.population.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/init.simulation.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/initApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/initParApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/initTemp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/inputApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/isle_royale_sim.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/multApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/organism.features.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/origEwingApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/redscale.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/simApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/simdata.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/simpleServer.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/step_controls.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/substrate.host.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/substrateApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/substrate_topology.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/summary.ewing.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/sysetholApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/temp.design.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/tempApp.html</loc></url>
-<url><loc>https://byandell-syseth.github.io/ewing/reference/triangleApp.html</loc></url>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/devel/publishing.html</loc>
+    <lastmod>2026-12-31T21:21:01.964Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/devel/index.html</loc>
+    <lastmod>2026-12-31T21:21:01.963Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/demos/tempApp.html</loc>
+    <lastmod>2026-12-31T21:21:01.963Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/demos/index.html</loc>
+    <lastmod>2026-12-31T21:21:01.963Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/demos/fiveShowApp.html</loc>
+    <lastmod>2026-12-31T21:21:01.946Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/demos/IsleRoyaleApp.html</loc>
+    <lastmod>2026-12-31T21:21:01.946Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/guides/index.html</loc>
+    <lastmod>2026-12-31T21:21:01.964Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/guides/ecosystems.html</loc>
+    <lastmod>2026-12-31T21:21:01.964Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/concepts/motivation.html</loc>
+    <lastmod>2026-12-31T21:21:01.945Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/concepts/geometry-thermal.html</loc>
+    <lastmod>2026-12-31T21:21:01.945Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/index.html</loc>
+    <lastmod>2026-12-31T21:21:01.964Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/concepts/competing-risks.html</loc>
+    <lastmod>2026-12-31T21:21:01.944Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/concepts/index.html</loc>
+    <lastmod>2026-12-31T21:21:01.945Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/guides/datasets.html</loc>
+    <lastmod>2026-12-31T21:21:01.964Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/guides/ensembles.html</loc>
+    <lastmod>2026-12-31T21:21:01.964Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/guides/quickstart.html</loc>
+    <lastmod>2026-12-31T21:21:01.964Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/demos/fivePlotApp.html</loc>
+    <lastmod>2026-12-31T21:21:01.946Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/demos/hexmoveApp.html</loc>
+    <lastmod>2026-12-31T21:21:01.946Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/demos/sysetholApp.html</loc>
+    <lastmod>2026-12-31T21:21:01.963Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/demos/triangleApp.html</loc>
+    <lastmod>2026-12-31T21:21:01.963Z</lastmod>
+  </url>
+  <url>
+    <loc>https://byandell-syseth.github.io/ewing/devel/parity-contract.html</loc>
+    <lastmod>2026-12-31T21:21:01.964Z</lastmod>
+  </url>
 </urlset>
-

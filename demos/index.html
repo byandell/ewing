@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>ewing Demos Gallery – ewing Demos</title>
+<title>Interactive Demos – ewing</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -29,26 +29,26 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
-<script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
-<script src="site_libs/quarto-listing/list.min.js"></script>
-<script src="site_libs/quarto-listing/quarto-listing.js"></script>
-<script src="site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
-<script src="site_libs/quarto-html/popper.min.js"></script>
-<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
-<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-listing/list.min.js"></script>
+<script src="../site_libs/quarto-listing/quarto-listing.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d7a77bbf7f14571756054bcc26ce8be5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,20 +79,64 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-platforms .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-title','listing-author','listing-image','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
       searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-platforms'] = new List('listing-platforms', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-geometry .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-image','listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-geometry'] = new List('listing-geometry', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-thermal .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-image','listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-thermal'] = new List('listing-thermal', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -139,8 +183,8 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">ewing Demos</span>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">ewing</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -149,52 +193,33 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="https://byandell-syseth.github.io/ewing/index.html"> 
+    <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./index.html" aria-current="page"> 
-<span class="menu-text">Gallery</span></a>
+    <a class="nav-link" href="../concepts/index.html"> 
+<span class="menu-text">Concepts</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./sysetholApp.html"> 
-<span class="menu-text">sysethol</span></a>
+    <a class="nav-link" href="../guides/index.html"> 
+<span class="menu-text">Guides</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./IsleRoyaleApp.html"> 
-<span class="menu-text">IsleRoyale</span></a>
+    <a class="nav-link active" href="../demos/index.html" aria-current="page"> 
+<span class="menu-text">Demos</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tools" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Tools</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-tools">    
-        <li>
-    <a class="dropdown-item" href="./fivePlotApp.html">
- <span class="dropdown-text">fivePlot</span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="../reference/index.html"> 
+<span class="menu-text">Reference</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="./fiveShowApp.html">
- <span class="dropdown-text">fiveShow</span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="../devel/index.html"> 
+<span class="menu-text">Developer</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="./tempApp.html">
- <span class="dropdown-text">temp</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./triangleApp.html">
- <span class="dropdown-text">triangle</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./hexmoveApp.html">
- <span class="dropdown-text">hexmove</span></a>
-  </li>  
-    </ul>
-  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/byandell-syseth/ewing"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/byandell-syseth/ewing"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -210,19 +235,29 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#simulation-platforms" id="toc-simulation-platforms" class="nav-link active" data-scroll-target="#simulation-platforms">Simulation Platforms</a></li>
+  <li><a href="#spatial-geometry-movement" id="toc-spatial-geometry-movement" class="nav-link" data-scroll-target="#spatial-geometry-movement">Spatial Geometry &amp; Movement</a></li>
+  <li><a href="#thermal-timing-mechanics" id="toc-thermal-timing-mechanics" class="nav-link" data-scroll-target="#thermal-timing-mechanics">Thermal &amp; Timing Mechanics</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
-<main class="content column-page" id="quarto-document-content" tabindex="-1">
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">ewing Demos Gallery</h1>
-<p class="subtitle lead">Interactive spline parameter, spatial projection, and goal calculators</p>
+<h1 class="title">Interactive Demos</h1>
+<p class="subtitle lead">Client-side WebAssembly (Shinylive) applications grouped by theme</p>
 </div>
 
 
 
-<div class="quarto-title-meta column-page">
+<div class="quarto-title-meta column-page-left">
 
     
   
@@ -234,163 +269,151 @@ window.Quarto = {
 </header>
 
 
-<p>This gallery showcases interactive spline tools, spatial projection utilities, and the central Systems Ethology platform from the <strong>ewing</strong> R package.</p>
-
-
-
-
-<div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
-<div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-listing-file-modified-sort="1798737411027" data-listing-reading-time-sort="2" data-listing-word-count-sort="288">
-<a href="./IsleRoyaleApp.html" class="quarto-grid-link no-external-icon">
+<p>All demos below run client-side in your browser via <strong>Shinylive</strong> (WebAssembly) with no server required.</p>
+<section id="simulation-platforms" class="level2">
+<h2 class="anchored" data-anchor-id="simulation-platforms">Simulation Platforms</h2>
+<p>Full multi-tab ecological simulation environments exploring competing-risks population dynamics, age-class trajectories, and spatial habitats.</p>
+<div id="listing-platforms" class="quarto-listing quarto-listing-container-grid">
+<div class="list grid quarto-listing-cols-2">
+<div class="g-col-1" data-index="0" data-categories="U2ltdWxhdGlvbiUyMFBsYXRmb3Jtcw==" data-listing-file-modified-sort="1798752061946" data-listing-reading-time-sort="2" data-listing-word-count-sort="288">
+<a href="../demos/IsleRoyaleApp.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./images/isle_royale.png" class="thumbnail-image card-img" style="height: 150px;">
+<img loading="lazy" src="../demos/images/isle_royale.png" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
-IsleRoyaleApp (Isle Royale Wolf-Moose Platform)
+isle_royale_app (Isle Royale Wolf-Moose Platform)
 </h5>
 <div class="card-text listing-description">
 <p>Interactive offline simulation platform exploring spatial predator-prey dynamics, wolf-moose movement over Isle Royale habitat features, age class distributions, and…</p>
 </div>
-<div class="card-attribution card-text-small start">
-<div class="listing-author">
-Brian S. Yandell
-</div>
-</div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-listing-file-modified-sort="1798737411027" data-listing-reading-time-sort="1" data-listing-word-count-sort="46">
-<a href="./fivePlotApp.html" class="quarto-grid-link no-external-icon">
+<div class="g-col-1" data-index="1" data-categories="U2ltdWxhdGlvbiUyMFBsYXRmb3Jtcw==" data-listing-file-modified-sort="1798752061963" data-listing-reading-time-sort="1" data-listing-word-count-sort="93">
+<a href="../demos/sysetholApp.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./images/fiveplot.png" class="thumbnail-image card-img" style="height: 150px;">
+<img loading="lazy" src="../demos/images/sysethol.png" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
-fivePlotApp (Shinylive)
-</h5>
-<div class="card-text listing-description">
-<p>A serverless WebAssembly-powered explorer to study single parameter sensitivity of spline curves using five.plot().</p>
-</div>
-<div class="card-attribution card-text-small start">
-<div class="listing-author">
-Brian S. Yandell
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="2" data-listing-file-modified-sort="1798737411027" data-listing-reading-time-sort="1" data-listing-word-count-sort="61">
-<a href="./fiveShowApp.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./images/fiveshow.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-fiveShowApp (Shinylive)
-</h5>
-<div class="card-text listing-description">
-<p>A serverless WebAssembly-powered target relative mean search explorer using five.show().</p>
-</div>
-<div class="card-attribution card-text-small start">
-<div class="listing-author">
-Brian S. Yandell
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="3" data-listing-file-modified-sort="1798737411027" data-listing-reading-time-sort="1" data-listing-word-count-sort="65">
-<a href="./hexmoveApp.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./images/hexmove.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-hexmoveApp (Shinylive)
-</h5>
-<div class="card-text listing-description">
-<p>An interactive spatial organism movement simulator tracking host-parasite positions across triangular substrate grids.</p>
-</div>
-<div class="card-attribution card-text-small start">
-<div class="listing-author">
-Brian S. Yandell
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="4" data-listing-file-modified-sort="1798737411042" data-listing-reading-time-sort="1" data-listing-word-count-sort="93">
-<a href="./sysetholApp.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./images/sysethol.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-sysetholApp (Systems Ethology Platform)
+sysethol_app (Systems Ethology Platform)
 </h5>
 <div class="card-text listing-description">
 <p>The central Systems Ethology platform orchestrating host-parasite individual-based simulations, age class distributions over time, spatial substrate networks, and parameter…</p>
-</div>
-<div class="card-attribution card-text-small start">
-<div class="listing-author">
-Brian S. Yandell
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="5" data-listing-file-modified-sort="1798737411042" data-listing-reading-time-sort="1" data-listing-word-count-sort="51">
-<a href="./tempApp.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./images/temp.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-tempApp (Shinylive)
-</h5>
-<div class="card-text listing-description">
-<p>An interactive thermal regime explorer allowing real-time editing of daily temperature splines and degree-day accumulations.</p>
-</div>
-<div class="card-attribution card-text-small start">
-<div class="listing-author">
-Brian S. Yandell
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="6" data-listing-file-modified-sort="1798737411042" data-listing-reading-time-sort="1" data-listing-word-count-sort="46">
-<a href="./triangleApp.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./images/triangle.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-triangleApp (Shinylive)
-</h5>
-<div class="card-text listing-description">
-<p>An interactive spatial substrate network explorer for tridiagonal coordinate systems and plant module layouts.</p>
-</div>
-<div class="card-attribution card-text-small start">
-<div class="listing-author">
-Brian S. Yandell
-</div>
 </div>
 </div>
 </div></a>
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
-</div></main> <!-- /main -->
+</div>
+</section>
+<section id="spatial-geometry-movement" class="level2">
+<h2 class="anchored" data-anchor-id="spatial-geometry-movement">Spatial Geometry &amp; Movement</h2>
+<p>Focused explorers for tridiagonal coordinate networks (<code>tricoord</code>), plant substrate topologies, and hexagonal organism movement.</p>
+<div id="listing-geometry" class="quarto-listing quarto-listing-container-grid">
+<div class="list grid quarto-listing-cols-2">
+<div class="g-col-1" data-index="0" data-categories="U3BhdGlhbCUyMEdlb21ldHJ5JTIwJTI2JTIwTW92ZW1lbnQ=" data-listing-file-modified-sort="1798752061946" data-listing-reading-time-sort="1" data-listing-word-count-sort="65">
+<a href="../demos/hexmoveApp.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../demos/images/hexmove.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+hexmove_app (Shinylive)
+</h5>
+<div class="card-text listing-description">
+<p>An interactive spatial organism movement simulator tracking host-parasite positions across triangular substrate grids.</p>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="1" data-categories="U3BhdGlhbCUyMEdlb21ldHJ5JTIwJTI2JTIwTW92ZW1lbnQ=" data-listing-file-modified-sort="1798752061963" data-listing-reading-time-sort="1" data-listing-word-count-sort="46">
+<a href="../demos/triangleApp.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../demos/images/triangle.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+triangle_app (Shinylive)
+</h5>
+<div class="card-text listing-description">
+<p>An interactive spatial substrate network explorer for tridiagonal coordinate systems and plant module layouts.</p>
+</div>
+</div>
+</div></a>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+</section>
+<section id="thermal-timing-mechanics" class="level2">
+<h2 class="anchored" data-anchor-id="thermal-timing-mechanics">Thermal &amp; Timing Mechanics</h2>
+<p>Interactive tools for daily temperature splines, degree-day accumulation, and five-parameter waiting-time curves.</p>
+<div id="listing-thermal" class="quarto-listing quarto-listing-container-grid">
+<div class="list grid quarto-listing-cols-3">
+<div class="g-col-1" data-index="0" data-categories="VGhlcm1hbCUyMCUyNiUyMFRpbWluZyUyME1lY2hhbmljcw==" data-listing-file-modified-sort="1798752061946" data-listing-reading-time-sort="1" data-listing-word-count-sort="46">
+<a href="../demos/fivePlotApp.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../demos/images/fiveplot.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+five_plot_app (Shinylive)
+</h5>
+<div class="card-text listing-description">
+<p>A serverless WebAssembly-powered explorer to study single parameter sensitivity of spline curves using five_plot().</p>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="1" data-categories="VGhlcm1hbCUyMCUyNiUyMFRpbWluZyUyME1lY2hhbmljcw==" data-listing-file-modified-sort="1798752061946" data-listing-reading-time-sort="1" data-listing-word-count-sort="61">
+<a href="../demos/fiveShowApp.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../demos/images/fiveshow.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+five_show_app (Shinylive)
+</h5>
+<div class="card-text listing-description">
+<p>A serverless WebAssembly-powered target relative mean search explorer using five_show().</p>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="2" data-categories="VGhlcm1hbCUyMCUyNiUyMFRpbWluZyUyME1lY2hhbmljcw==" data-listing-file-modified-sort="1798752061963" data-listing-reading-time-sort="1" data-listing-word-count-sort="51">
+<a href="../demos/tempApp.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../demos/images/temp.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+temp_app (Shinylive)
+</h5>
+<div class="card-text listing-description">
+<p>An interactive thermal regime explorer allowing real-time editing of daily temperature splines and degree-day accumulations.</p>
+</div>
+</div>
+</div></a>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+
+
+
+</section>
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -464,7 +487,7 @@ Brian S. Yandell
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/byandell-syseth\.github\.io\/ewing");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
