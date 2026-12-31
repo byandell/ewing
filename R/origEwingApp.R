@@ -1,14 +1,20 @@
-#' Ewing App
-#' 
+#' Original Ewing App (Legacy / Developer Reference)
+#'
+#' @section Lifecycle:
+#' **Deprecated**: Superseded by [sysetholApp()]. Retained intact for developer
+#' reference and historical UI patterns.
+#'
+#' @param title Application title
+#' @param id Module ID string
 #' @export
 #' @importFrom utils write.csv
 #' @importFrom stringr str_remove
 #' @importFrom purrr map
-#' @importFrom shiny actionButton bindCache bindEvent checkboxInput column downloadButton downloadHandler fileInput fluidPage fluidRow HTML h4 incProgress isTruthy mainPanel moduleServer NS plotOutput reactive renderPlot renderUI req selectInput sidebarLayout sidebarPanel sliderInput tagList textInput titlePanel withProgress uiOutput
 #' @importFrom ggplot2 autoplot ggplot ggtitle
-#' @importFrom DT renderDataTable
 #' @importFrom cowplot plot_grid
 origEwingApp <- function(title = "Population Ethology") {
+  .Deprecated("sysetholApp")
+  check_suggested(c("shiny", "DT"), "origEwingApp")
   ui <- shiny::fluidPage(
     shiny::titlePanel(title),
     shiny::sidebarLayout(
@@ -158,7 +164,7 @@ origEwingServer <- function(id) {
       }
     })
     
-    data <- reactive({
+    data <- shiny::reactive({
       nsim <- as.integer(shiny::req(input$nsim))
       species <- shiny::req(input$species)
       if(nsim == 1) {

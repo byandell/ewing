@@ -58,8 +58,6 @@ hexmoveAppServer <- function(id, mysim = NULL, width = 10, step = 1) {
 #' @param step Numeric step density spacing interval (default: 1).
 #' @param title Application title string.
 #' @export
-#' @importFrom shiny shinyApp reactiveVal reactive observeEvent req HTML h4 tagList div span actionButton numericInput radioButtons checkboxGroupInput uiOutput renderUI hr NS
-#' @importFrom bslib page_sidebar sidebar card card_body card_header navset_tab nav_panel
 #' @rdname hexmoveApp
 hexmoveApp <- function(mysim = NULL, width = 10, step = 1, title = "Organism Movement on Hex Grid") {
   

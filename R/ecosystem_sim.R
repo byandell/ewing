@@ -20,7 +20,6 @@
 #' @rdname ecosystem_sim
 #'
 #' @importFrom utils read.csv read.table
-#' @importFrom sf st_transform st_crs st_coordinates st_bbox st_intersects st_centroid st_geometry st_sample
 init_ecosystem_sim <- function(ecosystem = "isle_royale",
                                year = 1980, 
                                n_hosts = NULL, 
@@ -29,6 +28,7 @@ init_ecosystem_sim <- function(ecosystem = "isle_royale",
                                datafile = "",
                                features_rds = NULL,
                                landmarks_rds = NULL) {
+  check_suggested("sf", "init_ecosystem_sim")
   
   # Load historical benchmark time series data if available for this ecosystem
   csv_path <- system.file(file.path("doc", ecosystem, "wolf_moose.csv"), package = "ewing")

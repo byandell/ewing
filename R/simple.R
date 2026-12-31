@@ -1,10 +1,16 @@
+#' Simple Prototype App (Legacy / Developer Reference)
+#'
+#' @section Lifecycle:
+#' **Deprecated**: Early minimal Shiny prototype superseded by [sysetholApp()].
+#' Retained intact for developer reference.
+#'
+#' @param id Module ID string
+#' @param title Application title
 #' @export
 #' @importFrom utils write.csv
 #' @importFrom stringr str_remove
 #' @importFrom purrr map
-#' @importFrom shiny actionButton bindCache bindEvent checkboxInput column downloadButton downloadHandler fileInput fluidPage fluidRow HTML h2 h4 HTML incProgress isTruthy mainPanel moduleServer NS plotOutput radioButtons reactive renderPlot renderUI req selectInput shinyApp sidebarLayout sidebarPanel sliderInput tagList textInput titlePanel withProgress uiOutput
 #' @importFrom ggplot2 autoplot ggplot ggtitle
-#' 
 simpleServer <- function(id) {
   shiny::moduleServer(id, function(input, output, session) {
     ns <- session$ns
@@ -49,6 +55,8 @@ simpleOutput <- function(id) {
 #' @export
 #' @rdname simpleServer
 simpleApp <- function(title = "Population Ethology") {
+  .Deprecated("sysetholApp")
+  check_suggested("shiny", "simpleApp")
   ui <- shiny::fluidPage(
     shiny::titlePanel(title),
     shiny::sidebarLayout(

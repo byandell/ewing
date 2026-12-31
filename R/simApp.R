@@ -8,7 +8,6 @@
 #' @param init_par reactive list mapping initial population sizes
 #' @param datafile reactive matrix filepath containing physical environment and configuration targets
 #' @export
-#' @importFrom shiny actionButton fileInput fluidRow h4 HTML moduleServer NS observeEvent radioButtons reactiveVal req sliderInput tagList withProgress
 simApp <- function(title = "Population Ethology Simulation") {
   # Stub for testing simApp individually if desired
   ui <- bslib::page_sidebar(

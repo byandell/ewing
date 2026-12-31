@@ -11,7 +11,6 @@
 #' @param envplot reactive evaluating to the generalized statistical envelopes
 #' @export
 #' @importFrom utils write.csv
-#' @importFrom shiny column downloadButton downloadHandler fluidRow NS req selectInput textInput
 #' @importFrom grDevices pdf dev.off
 downloadApp <- function(title = "Download Options") {
   # Stub for testing downloadApp independently

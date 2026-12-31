@@ -1,17 +1,19 @@
-#' Ewing App
+#' Ewing App (Legacy / Developer Reference)
 #' 
-#' Core `Systems Ethology` Shiny platform acting as the central interactive wrapper modularizing
-#' age distributions, probability envelopes, runtime data interactions, and file downloads.
-#' Composes elements from `sysetholApp` and `downloadApp`.
+#' Legacy `Systems Ethology` Shiny wrapper composing `sysetholApp` and `downloadApp`.
+#'
+#' @section Lifecycle:
+#' **Deprecated**: Superseded by [sysetholApp()]. Retained intact for developer
+#' reference and historical UI patterns.
 #' 
 #' @param title Application title
 #' @param id module ID string
 #' @export
 #' @importFrom utils packageVersion
-#' @importFrom shiny HTML NS fluidPage tagList titlePanel uiOutput renderText reactive
-#' @importFrom bslib page_sidebar sidebar navset_tab nav_panel card
 #' @importFrom cowplot plot_grid
 ewingApp <- function(title = "Systems Ethology") {
+  .Deprecated("sysetholApp")
+  check_suggested(c("shiny", "bslib"), "ewingApp")
   ui <- bslib::page_sidebar(
     title = title,
     sidebar = bslib::sidebar(

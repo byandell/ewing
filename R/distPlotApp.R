@@ -10,14 +10,7 @@
 #' @importFrom utils write.csv
 #' @importFrom stringr str_remove
 #' @importFrom purrr map
-#' @importFrom shiny actionButton bindCache bindEvent checkboxInput column
-#' @importFrom shiny downloadButton downloadHandler fileInput fluidPage fluidRow
-#' @importFrom shiny HTML h4 incProgress isTruthy mainPanel moduleServer NS
-#' @importFrom shiny plotOutput reactive renderPlot renderUI req selectInput
-#' @importFrom shiny sidebarLayout sidebarPanel sliderInput tagList textInput
-#' @importFrom shiny titlePanel withProgress uiOutput
 #' @importFrom ggplot2 autoplot ggplot ggtitle
-#' @importFrom DT renderDataTable
 #' @importFrom cowplot plot_grid
 distPlotApp <- function(title = "Population Ethology") {
   ui <- bslib::page_sidebar(
@@ -44,12 +37,12 @@ distPlotServer <- function(id, simres, x_var = NULL, total = NULL, norm = NULL) 
     ns <- session$ns
     
     dist_plot <- shiny::reactive({
-      sim <- if (is.reactive(simres)) simres() else simres
+      sim <- if (shiny::is.reactive(simres)) simres() else simres
       shiny::req(sim)
       
-      tot_val <- if (is.reactive(total)) total() else if (!is.null(total)) total else if (!is.null(input$total)) input$total else TRUE
-      norm_val <- if (is.reactive(norm)) norm() else if (!is.null(norm)) norm else if (!is.null(input$norm)) input$norm else TRUE
-      xv_val <- if (is.reactive(x_var)) x_var() else if (!is.null(x_var)) x_var else if (!is.null(input$x_var)) input$x_var else "step"
+      tot_val <- if (shiny::is.reactive(total)) total() else if (!is.null(total)) total else if (!is.null(input$total)) input$total else TRUE
+      norm_val <- if (shiny::is.reactive(norm)) norm() else if (!is.null(norm)) norm else if (!is.null(input$norm)) input$norm else TRUE
+      xv_val <- if (shiny::is.reactive(x_var)) x_var() else if (!is.null(x_var)) x_var else if (!is.null(input$x_var)) input$x_var else "step"
       
       if (is.null(tot_val)) tot_val <- TRUE
       if (is.null(norm_val)) norm_val <- TRUE

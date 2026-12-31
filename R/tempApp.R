@@ -6,9 +6,6 @@
 #' @param community Simulation object of class \code{ewing} (default: \code{init.simulation()})
 #' @param title Application title
 #' @export
-#' @importFrom shiny shinyApp fluidPage tags div h3 h4 p fluidRow column hr
-#' @importFrom shiny reactive renderPlot renderText req selectizeInput sliderInput numericInput textInput textOutput verbatimTextOutput observeEvent updateSliderInput updateNumericInput validate need uiOutput renderUI tagList updateTextInput radioButtons actionButton reactiveVal reactiveValues
-#' @importFrom bslib page_sidebar sidebar card card_body card_header bs_theme
 #' @importFrom splines interpSpline
 #' @importFrom stats predict
 tempApp <- function(community = NULL, title = "Daily Temperature Design Explorer") {

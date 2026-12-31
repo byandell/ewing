@@ -1,7 +1,11 @@
-#' Multiple Simulation Envelope App
+#' Multiple Simulation Envelope App (Legacy / Developer Reference)
 #' 
 #' A specialized UI pipeline scaling the core population ethology topologies directly into 
 #' extensive sequence horizons producing bounds and dynamic envelope metrics.
+#'
+#' @section Lifecycle:
+#' **Deprecated**: Superseded by [sysetholApp()] (multi-simulation mode).
+#' Retained intact for developer reference and historical UI patterns.
 #' 
 #' @param title Application title
 #' @param id module ID string
@@ -9,11 +13,11 @@
 #' @importFrom utils write.csv
 #' @importFrom stringr str_remove
 #' @importFrom purrr map
-#' @importFrom shiny actionButton bindCache bindEvent checkboxInput column downloadButton downloadHandler fileInput fluidPage fluidRow HTML h4 incProgress isTruthy mainPanel moduleServer NS plotOutput reactive renderPlot renderUI req selectInput sidebarLayout sidebarPanel sliderInput tagList textInput titlePanel withProgress uiOutput
 #' @importFrom ggplot2 autoplot ggplot ggtitle
-#' @importFrom DT renderDataTable
 #' @importFrom cowplot plot_grid
 multApp <- function(title = "Population Ethology") {
+  .Deprecated("sysetholApp")
+  check_suggested(c("shiny", "DT"), "multApp")
   ui <- shiny::fluidPage(
     shiny::titlePanel(title),
     shiny::sidebarLayout(
@@ -149,7 +153,7 @@ multServer <- function(id) {
       }
     })
     
-    data <- reactive({
+    data <- shiny::reactive({
       nsim <- as.integer(shiny::req(input$nsim))
       species <- shiny::req(input$species)
       if(nsim == 1) {

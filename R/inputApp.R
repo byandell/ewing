@@ -9,8 +9,6 @@
 #' @param simres Reactive simulation state (`ewing` object)
 #' @param datafile Reactive optional datafile path
 #' @export
-#' @importFrom shiny moduleServer NS renderTable req selectInput tableOutput tagList uiOutput observe updateSelectInput reactive
-#' @importFrom bslib page_sidebar sidebar card
 #' @importFrom tools file_path_sans_ext
 #' @importFrom utils read.table read.csv
 inputApp <- function(title = "Input Data Explorer", ecosystem = "default") {
@@ -70,9 +68,9 @@ inputAppServer <- function(id, simres = shiny::reactiveVal(NULL), datafile = shi
 
     # Dynamically update select choices based on folder / simulation / ecosystem contents
     shiny::observe({
-      sim <- if (is.reactive(simres)) simres() else simres
-      dfile <- if (is.reactive(datafile)) datafile() else datafile
-      eco <- if (is.reactive(ecosystem)) ecosystem() else ecosystem
+      sim <- if (shiny::is.reactive(simres)) simres() else simres
+      dfile <- if (shiny::is.reactive(datafile)) datafile() else datafile
+      eco <- if (shiny::is.reactive(ecosystem)) ecosystem() else ecosystem
       if (!is.null(sim) && !is.null(sim$ecosystem) && is.character(sim$ecosystem) && nzchar(sim$ecosystem)) {
         eco <- sim$ecosystem
       }
@@ -88,9 +86,9 @@ inputAppServer <- function(id, simres = shiny::reactiveVal(NULL), datafile = shi
     output$org_table <- shiny::renderTable(
       {
         name <- input$dataname %||% "organism.features"
-        sim <- if (is.reactive(simres)) simres() else simres
-        dfile <- if (is.reactive(datafile)) datafile() else datafile
-        eco <- if (is.reactive(ecosystem)) ecosystem() else ecosystem
+        sim <- if (shiny::is.reactive(simres)) simres() else simres
+        dfile <- if (shiny::is.reactive(datafile)) datafile() else datafile
+        eco <- if (shiny::is.reactive(ecosystem)) ecosystem() else ecosystem
         if (!is.null(sim) && !is.null(sim$ecosystem) && is.character(sim$ecosystem) && nzchar(sim$ecosystem)) {
           eco <- sim$ecosystem
         }

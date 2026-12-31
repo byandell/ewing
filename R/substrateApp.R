@@ -10,10 +10,8 @@
 #' @param simres reactive object resolving simulation state (`ewing` community S3 object)
 #' @export
 #' @importFrom purrr map
-#' @importFrom shiny actionButton bindCache bindEvent checkboxInput checkboxGroupInput column downloadButton downloadHandler fileInput fluidPage fluidRow HTML h4 incProgress isTruthy mainPanel moduleServer NS plotOutput reactive renderPlot renderUI req selectInput selectizeInput sidebarLayout sidebarPanel sliderInput numericInput radioButtons tagList textInput titlePanel withProgress uiOutput reactiveVal observeEvent
 #' @importFrom ggplot2 autoplot ggplot ggtitle
 #' @importFrom cowplot plot_grid
-#' @importFrom bslib page_sidebar sidebar
 substrateApp <- function(title = "Substrate Organism Movement Explorer") {
   ui <- bslib::page_sidebar(
     title = title,

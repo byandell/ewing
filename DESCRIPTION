@@ -6,22 +6,28 @@ Maintainer: Brian S. Yandell <yandell@stat.wisc.edu>
 Title: Bland Ewing's Systems Ethology
 Description: QPE event-driven individual-based simulation modeling system.
 Imports: splines, graphics, stats, utils, tools, readxl, tidyselect,
-    tidyr, dplyr, ggplot2, tibble, rlang, purrr, GET, sf, shiny, patchwork,
-    stringr, DT, cowplot, bslib
+    tidyr, dplyr, ggplot2, tibble, rlang, purrr, stringr, cowplot
 License: GPL-3
 URL: https://byandell-syseth.github.io/ewing/,
     https://github.com/byandell-syseth/ewing,
     http://www.stat.wisc.edu/~yandell/ewing
 BugReports: https://github.com/byandell-syseth/ewing/issues
 Encoding: UTF-8
-Includes:
-    cowplot, dplyr, DT, GET, ggplot2, graphics, shiny, splines, stats,
-    stringr, purrr, readxl, tibble, tidyr, tools, utils
 Suggests: 
+    bslib,
+    DT,
+    GET,
     knitr,
-    rmarkdown
+    rmarkdown,
+    sf,
+    shiny,
+    testthat (>= 3.0.0),
+    watershed
+Remotes:
+    byandell-envsys/watershed
 VignetteBuilder: knitr
 Depends: 
-    R (>= 2.10)
+    R (>= 4.1.0)
 LazyData: true
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2
+Config/testthat/edition: 3

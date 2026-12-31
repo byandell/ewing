@@ -9,7 +9,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-This document details the spatial integration of simulation grids with geographic features, spatial polygon overlays (`add_watershed_hex_overlay`), Moose habitat suitability scoring, and the separation of interactive Leaflet GIS discovery into the standalone **[`hexmap`](https://github.com/byandell/hexmap)** package.
+This document details the spatial integration of simulation grids with geographic features, spatial polygon overlays (`add_watershed_hex_overlay`), Moose habitat suitability scoring, and the separation of interactive Leaflet GIS discovery into the standalone **[`watershed`](https://github.com/byandell-envsys/watershed)** package (formerly `hexmap`).
 
 ---
 
@@ -25,24 +25,24 @@ The **`ewing`** package provides an offline-capable spatial substrate engine tha
 
 ---
 
-## 2. Decoupled Interactive Mapping: The `hexmap` Package
+## 2. Decoupled Interactive Mapping: The `watershed` Package
 
-To keep `ewing` lightweight and independent of heavy interactive Leaflet dependencies (`leaflet`, `leaflet.extras`, `nhdplusTools`), all live USGS HUC subwatershed lookup, OpenStreetMap feature clipping, and interactive Leaflet mapping applications have been refactored into the standalone **[`hexmap`](https://github.com/byandell/hexmap)** package.
+To keep `ewing` lightweight and independent of heavy interactive Leaflet dependencies (`leaflet`, `leaflet.extras`, `nhdplusTools`, `osmdata`), all live USGS HUC subwatershed lookup, OpenStreetMap feature clipping, and interactive Leaflet mapping applications live in the standalone **[`watershed`](https://github.com/byandell-envsys/watershed)** package (formerly `hexmap`).
 
 ### Package Citation & Installation
 
-Users wishing to interactively explore USGS subwatersheds on Leaflet maps or download custom HUC boundaries can install `hexmap`:
+Users wishing to interactively explore USGS subwatersheds on Leaflet maps or download custom HUC boundaries can install `watershed`:
 
 ```r
 # install.packages("pak")
-pak::pak("byandell/hexmap")
+pak::pak("byandell-envsys/watershed")
 ```
 
-### `hexmap` Interactive Application Features
+### `watershed` Interactive Application Features
 
 1. **Leaflet Map Discovery**: Interactive reverse-geocoding and landmark search (`get_huc_from_point`, `get_hucs_from_polygon`).
 2. **Dynamic Feature Isolation**: Polygon clipping (`osmdata::getbb()`) for restricting watersheds to island landmasses.
-3. **Interactive Hex Mapping**: `hexmapApp()` provides interactive Leaflet controls, slider extent scaling, and `.rds` spatial dataset downloads.
+3. **Interactive Hex Mapping**: `watershedApp()` and `leafletApp()` provide interactive Leaflet controls, slider extent scaling, and `.rds` spatial dataset downloads.
 
 ---
 

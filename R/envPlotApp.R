@@ -9,7 +9,6 @@
 #' @param nsim reactive integer specifying iterations computed within the `simres` object
 #' @export
 #' @importFrom purrr map
-#' @importFrom shiny checkboxInput moduleServer NS plotOutput reactive renderPlot req tagList
 #' @importFrom ggplot2 autoplot ggplot
 envPlotApp <- function(title = "Envelope Plots") {
   ui <- bslib::page_sidebar(

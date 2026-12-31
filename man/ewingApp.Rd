@@ -5,7 +5,7 @@
 \alias{ewingServer}
 \alias{ewingInput}
 \alias{ewingOutput}
-\title{Ewing App}
+\title{Ewing App (Legacy / Developer Reference)}
 \usage{
 ewingApp(title = "Systems Ethology")
 
@@ -21,7 +21,11 @@ ewingOutput(id)
 \item{id}{module ID string}
 }
 \description{
-Core `Systems Ethology` Shiny platform acting as the central interactive wrapper modularizing
-age distributions, probability envelopes, runtime data interactions, and file downloads.
-Composes elements from `sysetholApp` and `downloadApp`.
+Legacy `Systems Ethology` Shiny wrapper composing `sysetholApp` and `downloadApp`.
 }
+\section{Lifecycle}{
+
+**Deprecated**: Superseded by [sysetholApp()]. Retained intact for developer
+reference and historical UI patterns.
+}
+

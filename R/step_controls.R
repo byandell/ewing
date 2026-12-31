@@ -13,7 +13,6 @@
 #'
 #' @export
 #' @rdname step_controls
-#' @importFrom shiny sliderInput radioButtons checkboxInput tagList NS moduleServer reactive
 step_size_choices <- c(1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000)
 
 #' @export

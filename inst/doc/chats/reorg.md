@@ -191,3 +191,11 @@ Top Navbar: [Home] [Concepts] [Guides] [Demos] [Reference] [Developer] [GitHub]
 3. **Legacy apps (`origEwingApp`, `ewingApp`, `multApp`, `simpleApp`)**: Should we deprecate and hide them from the main docs/demos while keeping shims, or remove them outright in `ewing` v3.0?
 4. **Python port collaboration**: Is the colleague's Python repo already on GitHub (e.g., under `byandell-syseth`), and would you like Phase 0/1 to include a shared JSON/CSV parity test fixture right away?
 5. **`watershed` coordination**: Confirm the Producer–Consumer boundary where `byandell-envsys/watershed` owns live HUC/OSM/Leaflet extraction and generic hex-grid export (moving moose-specific suitability weights out of `watershed` into `ewing`/`ewingGIS`), while `ewing` consumes offline site bundles without `Imports: watershed`.
+
+#### Confirmed Decisions (Dec 31, 2026)
+
+- **Q1**: Execute **Phase 0 and Phase 1 now** (in-repo hygiene, golden-seed tests, R modularization, and `Suggests:` decoupling before any multi-repo split).
+- **Q2**: Use **Option A** (Quarto top-level website + `pkgdown` scoped to R `reference/`).
+- **Q3**: **Deprecate and hide** legacy apps (`origEwingApp`, `ewingApp`, `multApp`, `simpleApp`, `isleRoyaleApp`) from main user docs/demos, while keeping them intact and findable by developers (e.g., via a dedicated Developer/Legacy Reference section).
+- **Q4**: Python port is not on GitHub yet; design tests and `step_simulation()` trace output to support future cross-language parity fixtures.
+- **Q5**: **Confirmed** Producer–Consumer boundary with `byandell-envsys/watershed`.

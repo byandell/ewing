@@ -10,10 +10,8 @@
 #' @export
 #' @rdname ecosystemApp
 #' @importFrom utils read.csv read.table
-#' @importFrom shiny NS tagList h4 p selectInput sliderInput checkboxInput actionButton br HTML reactiveVal reactive observeEvent renderPlot renderTable req moduleServer updateSliderInput renderUI
-#' @importFrom bslib page_sidebar sidebar
-#' @importFrom sf st_transform st_bbox st_as_sf
 ecosystemApp <- function(ecosystem = "isle_royale", title = NULL) {
+  check_suggested(c("shiny", "bslib", "sf"), "ecosystemApp")
   if (is.null(title)) {
     title <- paste(paste0(toupper(substr(ecosystem, 1, 1)), substring(ecosystem, 2)), "Predator-Prey Simulation Platform")
   }

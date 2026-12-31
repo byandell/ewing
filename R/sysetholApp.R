@@ -7,11 +7,10 @@
 #' @param id Module ID string
 #' @param ecosystem Target ecosystem name (e.g. `"default"`, `"isle_royale"`). Defaults to `"default"`.
 #' @export
-#' @importFrom shiny actionButton checkboxInput checkboxGroupInput column div HTML h4 isTruthy moduleServer NS observeEvent plotOutput radioButtons reactive reactiveVal renderPlot renderTable renderUI req selectInput selectizeInput sidebarPanel sliderInput tableOutput tagList textInput uiOutput
 #' @importFrom ggplot2 autoplot ggplot ggtitle
 #' @importFrom cowplot plot_grid
-#' @importFrom bslib page_sidebar sidebar navset_tab nav_panel card card_header card_body bs_theme
 sysetholApp <- function(title = "Systems Ethology Platform", ecosystem = "default") {
+  check_suggested(c("shiny", "bslib"), "sysetholApp")
   ui <- bslib::page_sidebar(
     title = title,
     sidebar = bslib::sidebar(
@@ -151,7 +150,7 @@ sysetholServer <- function(id, ecosystem = "default") {
       nh <- input$n_host %||% 200
       np <- input$n_parasite %||% 100
       
-      withProgress(message = "Executing Simulation Engine...", value = 0.2, {
+      shiny::withProgress(message = "Executing Simulation Engine...", value = 0.2, {
         if (nsim_val == 1) {
           # Single run mode
           sz <- parse_step_size(input$step_size %||% 50)
@@ -165,7 +164,7 @@ sysetholServer <- function(id, ecosystem = "default") {
           sims <- ewing_discrete(nsim = nsim_val, nstep = tot_steps, count = c(nh, np), verbose = FALSE)
           current_sim(sims)
         }
-        incProgress(0.8, detail = "Done")
+        shiny::incProgress(0.8, detail = "Done")
       })
     })
     

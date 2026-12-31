@@ -65,3 +65,84 @@ articles:
       - "tech_guide/thermal"
       - "tech_guide/gis"
       - "tech_guide/ui"
+
+reference:
+  - title: "Simulation Engine & Event Queue"
+    desc: "Core event-driven competing-risks engine, leftist-tree queue inspection, and site loaders."
+    contents:
+      - init.simulation
+      - init.population
+      - future.events
+      - step_simulation
+      - peek_event_queue
+      - event.future
+      - future.meanvalue
+      - get_site_cache_file
+  - title: "Spatial Geometry & Substrates"
+    desc: "Triangular/hexagonal substrates, topology builders, and offline spatial habitat overlays."
+    contents:
+      - substrate_topology
+      - create_substrate
+      - autoplot.substrate
+      - get_substrate_grid
+      - ewing_substrate
+      - create_hex_overlay
+      - habitat
+  - title: "Thermal Regimes & Datasets"
+    desc: "Degree-day thermal splines and bundled organism/substrate configuration tables."
+    contents:
+      - initTemp
+      - temp.design
+      - TemperatureBase
+      - organism.features
+      - future.host
+      - host.parasite
+      - substrate.host
+      - redscale
+      - simdata
+  - title: "Ecosystem Simulations & Analysis"
+    desc: "Multi-landscape spatial simulations, discrete summaries, age-class tallies, envelopes, and ggplot2 visualizers."
+    contents:
+      - ecosystem_sim
+      - isle_royale_sim
+      - ewing_discrete
+      - ewing_discrete1
+      - ewing_ageclass
+      - ewing_envelope
+      - ewing_snapshot
+      - summary.ewing
+      - ggplot_ewing
+      - ggplot_ewing_envelope
+      - ggplot_ewing_envelopes
+  - title: "Flagship Shiny Platforms & Concept Explorers"
+    desc: "Primary interactive simulation platforms and focused concept explorer apps."
+    contents:
+      - sysetholApp
+      - ecosystemApp
+      - IsleRoyaleApp
+      - triangleApp
+      - hexmoveApp
+      - tempApp
+      - fivePlotApp
+      - fiveShowApp
+      - fivetimeApp
+  - title: "Shared Shiny Modules & Controls"
+    desc: "Reusable Shiny modules for step controls, age-class/envelope/substrate plots, data tables, and downloads."
+    contents:
+      - step_size_slider
+      - distPlotApp
+      - envPlotApp
+      - substrateApp
+      - inputApp
+      - downloadApp
+      - simApp
+      - initApp
+      - initParApp
+      - futureApp
+  - title: "Legacy & Archived Apps (Developer Reference)"
+    desc: "Deprecated earlier app prototypes retained for developer reference and historical UI patterns."
+    contents:
+      - origEwingApp
+      - ewingApp
+      - multApp
+      - simpleServer

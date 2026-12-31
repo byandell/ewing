@@ -5,7 +5,7 @@
 \alias{multServer}
 \alias{multInput}
 \alias{multOutput}
-\title{Multiple Simulation Envelope App}
+\title{Multiple Simulation Envelope App (Legacy / Developer Reference)}
 \usage{
 multApp(title = "Population Ethology")
 
@@ -24,3 +24,9 @@ multOutput(id)
 A specialized UI pipeline scaling the core population ethology topologies directly into 
 extensive sequence horizons producing bounds and dynamic envelope metrics.
 }
+\section{Lifecycle}{
+
+**Deprecated**: Superseded by [sysetholApp()] (multi-simulation mode).
+Retained intact for developer reference and historical UI patterns.
+}
+

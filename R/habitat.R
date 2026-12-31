@@ -1,13 +1,14 @@
 if (!exists("safe_st_intersects", mode = "function")) {
   safe_st_intersects <- function(x, y) {
+    check_suggested("sf", "safe_st_intersects")
     tryCatch(
-      sf::st_intersects(x, y),
+      suppressWarnings(sf::st_intersects(x, y)),
       error = function(e) {
-        old_s2 <- sf::sf_use_s2(FALSE)
-        on.exit(sf::sf_use_s2(old_s2), add = TRUE)
+        old_s2 <- suppressMessages(sf::sf_use_s2(FALSE))
+        on.exit(suppressMessages(sf::sf_use_s2(old_s2)), add = TRUE)
         x_val <- tryCatch(sf::st_make_valid(x), error = function(e2) x)
         y_val <- tryCatch(sf::st_make_valid(y), error = function(e2) y)
-        sf::st_intersects(x_val, y_val)
+        suppressWarnings(sf::st_intersects(x_val, y_val))
       }
     )
   }
@@ -29,12 +30,11 @@ if (!exists("safe_st_intersects", mode = "function")) {
 #' @name habitat
 #' @rdname habitat
 #' @export
-#'
-#' @importFrom sf st_transform st_crs st_intersection st_union st_geometry st_make_valid st_bbox st_as_sf st_intersects st_polygon st_sfc st_sf st_make_grid
 get_habitat_features <- function(watershed_obj = NULL, 
                                  categories = c("lakes", "waterways", "forests", "bogs"), 
                                  use_cache = TRUE,
                                  site = "isle_royale") {
+  check_suggested("sf", "get_habitat_features")
   huc_layer <- if (is.null(watershed_obj)) {
     NULL
   } else if (inherits(watershed_obj, "sf") || inherits(watershed_obj, "sfc")) {
@@ -69,74 +69,24 @@ get_habitat_features <- function(watershed_obj = NULL,
     }
   }
   
-  # Query OpenStreetMap if osmdata package is installed
-  if (!requireNamespace("osmdata", quietly = TRUE)) {
-    warning("The 'osmdata' package is not installed. Returning fallback habitat geometries.")
-    return(get_fallback_habitat_features(huc_layer))
+  # Live GIS extraction is owned by the companion `byandell-envsys/watershed` package.
+  # Delegate when installed; otherwise return offline fallback geometry.
+  if (requireNamespace("watershed", quietly = TRUE)) {
+    ws_fn <- getExportedValue("watershed", "get_habitat_features")
+    return(ws_fn(
+      watershed_obj = watershed_obj,
+      categories = categories,
+      use_cache = FALSE,
+      site = site
+    ))
   }
-  
-  bbox <- sf::st_bbox(sf::st_transform(huc_layer, 4326))
-  bbox_str <- paste(bbox["ymin"], bbox["xmin"], bbox["ymax"], bbox["xmax"], sep = ",")
-  
-  old_url <- osmdata::get_overpass_url()
-  osmdata::set_overpass_url("https://lz4.overpass-api.de/api/interpreter")
-  
-  features_list <- list()
-  
-  old_s2 <- sf::sf_use_s2()
-  sf::sf_use_s2(FALSE)
-  on.exit({
-    sf::sf_use_s2(old_s2)
-    osmdata::set_overpass_url(old_url)
-  }, add = TRUE)
-  
-  # Extract Inland Lakes & Waterbodies
-  if ("lakes" %in% categories) {
-    ql_lakes <- paste0(
-      "[out:xml][timeout:30];\n(\n",
-      "  natural[\"water\"](", bbox_str, ");\n",
-      "  waterway[\"riverbank\"](", bbox_str, ");\n",
-      ");\nout body;\n>;\nout skel qt;\n"
-    )
-    res_lakes <- tryCatch(osmdata::osmdata_sf(ql_lakes), error = function(e) NULL)
-    if (!is.null(res_lakes$osm_polygons) && nrow(res_lakes$osm_polygons) > 0) {
-      poly <- res_lakes$osm_polygons
-      poly$habitat_type <- "Lake/Pond"
-      features_list$lakes <- poly[, "habitat_type"]
-    }
-  }
-  
-  # Extract Waterways & Streams
-  if ("waterways" %in% categories) {
-    ql_water <- paste0(
-      "[out:xml][timeout:30];\n(\n",
-      "  waterway[\"stream\"](", bbox_str, ");\n",
-      "  waterway[\"river\"](", bbox_str, ");\n",
-      "  waterway[\"drain\"](", bbox_str, ");\n",
-      ");\nout body;\n>;\nout skel qt;\n"
-    )
-    res_water <- tryCatch(osmdata::osmdata_sf(ql_water), error = function(e) NULL)
-    if (!is.null(res_water$osm_lines) && nrow(res_water$osm_lines) > 0) {
-      line <- res_water$osm_lines
-      line$habitat_type <- "Waterway"
-      features_list$waterways <- line[, "habitat_type"]
-    }
-  }
-  
-  # Combine extracted geometries
-  if (length(features_list) == 0) {
-    return(get_fallback_habitat_features(huc_layer))
-  }
-  
-  combined <- do.call(rbind, features_list)
-  if (is.null(combined) || nrow(combined) == 0) {
-    return(get_fallback_habitat_features(huc_layer))
-  }
-  
-  combined <- sf::st_transform(combined, sf::st_crs(huc_layer))
-  clipped <- suppressWarnings(sf::st_intersection(combined, huc_layer))
-  if (nrow(clipped) > 0) return(clipped)
-  return(combined)
+
+  warning(
+    "No cached habitat features found for site '", site,
+    "' and companion package 'watershed' is not installed. ",
+    "Returning fallback habitat geometries."
+  )
+  get_fallback_habitat_features(huc_layer)
 }
 
 #' Fallback Habitat Geometries
@@ -236,7 +186,6 @@ get_moose_landmarks <- function(watershed_obj = NULL, use_cache = TRUE, site = "
 #' @export
 #' @rdname habitat
 #'
-#' @importFrom sf st_make_grid st_intersects
 add_watershed_hex_overlay <- function(huc_info, hex_diameter = 0.01) {
   huc_layer <- huc_info$layer
   

@@ -122,6 +122,7 @@ export(origEwingInput)
 export(origEwingOutput)
 export(origEwingServer)
 export(parse_step_size)
+export(peek_event_queue)
 export(print.summary.ewing)
 export(readCount)
 export(run_ecosystem_sim)
@@ -135,6 +136,7 @@ export(simpleApp)
 export(simpleInput)
 export(simpleOutput)
 export(simpleServer)
+export(step_simulation)
 export(step_size_choices)
 export(step_size_slider)
 export(substrateApp)
@@ -155,23 +157,6 @@ export(temp.plot)
 export(tempApp)
 export(triangleApp)
 export(tricoord)
-importFrom(DT,renderDataTable)
-importFrom(GET,
-  create_curve_set,
-  fBoxplot,
-  forder
-)
-importFrom(bslib,
-  bs_theme,
-  card,
-  card_body,
-  card_header,
-  font_google,
-  nav_panel,
-  navset_tab,
-  page_sidebar,
-  sidebar
-)
 importFrom(cowplot,
   draw_label,
   ggdraw,
@@ -245,87 +230,6 @@ importFrom(readxl,
   read_xlsx
 )
 importFrom(rlang,.data)
-importFrom(sf,
-  st_as_sf,
-  st_bbox,
-  st_centroid,
-  st_coordinates,
-  st_crs,
-  st_geometry,
-  st_intersection,
-  st_intersects,
-  st_make_grid,
-  st_make_valid,
-  st_polygon,
-  st_sample,
-  st_sf,
-  st_sfc,
-  st_transform,
-  st_union
-)
-importFrom(shiny,
-  HTML,
-  NS,
-  actionButton,
-  bindCache,
-  bindEvent,
-  br,
-  checkboxGroupInput,
-  checkboxInput,
-  column,
-  div,
-  downloadButton,
-  downloadHandler,
-  fileInput,
-  fluidPage,
-  fluidRow,
-  h2,
-  h3,
-  h4,
-  hr,
-  incProgress,
-  isTruthy,
-  mainPanel,
-  moduleServer,
-  need,
-  numericInput,
-  observe,
-  observeEvent,
-  p,
-  plotOutput,
-  radioButtons,
-  reactive,
-  reactiveVal,
-  reactiveValues,
-  renderPlot,
-  renderTable,
-  renderText,
-  renderUI,
-  req,
-  selectInput,
-  selectizeInput,
-  shinyApp,
-  sidebarLayout,
-  sidebarPanel,
-  sliderInput,
-  span,
-  tableOutput,
-  tagList,
-  tags,
-  textInput,
-  textOutput,
-  titlePanel,
-  uiOutput,
-  updateCheckboxGroupInput,
-  updateNumericInput,
-  updateSelectInput,
-  updateSelectizeInput,
-  updateSliderInput,
-  updateTextInput,
-  validate,
-  verbatimTextOutput,
-  withProgress
-)
 importFrom(splines,
   backSpline,
   interpSpline,
@@ -344,7 +248,10 @@ importFrom(stringr,
   str_detect,
   str_remove
 )
-importFrom(tibble,tibble)
+importFrom(tibble,
+  as_tibble,
+  tibble
+)
 importFrom(tidyr,
   fill,
   pivot_wider

@@ -18,7 +18,6 @@
 #' @importFrom purrr map
 #' @importFrom ggplot2 ggtitle labs margin theme ylim
 #' @importFrom rlang .data
-#' @importFrom GET create_curve_set fBoxplot forder
 #' @importFrom cowplot draw_label ggdraw plot_grid
 ewing_envelope <- function(object, species, item, ordinate = "time", increment = 0.5) {
   # Pull out `ordinate` and `item` for each run 
@@ -169,7 +168,7 @@ print.ewing_envelopes <- function(x, species = NULL, ...) {
       out <- dplyr::filter(out, species == sp)
     }
   }
-  dplyr::mutate(out, dplyr::across(where(is.numeric), function(x) pmax(x,0)))
+  dplyr::mutate(out, dplyr::across(tidyselect::where(is.numeric), function(x) pmax(x,0)))
   out
 }
 #' GGplot of Ewing multiple envelopes

@@ -7,7 +7,6 @@
 #' @param id Module ID string.
 #' @export
 #' @rdname IsleRoyaleApp
-#' @importFrom bslib page_sidebar sidebar
 IsleRoyaleApp <- function(title = "Isle Royale Wolf-Moose Simulation Platform") {
   ecosystemApp(ecosystem = "isle_royale", title = title)
 }
@@ -38,7 +37,10 @@ IsleRoyaleServer <- function(id) {
 
 #' @export
 #' @rdname IsleRoyaleApp
-isleRoyaleApp <- IsleRoyaleApp
+isleRoyaleApp <- function(title = "Isle Royale Wolf-Moose Simulation Platform") {
+  .Deprecated("IsleRoyaleApp")
+  IsleRoyaleApp(title = title)
+}
 
 #' @export
 #' @rdname IsleRoyaleApp

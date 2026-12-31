@@ -25,10 +25,9 @@ ewing/
 ├── inst/
 │   ├── extdata/
 │   │   ├── default/            # Core default simulation organism tables (organism.features.txt, etc.)
-│   │   ├── isle_royale/        # Isle Royale prototype site dataset tables & spatial RDS files
-│   │   └── watershed/          # HUC-12 watershed spatial features CSV
+│   │   └── isle_royale/        # Isle Royale prototype site dataset tables & spatial RDS files
 │   ├── doc/isle_royale/        # Isle Royale ecological case study documentation & census CSV
-│   └── scripts/                # Utility scripts (isle_royale_habitat.R, watershedApp.R)
+│   └── scripts/                # Utility scripts (isle_royale_simulation.R, substrate_triangle.R)
 ├── vignettes/
 │   ├── devel_guide/            # Developer Guide vignettes (architecture, simulation, visualization)
 │   └── tech_guide/             # Technical Guide vignettes (engine, geometry, gis, ui)
@@ -71,12 +70,12 @@ ecosystemApp(ecosystem = "yellowstone", title = "Yellowstone Simulation Platform
 
 `IsleRoyaleApp.R` and `sysetholApp.R` delegate to `ecosystemApp.R` and `sysetholApp.R` using standard modular components:
 
-1. **`step_controls` ([R/step_controls.R](file:///Users/brianyandell/Documents/Research/ewing/ewing/R/step_controls.R))**:
+1. **`step_controls` ([R/step_controls.R](R/step_controls.R))**:
    - `step_size_slider()`: Logarithmic step slider (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000).
    - `axisUnitInput()` / `axisUnitServer()`: Display units selector (`Steps` vs `Time` / `Days`).
    - `ageClassControlInput()` / `ageClassControlServer()`: Age class display controls (`x_var`, `norm`, `total`).
 
-2. **`inputApp` ([R/inputApp.R](file:///Users/brianyandell/Documents/Research/ewing/ewing/R/inputApp.R))**:
+2. **`inputApp` ([R/inputApp.R](R/inputApp.R))**:
    - `discover_dataset_tables()`: Dynamically scans input folders (`.txt`, `.csv`, `.tsv`), explicitly excluding spatial `.rds` layers so `inputApp` shows only clean data tables.
 
 3. **Streamlined Sidebar Layout Standards**:

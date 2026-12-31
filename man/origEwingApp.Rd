@@ -5,7 +5,7 @@
 \alias{origEwingServer}
 \alias{origEwingInput}
 \alias{origEwingOutput}
-\title{Ewing App}
+\title{Original Ewing App (Legacy / Developer Reference)}
 \usage{
 origEwingApp(title = "Population Ethology")
 
@@ -15,10 +15,21 @@ origEwingInput(id)
 
 origEwingOutput(id)
 }
+\arguments{
+\item{title}{Application title}
+
+\item{id}{Module ID string}
+}
 \description{
-Ewing App
+Original Ewing App (Legacy / Developer Reference)
 
 Ewing Input
 
 Ewing Output
 }
+\section{Lifecycle}{
+
+**Deprecated**: Superseded by [sysetholApp()]. Retained intact for developer
+reference and historical UI patterns.
+}
+
