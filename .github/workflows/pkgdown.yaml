@@ -1,7 +1,7 @@
 # Unified Quarto Top-Level Website + pkgdown R Reference Pipeline
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
   release:
     types: [published]

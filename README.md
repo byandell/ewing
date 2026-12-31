@@ -53,7 +53,7 @@ You will also need pdflatex, which means you need a TeX distribution such as Mik
 pak::pak("byandell-syseth/ewing", dependencies = TRUE, upgrade = TRUE)
 ```
 
-See [vignettes/ewing.Rmd](https://github.com/byandell-syseth/ewing/blob/master/vignettes/ewing.Rmd) for example use of code. A simple example is below:
+See [vignettes/ewing.Rmd](https://github.com/byandell-syseth/ewing/blob/main/vignettes/ewing.Rmd) for example use of code. A simple example is below:
 
 ```r
 library(ewing) # attach package
