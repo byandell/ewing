@@ -7,6 +7,7 @@ project:
     - guides/*.qmd
     - demos/*.qmd
     - devel/*.qmd
+    - devel/logs/*.qmd
 
 website:
   title: "ewing"
@@ -56,6 +57,17 @@ website:
         - devel/index.qmd
         - devel/parity-contract.qmd
         - devel/publishing.qmd
+        - section: "Design & Audit Logs"
+          href: devel/logs/index.qmd
+          collapsed: true
+          contents:
+            - devel/logs/case.qmd
+            - devel/logs/review.qmd
+            - devel/logs/reorg.qmd
+            - devel/logs/docs_redesign.qmd
+            - devel/logs/devel_guide.qmd
+            - devel/logs/tech_guide.qmd
+            - devel/logs/hexmap_cleanup.qmd
 
 format:
   html:

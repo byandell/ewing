@@ -39,4 +39,4 @@ pkgdown::check_pkgdown()
 ```
 
 - **R Vector Subsetting Safety**: Always use `!grepl("^\\s*#'", lines)` (never `!grep(...)`) when stripping roxygen comments for WebAssembly/Shinylive bundles.
-- **Historical Session Logs**: Keep raw design/refactor transcripts in `inst/chats/` rather than published documentation pages.
+- **Design & Audit Logs**: Point-in-time architecture plans, independent reviews, and refactor logs live in [Design & Audit Logs](logs/index.qmd) (`devel/logs/`).

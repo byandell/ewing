@@ -1,4 +1,14 @@
-# Documentation Profile Redesign & DocumentTools Sync (Dec 2026)
+---
+title: "Documentation Profile Redesign & DocumentTools Sync"
+date: "2026-12-30"
+description: "Navbar consolidation, vignette simplification, and upstream DocumentTools guidance sync."
+categories: ["Documentation"]
+---
+
+::: {.callout-note}
+## Point-in-Time Record
+This is a point-in-time design/audit log recorded on **2026-12-30**. It preserves the function and file names in use at that time (prior to the Tidyverse `snake_case` rename); see [R Function Naming Standardization](case.qmd) for the current canonical names.
+:::
 
 This log records the prompts, decisions, and outcomes for redesigning the **ewing** `pkgdown` documentation profile, reorganizing `inst/doc/guides/`, porting generic patterns upstream to [DocumentTools](https://byandell.github.io/DocumentTools/), and simplifying `ewing` vignettes.
 
@@ -27,4 +37,4 @@ This log records the prompts, decisions, and outcomes for redesigning the **ewin
 
 - Keep **living user, developer, and technical documentation** in `vignettes/` (published via `pkgdown`).
 - Keep **one concise topic log per major refactor or design session** in `inst/doc/chats/` (`<topic>.md`) capturing prompts, architectural trade-offs, and historical context without bloating the published site.
-- Index all `inst/doc/chats/` logs from [inst/doc/README.md](../README.md) rather than adding nested subdirectory `README.md` stubs.
+- Index all `inst/doc/chats/` logs from `inst/doc/README.md` rather than adding nested subdirectory `README.md` stubs.
