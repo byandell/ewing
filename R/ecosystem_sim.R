@@ -65,48 +65,89 @@ init_ecosystem_sim <- function(ecosystem = "isle_royale",
     }
   }
   
-  # 3. Initialize ewing Community Core
-  community <- NULL
-  tryCatch({
-    community <- init.simulation(package = "ewing", count = c(n_hosts, n_predators), datafile = datafile, messages = FALSE)
-  }, error = function(e) {
-    community <<- list(pop = list())
-  })
-  
-  # 4. Spatially Sample Initial Positions Weighted by Substrate Habitat Score
+  # 3. Initialize ewing Community Core (event-driven competing risks)
+  community <- init.simulation(
+    package = "ewing",
+    count = c(n_hosts, n_predators),
+    datafile = datafile,
+    messages = FALSE
+  )
+
+  # 4. Precompute Hex Adjacency Graph for Local Neighbor Dispersal
   hex_sf <- habitat_overlay$hex_habitat_sf
+  centroids <- sf::st_coordinates(sf::st_centroid(sf::st_geometry(hex_sf)))
+  hex_neighbors <- safe_st_intersects(hex_sf, hex_sf)
   probs <- hex_sf$habitat_score / sum(hex_sf$habitat_score)
-  
-  sampled_moose_hex <- sample(seq_len(nrow(hex_sf)), size = n_hosts, replace = TRUE, prob = probs)
-  sampled_wolf_hex  <- sample(seq_len(nrow(hex_sf)), size = n_predators, replace = TRUE, prob = probs)
-  
-  centroids <- sf::st_centroid(sf::st_geometry(hex_sf))
-  moose_pts <- centroids[sampled_moose_hex]
-  wolf_pts  <- centroids[sampled_wolf_hex]
-  
-  moose_coords <- sf::st_coordinates(moose_pts)
-  wolf_coords  <- sf::st_coordinates(wolf_pts)
-  
-  moose_df <- data.frame(
-    id = paste0("M", seq_len(n_hosts)),
-    species = "Moose",
-    ageclass = sample(c("calf", "yearling", "adult", "senior"), size = n_hosts, replace = TRUE, prob = c(0.15, 0.15, 0.55, 0.15)),
-    hex_id = sampled_moose_hex,
-    lon = moose_coords[, 1],
-    lat = moose_coords[, 2],
-    stringsAsFactors = FALSE
-  )
-  
-  wolf_df <- data.frame(
-    id = paste0("W", seq_len(n_predators)),
-    species = "Wolf",
-    ageclass = sample(c("pup", "subadult", "adult"), size = n_predators, replace = TRUE, prob = c(0.20, 0.25, 0.55)),
-    hex_id = sampled_wolf_hex,
-    lon = wolf_coords[, 1],
-    lat = wolf_coords[, 2],
-    stringsAsFactors = FALSE
-  )
-  
+
+  # Helper to synchronize a species' spatial population table from community$pop
+  sync_species_pop <- function(comm, sp_name, label, prev_df = NULL, acted_ids = integer(0)) {
+    mat <- get.species(comm, sp_name)
+    if (is.null(mat) || !is.matrix(mat) || ncol(mat) < 2L) {
+      return(data.frame(
+        id = character(0), species = character(0), ageclass = character(0),
+        hex_id = integer(0), lon = numeric(0), lat = numeric(0),
+        stringsAsFactors = FALSE
+      ))
+    }
+    raw_times <- mat["time", -1L, drop = TRUE]
+    alive_idx <- which(is.finite(raw_times))
+    if (!length(alive_idx)) {
+      return(data.frame(
+        id = character(0), species = character(0), ageclass = character(0),
+        hex_id = integer(0), lon = numeric(0), lat = numeric(0),
+        stringsAsFactors = FALSE
+      ))
+    }
+    cols <- alive_idx + 1L
+    fut <- getOrgFuture(comm, sp_name)
+    stage_idx <- as.integer(mat["stage", cols, drop = TRUE])
+    ac <- as.character(fut$ageclass[stage_idx])
+    ac[is.na(ac)] <- as.character(fut$current[stage_idx[is.na(ac)]])
+    ids <- paste0(substr(label, 1L, 1L), cols)
+
+    if (is.null(prev_df) || nrow(prev_df) == 0L) {
+      hex_ids <- sample(seq_len(nrow(hex_sf)), size = length(cols), replace = TRUE, prob = probs)
+    } else {
+      m <- match(ids, prev_df$id)
+      hex_ids <- prev_df$hex_id[m]
+      # Newly born individuals inherit a living parent's hex (or habitat-weighted fallback)
+      new_mask <- is.na(hex_ids)
+      if (any(new_mask)) {
+        parent_pool <- prev_df$hex_id[!is.na(prev_df$hex_id)]
+        if (length(parent_pool) > 0L) {
+          hex_ids[new_mask] <- sample(parent_pool, size = sum(new_mask), replace = TRUE)
+        } else {
+          hex_ids[new_mask] <- sample(seq_len(nrow(hex_sf)), size = sum(new_mask), replace = TRUE, prob = probs)
+        }
+      }
+      # Local neighbor dispersal for individuals that experienced an event
+      if (length(acted_ids) > 0L) {
+        move_idx <- which(cols %in% acted_ids & !new_mask)
+        for (mi in move_idx) {
+          cur_h <- hex_ids[mi]
+          nbrs <- hex_neighbors[[cur_h]]
+          if (length(nbrs) > 0L) {
+            w <- hex_sf$habitat_score[nbrs]
+            hex_ids[mi] <- if (length(nbrs) == 1L) nbrs else sample(nbrs, size = 1L, prob = w / sum(w))
+          }
+        }
+      }
+    }
+
+    data.frame(
+      id = ids,
+      species = label,
+      ageclass = ac,
+      hex_id = as.integer(hex_ids),
+      lon = centroids[hex_ids, 1],
+      lat = centroids[hex_ids, 2],
+      stringsAsFactors = FALSE
+    )
+  }
+
+  moose_df <- sync_species_pop(community, "moose", "Moose")
+  wolf_df  <- sync_species_pop(community, "wolf", "Wolf")
+
   m_counts <- table(factor(moose_df$ageclass, levels = c("calf", "yearling", "adult", "senior")))
   w_counts <- table(factor(wolf_df$ageclass, levels = c("pup", "subadult", "adult")))
   
@@ -139,6 +180,7 @@ init_ecosystem_sim <- function(ecosystem = "isle_royale",
   res <- list(
     community = community,
     habitat_overlay = habitat_overlay,
+    hex_neighbors = hex_neighbors,
     start_year = year,
     ecosystem = ecosystem,
     moose_pop = moose_df,
@@ -148,7 +190,7 @@ init_ecosystem_sim <- function(ecosystem = "isle_royale",
     history = hist_df,
     datafile = datafile,
     datasets = ds_list,
-    nstep = 0
+    nstep = 0L
   )
   
   class(res) <- c(paste0(ecosystem, "_sim"), "ecosystem_sim", "ewing")
@@ -157,154 +199,146 @@ init_ecosystem_sim <- function(ecosystem = "isle_royale",
 
 #' Run Ecosystem Spatial Simulation
 #'
+#' Advances an `ecosystem_sim` object using Bland Ewing's event-driven
+#' competing-risks engine ([future.events()]), synchronizing spatial organism
+#' positions via local hexagonal-neighbor dispersal weighted by adjacent habitat
+#' suitability.
+#'
 #' @param sim_obj An object of class `ecosystem_sim` or derived species simulation object.
-#' @param nstep Number of simulation steps to run (default: 1000).
-#' @param refresh Refresh step interval (default: 10).
-#' @param ... Additional arguments.
+#' @param nstep Number of event steps to run (default: `1000`).
+#' @param refresh Refresh step interval for snapshots (default: `10`).
+#' @param trace Logical; if `TRUE` (default), records a structured per-step
+#'   event trace in `sim_obj$community$trace`.
+#' @param ... Additional arguments passed to [future.events()].
 #'
 #' @return Updated simulation object.
 #' @export
 #' @rdname ecosystem_sim
-run_ecosystem_sim <- function(sim_obj, nstep = 1000, refresh = 10, ...) {
+run_ecosystem_sim <- function(sim_obj, nstep = 1000, refresh = 10, trace = TRUE, ...) {
   if (!inherits(sim_obj, "ecosystem_sim") && !inherits(sim_obj, "isle_royale_sim")) {
     stop("Input must be an object of class 'ecosystem_sim' or 'isle_royale_sim'.")
   }
-  
+  check_suggested("sf", "run_ecosystem_sim")
+
   hex_sf <- sim_obj$habitat_overlay$hex_habitat_sf
-  n_hex <- nrow(hex_sf)
   centroids <- sf::st_coordinates(sf::st_centroid(sf::st_geometry(hex_sf)))
-  
-  move_pop <- function(pop_df, move_prob = 0.5) {
-    if (is.null(pop_df) || nrow(pop_df) == 0) return(pop_df)
-    n <- nrow(pop_df)
-    movers <- which(stats::runif(n) < move_prob)
-    if (length(movers) > 0) {
-      new_hex <- sample(seq_len(n_hex), size = length(movers), replace = TRUE, prob = hex_sf$habitat_score / sum(hex_sf$habitat_score))
-      pop_df$hex_id[movers] <- new_hex
-      pop_df$lon[movers] <- centroids[new_hex, 1]
-      pop_df$lat[movers] <- centroids[new_hex, 2]
-    }
-    return(pop_df)
+  hex_neighbors <- sim_obj$hex_neighbors
+  if (is.null(hex_neighbors)) {
+    hex_neighbors <- safe_st_intersects(hex_sf, hex_sf)
+    sim_obj$hex_neighbors <- hex_neighbors
   }
-  
-  update_demographics <- function(moose_df, wolf_df) {
-    if (!is.null(moose_df) && nrow(moose_df) > 0) {
-      n_m <- nrow(moose_df)
-      calf_idx <- which(moose_df$ageclass == "calf")
-      if (length(calf_idx) > 0) {
-        trans <- calf_idx[stats::runif(length(calf_idx)) < 0.002]
-        if (length(trans) > 0) moose_df$ageclass[trans] <- "yearling"
-      }
-      yearling_idx <- which(moose_df$ageclass == "yearling")
-      if (length(yearling_idx) > 0) {
-        trans <- yearling_idx[stats::runif(length(yearling_idx)) < 0.002]
-        if (length(trans) > 0) moose_df$ageclass[trans] <- "adult"
-      }
-      adult_idx <- which(moose_df$ageclass == "adult")
-      if (length(adult_idx) > 0) {
-        trans <- adult_idx[stats::runif(length(adult_idx)) < 0.0003]
-        if (length(trans) > 0) moose_df$ageclass[trans] <- "senior"
-        
-        n_births <- sum(stats::runif(length(adult_idx)) < 0.0012)
-        if (n_births > 0) {
-          parent_hexes <- sample(moose_df$hex_id[adult_idx], n_births, replace = TRUE)
-          max_id <- suppressWarnings(max(as.numeric(gsub("[^0-9]", "", moose_df$id)), na.rm = TRUE))
-          if (!is.finite(max_id)) max_id <- nrow(moose_df)
-          new_ids <- paste0("M", seq(max_id + 1, length.out = n_births))
-          new_calves <- data.frame(
-            id = new_ids,
-            species = "Moose",
-            ageclass = "calf",
-            hex_id = parent_hexes,
-            lon = centroids[parent_hexes, 1],
-            lat = centroids[parent_hexes, 2],
-            stringsAsFactors = FALSE
-          )
-          moose_df <- rbind(moose_df, new_calves)
-        }
-      }
-      senior_idx <- which(moose_df$ageclass == "senior")
-      if (length(senior_idx) > 0) {
-        deaths <- senior_idx[stats::runif(length(senior_idx)) < 0.0008]
-        if (length(deaths) > 0) moose_df <- moose_df[-deaths, ]
-      }
-    }
-    
-    if (!is.null(wolf_df) && nrow(wolf_df) > 0) {
-      pup_idx <- which(wolf_df$ageclass == "pup")
-      if (length(pup_idx) > 0) {
-        trans <- pup_idx[stats::runif(length(pup_idx)) < 0.002]
-        if (length(trans) > 0) wolf_df$ageclass[trans] <- "subadult"
-      }
-      subadult_idx <- which(wolf_df$ageclass == "subadult")
-      if (length(subadult_idx) > 0) {
-        trans <- subadult_idx[stats::runif(length(subadult_idx)) < 0.002]
-        if (length(trans) > 0) wolf_df$ageclass[trans] <- "adult"
-      }
-      adult_w_idx <- which(wolf_df$ageclass == "adult")
-      if (length(adult_w_idx) > 0) {
-        n_w_births <- sum(stats::runif(length(adult_w_idx)) < 0.0008)
-        if (n_w_births > 0) {
-          p_hexes <- sample(wolf_df$hex_id[adult_w_idx], n_w_births, replace = TRUE)
-          max_wid <- suppressWarnings(max(as.numeric(gsub("[^0-9]", "", wolf_df$id)), na.rm = TRUE))
-          if (!is.finite(max_wid)) max_wid <- nrow(wolf_df)
-          new_wids <- paste0("W", seq(max_wid + 1, length.out = n_w_births))
-          new_pups <- data.frame(
-            id = new_wids,
-            species = "Wolf",
-            ageclass = "pup",
-            hex_id = p_hexes,
-            lon = centroids[p_hexes, 1],
-            lat = centroids[p_hexes, 2],
-            stringsAsFactors = FALSE
-          )
-          wolf_df <- rbind(wolf_df, new_pups)
-        }
-        w_deaths <- adult_w_idx[stats::runif(length(adult_w_idx)) < 0.0005]
-        if (length(w_deaths) > 0) wolf_df <- wolf_df[-w_deaths, ]
-      }
-    }
-    
-    list(moose = moose_df, wolf = wolf_df)
+  probs <- hex_sf$habitat_score / sum(hex_sf$habitat_score)
+
+  prev_trace_n <- if (is.data.frame(sim_obj$community$trace)) nrow(sim_obj$community$trace) else 0L
+
+  # Advance event-driven competing-risks engine
+  sim_obj$community <- future.events(
+    sim_obj$community,
+    nstep = as.integer(nstep),
+    refresh = max(1L, as.integer(min(refresh, nstep))),
+    messages = FALSE,
+    plotit = FALSE,
+    trace = isTRUE(trace),
+    ...
+  )
+
+  # Identify individuals that experienced events in this batch for local hex dispersal
+  new_trace <- if (is.data.frame(sim_obj$community$trace) && nrow(sim_obj$community$trace) > prev_trace_n) {
+    sim_obj$community$trace[seq.int(prev_trace_n + 1L, nrow(sim_obj$community$trace)), , drop = FALSE]
+  } else {
+    NULL
   }
-  
-  curr_step <- sim_obj$nstep
-  for (s in seq_len(nstep)) {
-    curr_step <- curr_step + 1
-    sim_obj$moose_pop <- move_pop(sim_obj$moose_pop, move_prob = 0.6)
-    sim_obj$wolf_pop  <- move_pop(sim_obj$wolf_pop, move_prob = 0.8)
-    
-    if (!is.null(sim_obj$wolf_pop) && !is.null(sim_obj$moose_pop) && nrow(sim_obj$wolf_pop) > 0 && nrow(sim_obj$moose_pop) > 0) {
-      wolf_hexes <- unique(sim_obj$wolf_pop$hex_id)
-      vulnerable_idx <- which(sim_obj$moose_pop$hex_id %in% wolf_hexes & sim_obj$moose_pop$ageclass %in% c("calf", "senior"))
-      if (length(vulnerable_idx) > 0) {
-        pred_remove <- vulnerable_idx[stats::runif(length(vulnerable_idx)) < 0.0015]
-        if (length(pred_remove) > 0) {
-          sim_obj$moose_pop <- sim_obj$moose_pop[-pred_remove, ]
+
+  sync_species_pop <- function(comm, sp_name, label, prev_df) {
+    mat <- get.species(comm, sp_name)
+    if (is.null(mat) || !is.matrix(mat) || ncol(mat) < 2L) {
+      return(data.frame(
+        id = character(0), species = character(0), ageclass = character(0),
+        hex_id = integer(0), lon = numeric(0), lat = numeric(0),
+        stringsAsFactors = FALSE
+      ))
+    }
+    raw_times <- mat["time", -1L, drop = TRUE]
+    alive_idx <- which(is.finite(raw_times))
+    if (!length(alive_idx)) {
+      return(data.frame(
+        id = character(0), species = character(0), ageclass = character(0),
+        hex_id = integer(0), lon = numeric(0), lat = numeric(0),
+        stringsAsFactors = FALSE
+      ))
+    }
+    cols <- alive_idx + 1L
+    fut <- getOrgFuture(comm, sp_name)
+    stage_idx <- as.integer(mat["stage", cols, drop = TRUE])
+    ac <- as.character(fut$ageclass[stage_idx])
+    ac[is.na(ac)] <- as.character(fut$current[stage_idx[is.na(ac)]])
+    ids <- paste0(substr(label, 1L, 1L), cols)
+
+    acted_ids <- if (!is.null(new_trace)) {
+      unique(new_trace$id[new_trace$species == sp_name])
+    } else {
+      integer(0)
+    }
+
+    m <- match(ids, prev_df$id)
+    hex_ids <- prev_df$hex_id[m]
+    new_mask <- is.na(hex_ids)
+    if (any(new_mask)) {
+      parent_pool <- prev_df$hex_id[!is.na(prev_df$hex_id)]
+      if (length(parent_pool) > 0L) {
+        hex_ids[new_mask] <- sample(parent_pool, size = sum(new_mask), replace = TRUE)
+      } else {
+        hex_ids[new_mask] <- sample(seq_len(nrow(hex_sf)), size = sum(new_mask), replace = TRUE, prob = probs)
+      }
+    }
+    if (length(acted_ids) > 0L) {
+      move_idx <- which(cols %in% acted_ids & !new_mask)
+      for (mi in move_idx) {
+        cur_h <- hex_ids[mi]
+        nbrs <- hex_neighbors[[cur_h]]
+        if (length(nbrs) > 0L) {
+          w <- hex_sf$habitat_score[nbrs]
+          hex_ids[mi] <- if (length(nbrs) == 1L) nbrs else sample(nbrs, size = 1L, prob = w / sum(w))
         }
       }
     }
-    
-    demog_res <- update_demographics(sim_obj$moose_pop, sim_obj$wolf_pop)
-    sim_obj$moose_pop <- demog_res$moose
-    sim_obj$wolf_pop  <- demog_res$wolf
-    
-    m_curr <- table(factor(sim_obj$moose_pop$ageclass, levels = c("calf", "yearling", "adult", "senior")))
-    w_curr <- table(factor(sim_obj$wolf_pop$ageclass, levels = c("pup", "subadult", "adult")))
-    
-    step_df <- data.frame(
-      step = curr_step,
-      time = curr_step,
-      Species = c(rep("moose", 4), rep("wolf", 3)),
-      State = c(names(m_curr), names(w_curr)),
-      Type = "ageclass",
-      Count = c(as.numeric(m_curr), as.numeric(w_curr)),
+
+    data.frame(
+      id = ids,
+      species = label,
+      ageclass = ac,
+      hex_id = as.integer(hex_ids),
+      lon = centroids[hex_ids, 1],
+      lat = centroids[hex_ids, 2],
       stringsAsFactors = FALSE
     )
-    sim_obj$history <- rbind(sim_obj$history, step_df)
   }
-  
+
+  sim_obj$moose_pop <- sync_species_pop(sim_obj$community, "moose", "Moose", sim_obj$moose_pop)
+  sim_obj$wolf_pop  <- sync_species_pop(sim_obj$community, "wolf", "Wolf", sim_obj$wolf_pop)
   sim_obj$pop <- list(moose = sim_obj$moose_pop, wolf = sim_obj$wolf_pop)
+
+  curr_step <- if (!is.null(sim_obj$community$step)) as.integer(sim_obj$community$step) else as.integer(sim_obj$nstep + nstep)
+  curr_time <- if (!is.null(new_trace) && nrow(new_trace) > 0L) {
+    as.numeric(new_trace$time[nrow(new_trace)])
+  } else if (!is.null(sim_obj$community$count$counts) && nrow(sim_obj$community$count$counts) > 0L) {
+    as.numeric(utils::tail(sim_obj$community$count$counts$time, 1L))
+  } else {
+    as.numeric(curr_step)
+  }
+
+  m_curr <- table(factor(sim_obj$moose_pop$ageclass, levels = c("calf", "yearling", "adult", "senior")))
+  w_curr <- table(factor(sim_obj$wolf_pop$ageclass, levels = c("pup", "subadult", "adult")))
+  step_df <- data.frame(
+    step = curr_step,
+    time = curr_time,
+    Species = c(rep("moose", 4), rep("wolf", 3)),
+    State = c(names(m_curr), names(w_curr)),
+    Type = "ageclass",
+    Count = c(as.numeric(m_curr), as.numeric(w_curr)),
+    stringsAsFactors = FALSE
+  )
+  sim_obj$history <- rbind(sim_obj$history, step_df)
   sim_obj$nstep <- curr_step
   return(sim_obj)
 }

@@ -16,10 +16,14 @@ peek_event_queue(community, k = 5L, species = NULL)
 Defaults to all species in `community`.}
 }
 \value{
-A [tibble::tibble()] ordered by scheduled `time` with columns
-  `species`, `id`, `time`, `stage`, `event_type`, and `substrate`.
+A [tibble::tibble()] ordered by common calendar `time` with columns
+  `species`, `id`, `time`, `species_time`, `stage`, `event_type`, and
+  `substrate`.
 }
 \description{
 Non-destructively peeks at the next `k` scheduled events across one or more
-species in an `ewing` community's leftist-tree event queues.
+species in an `ewing` community's leftist-tree event queues, normalizing
+species-specific physiological clocks (e.g., degree-days vs. hours) onto the
+common calendar timeline via `getTime()` so ordering matches
+[future.events()].
 }

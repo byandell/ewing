@@ -1,5 +1,2 @@
-	substrate
-calf	1.2
-yearling	1.0
-adult	1.0
-senior	0.8
+	substrate	side	init	find	move	substrate
+substrate	substrate	NA	1	1	1	1

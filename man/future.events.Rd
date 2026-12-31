@@ -16,6 +16,7 @@ future.events(
   debugit = FALSE,
   messages = TRUE,
   append = NULL,
+  trace = FALSE,
   ...
 )
 }
@@ -41,6 +42,9 @@ future.events(
 \item{messages}{logical; print progress refresh messages if \code{TRUE}}
 
 \item{append}{logical or \code{NULL}; append to existing simulation counts}
+
+\item{trace}{logical; if \code{TRUE}, record a structured per-step event
+trace table in \code{community$trace} (default: \code{FALSE})}
 
 \item{...}{additional arguments passed to `initCount`}
 }

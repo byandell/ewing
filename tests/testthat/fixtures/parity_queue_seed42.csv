@@ -1,6 +1,6 @@
-"species","id","time","stage","event_type","substrate"
-"parasite",4,1.19088992290199,"adult","future",6
-"host",4,2.17874905094504,"gravid","birth",6
-"parasite",6,2.95143149793148,"egg","future",6
-"host",2,3.9337418996729,"crawler","future",4
-"host",14,4.39314584713429,"gravid","birth",1
+"species","id","time","species_time","stage","event_type","substrate"
+"host",4,2.17874905094504,2.17874905094504,"gravid","birth",6
+"host",2,3.9337418996729,3.9337418996729,"crawler","future",4
+"host",14,4.39314584713429,4.39314584713429,"gravid","birth",1
+"parasite",4,4.94658372108825,1.19088992290199,"adult","future",6
+"parasite",6,5.6067868117243,2.95143149793148,"egg","future",6

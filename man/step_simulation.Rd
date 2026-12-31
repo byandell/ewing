@@ -32,11 +32,12 @@ table in `community$trace` for each executed step.}
 \value{
 Updated `ewing` simulation object. When `trace = TRUE`, includes a
   `trace` [tibble::tibble()] with columns `step`, `species`, `id`, `time`,
-  `stage`, `event_type`, `substrate`, and `alive`.
+  `species_time`, `stage`, `event_type`, `substrate`, and `alive`.
 }
 \description{
 Advances an `ewing` simulation by `n` event steps using [future.events()].
-When `trace = TRUE`, records a structured per-step event trace in
-`community$trace` (ideal for step-by-step UI inspection and cross-language
-golden-seed parity verification).
+When `trace = TRUE`, records a structured per-step event trace directly
+inside the event loop in `community$trace` (with zero per-step setup
+overhead, ideal for Microscope UI inspection and cross-language parity
+verification).
 }

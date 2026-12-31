@@ -37,7 +37,8 @@ Ordered ascending by `(time, species, id)`:
 | :--- | :--- | :--- |
 | `species` | `string` | Species identifier (`"host"`, `"parasite"`, etc.) |
 | `id` | `int` | 1-based individual column/slot index in the species population |
-| `time` | `float` | Scheduled next-event time in the species' clock units |
+| `time` | `float` | Scheduled next-event time normalized to common calendar time via `getTime()` |
+| `species_time` | `float` | Raw next-event time in the species' physiological clock units (`DD` or `hr`) |
 | `stage` | `string` | Current life-stage label |
 | `event_type` | `string` | Event handler (`"future"`, `"birth"`, `"death"`, `"attack"`) |
 | `substrate` | `int \| null` | Current substrate patch index |

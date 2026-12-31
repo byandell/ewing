@@ -1,6 +1,9 @@
-current	future	fid	time	pch	color	ageclass	event	init
-pup	subadult	2	365	0	orange	pup	future	5
-subadult	adult	3	365	1	darkorange	subadult	future	10
-adult	death	4	2555	2	black	adult	future	15
-adult	pup	5	365	P	purple	adult	birth	5
-death	death	6	0	D	red	NA	death	0
+	current	future	fid	time	pch	color	ageclass	event	init
+1	pup	subadult	2	365	0	orange	pup	future	20
+2	subadult	adult	3	365	1	darkorange	subadult	future	25
+3	adult	feed	4	48	F	purple	adult	future	45
+4	feed	adult	3	48	F	purple	adult	attack	0
+5	adult	death	7	2555	2	black	adult	future	5
+6	adult	adult	3	365	P	purple	adult	birth	5
+7	death	death	7	0	D	red	NA	death	0
+8	starved	death	7	0	D	red	adult	future	0

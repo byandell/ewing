@@ -50,6 +50,8 @@
 #' @param debugit detailed debug for advanced users
 #' @param messages logical; print progress refresh messages if \code{TRUE}
 #' @param append logical or \code{NULL}; append to existing simulation counts
+#' @param trace logical; if \code{TRUE}, record a structured per-step event
+#'   trace table in \code{community$trace} (default: \code{FALSE})
 #' @return List containing the following items: \item{pop}{updated community of
 #' species} \item{org}{organism information (from \code{init.simulation}}
 #' \item{temp}{temperature and time curve structure} \item{count}{simulation
@@ -86,7 +88,7 @@ future.events <- function( community,
                            refresh = nstep / 20, cex = 0.5,
                            substrate.plot = TRUE, extinct = TRUE,
                            timeit = TRUE, debugit = FALSE,
-                           messages = TRUE, append = NULL, ... )
+                           messages = TRUE, append = NULL, trace = FALSE, ... )
   
 {
   ## Integrity check of dataset, and initialization of tallies.
@@ -116,6 +118,10 @@ future.events <- function( community,
   }
   
   start_step <- if (append && !is.null(community$count$step)) community$count$step else 0
+  prior_trace <- if (isTRUE(trace) && is.data.frame(community$trace)) community$trace else NULL
+  trace_rows <- if (isTRUE(trace)) vector("list", nstep) else NULL
+  trace_n <- 0L
+  steps_done <- 0L
   
   ## for nstep steps schedule future events and process immediate events
   for( istep in seq( nstep )) {
@@ -190,6 +196,30 @@ future.events <- function( community,
       community <- event.future( community, species.now )
     }
     community <- set.timing( community, event.type, 1 )
+    steps_done <- istep
+
+    if (isTRUE(trace)) {
+      sp_mat <- get.species(community, species.now)
+      alive_n <- if (is.matrix(sp_mat) && ncol(sp_mat) >= 2L) {
+        sum(is.finite(sp_mat["time", -1L, drop = TRUE]))
+      } else {
+        0L
+      }
+      base_id <- as.integer(getCount(community, species.now, "base"))
+      sub_val <- if ("sub.stage" %in% names(individual)) as.integer(individual["sub.stage"]) else NA_integer_
+      trace_n <- trace_n + 1L
+      trace_rows[[trace_n]] <- tibble::tibble(
+        step = as.integer(start_step + istep),
+        species = as.character(species.now),
+        id = base_id,
+        time = as.numeric(mintime[species.now]),
+        species_time = as.numeric(individual["time"]),
+        stage = as.character(stage),
+        event_type = as.character(event.type),
+        substrate = sub_val,
+        alive = as.integer(alive_n)
+      )
+    }
     
     ## refresh plot
     if( refresh & ! ( istep %% refresh )) {
@@ -226,14 +256,37 @@ future.events <- function( community,
   community <- set.timing( community, "refresh", 1 )
   
   community <- fini.timing( community )
-  community$step <- start_step + nstep
-  attr(community, "nstep") <- start_step + nstep
+  community$step <- start_step + steps_done
+  attr(community, "nstep") <- start_step + steps_done
   
   if( !refresh | (nstep%%refresh)) {
     pstep <- pstep + 1
-    p[[pstep]] <- ewing_snapshot(community, start_step + istep, ...)
+    p[[pstep]] <- ewing_snapshot(community, start_step + steps_done, ...)
   }
   community$plot <- p
+
+  if (isTRUE(trace)) {
+    new_trace <- if (trace_n > 0L) {
+      tibble::as_tibble(do.call(rbind, trace_rows[seq_len(trace_n)]))
+    } else {
+      tibble::tibble(
+        step = integer(0),
+        species = character(0),
+        id = integer(0),
+        time = numeric(0),
+        species_time = numeric(0),
+        stage = character(0),
+        event_type = character(0),
+        substrate = integer(0),
+        alive = integer(0)
+      )
+    }
+    community$trace <- if (!is.null(prior_trace) && nrow(prior_trace) > 0L) {
+      tibble::as_tibble(rbind(prior_trace, new_trace))
+    } else {
+      new_trace
+    }
+  }
   
   community
 }

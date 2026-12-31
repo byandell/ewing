@@ -1,7 +1,10 @@
 #' Inspect Upcoming Events in the Simulation Event Queue
 #'
 #' Non-destructively peeks at the next `k` scheduled events across one or more
-#' species in an `ewing` community's leftist-tree event queues.
+#' species in an `ewing` community's leftist-tree event queues, normalizing
+#' species-specific physiological clocks (e.g., degree-days vs. hours) onto the
+#' common calendar timeline via `getTime()` so ordering matches
+#' [future.events()].
 #'
 #' @param community An `ewing` simulation object from [init.simulation()] or
 #'   [future.events()].
@@ -9,10 +12,11 @@
 #' @param species Optional character vector of species names to inspect.
 #'   Defaults to all species in `community`.
 #'
-#' @return A [tibble::tibble()] ordered by scheduled `time` with columns
-#'   `species`, `id`, `time`, `stage`, `event_type`, and `substrate`.
+#' @return A [tibble::tibble()] ordered by common calendar `time` with columns
+#'   `species`, `id`, `time`, `species_time`, `stage`, `event_type`, and
+#'   `substrate`.
 #' @export
-#' @importFrom tibble tibble
+#' @importFrom tibble tibble as_tibble
 peek_event_queue <- function(community, k = 5L, species = NULL) {
   if (missing(community) || !is.list(community) || is.null(community$pop)) {
     stop("`community` must be a valid ewing simulation object.")
@@ -26,12 +30,20 @@ peek_event_queue <- function(community, k = 5L, species = NULL) {
     if (is.null(mat) || !is.matrix(mat) || ncol(mat) < 2L) {
       return(NULL)
     }
-    times <- mat["time", -1L, drop = TRUE]
-    alive_idx <- which(is.finite(times))
+    raw_times <- mat["time", -1L, drop = TRUE]
+    alive_idx <- which(is.finite(raw_times))
     if (!length(alive_idx)) {
       return(NULL)
     }
     cols <- alive_idx + 1L
+    sp_times <- as.numeric(raw_times[alive_idx])
+    cal_times <- vapply(
+      sp_times,
+      function(tv) {
+        tryCatch(as.numeric(getTime(community, sp, tv))[1L], error = function(e) tv)
+      },
+      numeric(1L)
+    )
     fut <- getOrgFuture(community, sp)
     stage_idx <- as.integer(mat["stage", cols, drop = TRUE])
     stage_name <- as.character(fut$current[stage_idx])
@@ -45,7 +57,8 @@ peek_event_queue <- function(community, k = 5L, species = NULL) {
     tibble::tibble(
       species = rep(sp, length(cols)),
       id = as.integer(cols),
-      time = as.numeric(times[alive_idx]),
+      time = cal_times,
+      species_time = sp_times,
       stage = stage_name,
       event_type = event_type,
       substrate = sub_val
@@ -58,6 +71,7 @@ peek_event_queue <- function(community, k = 5L, species = NULL) {
       species = character(0),
       id = integer(0),
       time = numeric(0),
+      species_time = numeric(0),
       stage = character(0),
       event_type = character(0),
       substrate = integer(0)
@@ -77,9 +91,10 @@ peek_event_queue <- function(community, k = 5L, species = NULL) {
 #' Advance an Ewing Simulation with Optional Event Tracing
 #'
 #' Advances an `ewing` simulation by `n` event steps using [future.events()].
-#' When `trace = TRUE`, records a structured per-step event trace in
-#' `community$trace` (ideal for step-by-step UI inspection and cross-language
-#' golden-seed parity verification).
+#' When `trace = TRUE`, records a structured per-step event trace directly
+#' inside the event loop in `community$trace` (with zero per-step setup
+#' overhead, ideal for Microscope UI inspection and cross-language parity
+#' verification).
 #'
 #' @param community An `ewing` simulation object from [init.simulation()] or
 #'   [future.events()].
@@ -93,9 +108,8 @@ peek_event_queue <- function(community, k = 5L, species = NULL) {
 #'
 #' @return Updated `ewing` simulation object. When `trace = TRUE`, includes a
 #'   `trace` [tibble::tibble()] with columns `step`, `species`, `id`, `time`,
-#'   `stage`, `event_type`, `substrate`, and `alive`.
+#'   `species_time`, `stage`, `event_type`, `substrate`, and `alive`.
 #' @export
-#' @importFrom tibble tibble as_tibble
 step_simulation <- function(community,
                             n = 1L,
                             trace = TRUE,
@@ -113,79 +127,13 @@ step_simulation <- function(community,
     species <- get.species(community)
   }
 
-  if (!isTRUE(trace)) {
-    return(future.events(
-      community,
-      nstep = n,
-      species = species,
-      messages = messages,
-      plotit = FALSE,
-      ...
-    ))
-  }
-
-  prior_trace <- if (is.data.frame(community$trace)) community$trace else NULL
-  trace_rows <- vector("list", n)
-  executed <- 0L
-
-  for (i in seq_len(n)) {
-    next_ev <- peek_event_queue(community, k = 1L, species = species)
-    if (nrow(next_ev) == 0L) {
-      break
-    }
-
-    prev_step <- if (!is.null(community$step)) as.integer(community$step) else 0L
-    community <- future.events(
-      community,
-      nstep = 1L,
-      species = species,
-      refresh = 1L,
-      messages = messages,
-      plotit = FALSE,
-      ...
-    )
-
-    sp <- next_ev$species[1L]
-    sp_mat <- get.species(community, sp)
-    alive_n <- if (is.matrix(sp_mat) && ncol(sp_mat) >= 2L) {
-      sum(is.finite(sp_mat["time", -1L, drop = TRUE]))
-    } else {
-      0L
-    }
-
-    executed <- executed + 1L
-    trace_rows[[executed]] <- tibble::tibble(
-      step = prev_step + 1L,
-      species = sp,
-      id = next_ev$id[1L],
-      time = next_ev$time[1L],
-      stage = next_ev$stage[1L],
-      event_type = next_ev$event_type[1L],
-      substrate = next_ev$substrate[1L],
-      alive = as.integer(alive_n)
-    )
-  }
-
-  new_trace <- if (executed > 0L) {
-    tibble::as_tibble(do.call(rbind, trace_rows[seq_len(executed)]))
-  } else {
-    tibble::tibble(
-      step = integer(0),
-      species = character(0),
-      id = integer(0),
-      time = numeric(0),
-      stage = character(0),
-      event_type = character(0),
-      substrate = integer(0),
-      alive = integer(0)
-    )
-  }
-
-  community$trace <- if (!is.null(prior_trace) && nrow(prior_trace) > 0L) {
-    tibble::as_tibble(rbind(prior_trace, new_trace))
-  } else {
-    new_trace
-  }
-
-  community
+  future.events(
+    community,
+    nstep = n,
+    species = species,
+    messages = messages,
+    plotit = FALSE,
+    trace = isTRUE(trace),
+    ...
+  )
 }

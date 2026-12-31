@@ -2,7 +2,8 @@
 
 **Review Panel**: Independent Software Engineering & Population Ecology Audit  
 **Scope**: Repository state following Phases 0–4A ([reorg.md](reorg.md))  
-**Verdict**: **Strong structural progress on packaging, testing, and site architecture — but two high-severity defects in event-clock tracing and spatial ecosystem coupling must be fixed before relying on Microscope Mode, Isle Royale simulations, or R ↔ Python parity.**
+**Guiding Principle**: Fidelity to Bland Ewing's **event-driven competing risks** paradigm (Ewing et al., 2002)—where **events drive future times** (each realized individual event schedules competing next-event times on the leftist-tree priority queue, making elapsed time a consequence of realized events rather than an external driver), in contrast to traditional time-driven population models that advance populations on fixed time ticks.  
+**Verdict**: **Strong structural progress on packaging, testing, and site architecture — but two high-severity defects in event-clock tracing and spatial ecosystem coupling directly undercut the event-driven competing-risks principle and should be fixed before relying on Microscope Mode, Isle Royale simulations, or R ↔ Python parity.**
 
 ---
 
@@ -20,7 +21,7 @@
 
 ## 2. Critical Findings (P0 / P1 — Fix Before Shipping or Splitting)
 
-### P0-1. Clock-Unit Bug in `peek_event_queue()` & `step_simulation()` *(Engineering + Ecology)*
+### P0-1. Clock-Unit Bug in `peek_event_queue()` & `step_simulation()` *(Engineering + Ecology — **Resolved Dec 31, 2026**)*
 - **Where**: [R/step_simulation.R](../../../R/step_simulation.R) vs. [R/future.events.R](../../../R/future.events.R) & [R/initCount.R](../../../R/initCount.R#L53).
 - **The Defect**: In `future.events()`, species with different physiological clocks (e.g., `host` in degree-days `DD` vs. `parasite` in clock hours `hr`) are converted to a **common calendar timeline** via `getTime(community, species, species.time)` before computing `mintime` and choosing `species.now`. However, `peek_event_queue()` sorts raw `mat["time", ]` directly across species without calling `getTime()`.
 - **Impact**:
@@ -28,7 +29,7 @@
   2. Worse, `step_simulation(..., trace = TRUE)` records `next_ev <- peek_event_queue(community, k = 1L)` *before* calling `future.events(..., nstep = 1L)`—meaning the trace table and Microscope **Last Event** banner can attribute a step to the wrong species/individual!
 - **Fix**: Convert per-species times using `getTime(community, sp, times)` (returning both `species_time` and common `calendar_time`, sorted by `calendar_time`), and capture the *actual* executed event directly from an internal single-step kernel shared with `future.events()`.
 
-### P0-2. `run_ecosystem_sim()` Bypasses the Competing-Risks Engine & Teleports Individuals *(Ecology + Engineering)*
+### P0-2. `run_ecosystem_sim()` Bypasses the Competing-Risks Engine & Teleports Individuals *(Ecology + Engineering — **Resolved Dec 31, 2026**)*
 - **Where**: [R/ecosystem_sim.R](../../../R/ecosystem_sim.R#L167-L260) and [R/ecosystemApp.R](../../../R/ecosystemApp.R).
 - **The Defect**:
   1. `init_ecosystem_sim()` loads `future.moose.txt`, `future.wolf.txt`, and `moose.wolf.txt` into `community`, **and then `run_ecosystem_sim()` never calls `future.events()` on `community`**. Instead, it runs a separate hardcoded discrete-time loop (`runif < 0.002`, `runif < 0.0003`, `runif < 0.0012`) that ignores the input tables displayed in the app's own **Input Data** tab.
@@ -94,7 +95,7 @@
 
 ## 6. Recommended Priority Action List
 
-1. **Fix P0-1 (`R/step_simulation.R`)**: Normalize times via `getTime()` in `peek_event_queue()` and extract a shared internal single-step kernel so `step_simulation()` logs the *exact* event popped by `future.events()` without per-step `initCount()`/`ewing_snapshot()` bloat.
-2. **Resolve P0-2 (`R/ecosystem_sim.R` & `R/ecosystemApp.R`)**: Replace global hex teleportation with local neighbor dispersal on the hex adjacency graph, and either couple `run_ecosystem_sim()` to `future.events()` or clearly decouple the Event Inspector until unified.
+1. **~~Fix P0-1 (`R/step_simulation.R`)~~ *(Done)***: Normalized times via scalar `getTime()` in `peek_event_queue()`, moved event tracing inline inside `future.events(..., trace = FALSE)`, and fixed `initCount()` so `append = TRUE` preserves the active thermal spline (`step(3) + step(2) == step(5)`).
+2. **~~Resolve P0-2 (`R/ecosystem_sim.R` & `R/ecosystemApp.R`)~~ *(Done)***: Completed `inst/extdata/isle_royale/` tables and refactored `run_ecosystem_sim()` to run natively on `future.events(..., trace = TRUE)` with local hex-neighbor dispersal (`hex_neighbors`) and live Event Inspector updates (135/135 `testthat` checks passing; see [reorg.md](reorg.md#8-implementation-summary-phases-04a-completed-dec-31-2026)).
 3. **Finish `R CMD check` Hygiene**: Move `data/*.xlsx` → `inst/extdata/`, document the 7 remaining exported functions, and add a `testthat` syntax/parse check for `demos/shinylive_helpers.R`.
 4. **Retire Duplicate Vignettes & Enrich Math Docs**: Consolidate `vignettes/devel_guide/` and `vignettes/tech_guide/` into the Quarto site, add competing-risks hazard/spline equations to `concepts/competing-risks.qmd`, and overlay the Microscope Last-Event banner + active substrate highlight onto the Substrate Plot.

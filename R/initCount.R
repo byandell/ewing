@@ -37,7 +37,7 @@ initCount <- function( community, species, debugit = FALSE, file = NULL, append 
     if( tmp < simmin[units] )
       simmin[units]<- tmp
   }
-  if( max( simmin ) < Inf ) {
+  if( !append && max( simmin ) < Inf ) {
     community <- activeTemp( community, simmin["hr"], , simmin["DD"], messages = messages )
   }
   esums <- c("initial","during","final")

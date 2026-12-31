@@ -18,7 +18,7 @@ init_ecosystem_sim(
   landmarks_rds = NULL
 )
 
-run_ecosystem_sim(sim_obj, nstep = 1000, refresh = 10, ...)
+run_ecosystem_sim(sim_obj, nstep = 1000, refresh = 10, trace = TRUE, ...)
 
 ggplot_ecosystem_sim(x, ...)
 }
@@ -41,9 +41,12 @@ ggplot_ecosystem_sim(x, ...)
 
 \item{sim_obj}{An object of class `ecosystem_sim` or derived species simulation object.}
 
-\item{nstep}{Number of simulation steps to run (default: 1000).}
+\item{nstep}{Number of event steps to run (default: `1000`).}
 
-\item{refresh}{Refresh step interval (default: 10).}
+\item{refresh}{Refresh step interval for snapshots (default: `10`).}
+
+\item{trace}{Logical; if `TRUE` (default), records a structured per-step
+event trace in `sim_obj$community$trace`.}
 
 \item{...}{Additional plot options.}
 
@@ -61,4 +64,9 @@ Initializes, runs, and visualizes an individual-based spatial predator-prey simu
 model for any target ecosystem or landscape (e.g. `"isle_royale"`, `"yellowstone"`).
 Incorporates spatial habitat preferences, life stage transitions, and optional
 empirical census benchmarking data.
+
+Advances an `ecosystem_sim` object using Bland Ewing's event-driven
+competing-risks engine ([future.events()]), synchronizing spatial organism
+positions via local hexagonal-neighbor dispersal weighted by adjacent habitat
+suitability.
 }
