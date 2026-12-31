@@ -1,9 +1,0 @@
----
-title: "Concepts & Model Overview"
----
-
-The `ewing` package models ecological communities from the bottom up: individual organisms compete through life-history hazards on a spatial substrate governed by temperature.
-
-- [Motivation & Systems Ethology](motivation.qmd) — Why event-driven individual-based modeling differs from ODEs and fixed-step loops, and Bland Ewing's QPE lineage.
-- [Competing Risks & Event Queue](competing-risks.qmd) — How the leftist-tree priority queue schedules monadic and dyadic events.
-- [Spatial Geometry & Thermal Clocks](geometry-thermal.qmd) — Tridiagonal substrate coordinates (`tricoord`), hexagonal neighborhoods, and degree-day thermal splines.

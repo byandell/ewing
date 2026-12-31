@@ -5,27 +5,21 @@ template:
 
 navbar:
   structure:
-    left:  [home_site, concepts, guides, demos, reference, devel]
-    right: [search, github]
+    left:  [home_site, reference, articles, demos, github]
+    right: [search]
   components:
     home_site:
-      text: Home
-      href: index.html
-    concepts:
-      text: Concepts
-      href: concepts/index.html
-    guides:
-      text: Guides
-      href: guides/index.html
-    demos:
-      text: Demos
-      href: demos/index.html
+      text: Software Portal
+      href: https://byandell-syseth.github.io/syseth_code/
     reference:
       text: Reference
       href: reference/index.html
-    devel:
-      text: Developer
-      href: devel/index.html
+    articles:
+      text: Get Started
+      href: articles/ewing.html
+    demos:
+      text: Demos
+      href: https://byandell-syseth.github.io/ewingApp/demos/
 
 reference:
   - title: "Simulation Engine & Event Queue"
