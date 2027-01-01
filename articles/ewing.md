@@ -5,9 +5,11 @@
 framework where realized individual events drive future times on a
 leftist-tree priority queue.
 
-For full conceptual guides, interactive browser demos (Shinylive), and
-the developer/parity guide, visit the package website at
-<https://byandell-syseth.github.io/ewing/>.
+For full conceptual guides, cross-package tutorials, and the
+developer/parity guide, visit the Systems Ethology Software Portal at
+<https://byandell-syseth.github.io/syseth_code/>. For interactive
+browser demos (Shinylive), see
+<https://byandell-syseth.github.io/ewingApp/demos/>.
 
 ## Quickstart
 
@@ -33,12 +35,13 @@ ggplot_current(simres, "host")
 
 ## Interactive Platforms
 
-With optional `shiny` and `bslib` (plus `sf` for spatial landscapes)
-installed:
+Interactive Shiny applications live in the companion `ewingApp` package:
 
 ``` r
 
-sysethol_app()   # Host-parasite Systems Ethology platform
+library(ewingApp)
+
+sysethol_app()    # Host-parasite Systems Ethology platform
 isle_royale_app() # Isle Royale spatial wolf-moose platform
 ```
 

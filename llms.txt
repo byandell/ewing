@@ -23,17 +23,21 @@ executes this package. See also
   - [Systems Ethology–The Life and Work of Bland
     Ewing](https://byandell.github.io/pages/ewing/)
 - Tools and Data
-  - [Demos](https://byandell-syseth.github.io/ewing/demos/)
-  - [Guides](https://byandell-syseth.github.io/ewing/articles/)
+  - [Software Portal
+    (`syseth_code`)](https://byandell-syseth.github.io/syseth_code/)
+  - [Demos
+    (`ewingApp`)](https://byandell-syseth.github.io/ewingApp/demos/)
+  - [Guides
+    (`syseth_code`)](https://byandell-syseth.github.io/syseth_code/guides/)
     - [Get
       started](https://byandell-syseth.github.io/ewing/articles/ewing.html)
     - [Reference](https://byandell-syseth.github.io/ewing/reference/)
     - [Predator-Prey
-      Datasets](https://byandell-syseth.github.io/ewing/articles/datasets.html)
+      Datasets](https://byandell-syseth.github.io/syseth_code/guides/datasets.html)
     - [Developer
-      Guide](https://byandell-syseth.github.io/ewing/articles/devel_guide/)
-    - [Technical
-      Guide](https://byandell-syseth.github.io/ewing/articles/tech_guide/)
+      Guide](https://byandell-syseth.github.io/syseth_code/devel/)
+    - [Design & Audit
+      Logs](https://byandell-syseth.github.io/syseth_code/devel/logs/)
   - [Systems Ethology
     App](https://connect.doit.wisc.edu/SystemsEthology)
 

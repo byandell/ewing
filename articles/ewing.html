@@ -66,8 +66,9 @@ Yandell</h4>
 Population Ethology (QPE)</strong>—an individual-based, event-driven
 competing-risks simulation framework where realized individual events
 drive future times on a leftist-tree priority queue.</p>
-<p>For full conceptual guides, interactive browser demos (Shinylive),
-and the developer/parity guide, visit the package website at <a href="https://byandell-syseth.github.io/ewing/" class="uri">https://byandell-syseth.github.io/ewing/</a>.</p>
+<p>For full conceptual guides, cross-package tutorials, and the
+developer/parity guide, visit the Systems Ethology Software Portal at <a href="https://byandell-syseth.github.io/syseth_code/" class="external-link uri">https://byandell-syseth.github.io/syseth_code/</a>. For
+interactive browser demos (Shinylive), see <a href="https://byandell-syseth.github.io/ewingApp/demos/" class="uri">https://byandell-syseth.github.io/ewingApp/demos/</a>.</p>
 <div class="section level2">
 <h2 id="quickstart">Quickstart<a class="anchor" aria-label="anchor" href="#quickstart"></a>
 </h2>
@@ -92,10 +93,12 @@ and the developer/parity guide, visit the package website at <a href="https://by
 <div class="section level2">
 <h2 id="interactive-platforms">Interactive Platforms<a class="anchor" aria-label="anchor" href="#interactive-platforms"></a>
 </h2>
-<p>With optional <code>shiny</code> and <code>bslib</code> (plus
-<code>sf</code> for spatial landscapes) installed:</p>
+<p>Interactive Shiny applications live in the companion
+<code>ewingApp</code> package:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">sysethol_app</span><span class="op">(</span><span class="op">)</span>   <span class="co"># Host-parasite Systems Ethology platform</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">ewingApp</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">sysethol_app</span><span class="op">(</span><span class="op">)</span>    <span class="co"># Host-parasite Systems Ethology platform</span></span>
 <span><span class="fu">isle_royale_app</span><span class="op">(</span><span class="op">)</span> <span class="co"># Isle Royale spatial wolf-moose platform</span></span></code></pre></div>
 </div>
 <div class="section level2">
